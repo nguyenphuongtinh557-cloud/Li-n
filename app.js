@@ -17,7 +17,7 @@ import { renderMathIn, containsMath } from './modules/mathRender.js?v=20261109-a
 import { pullFromGitHub, pullAdminEdits, fetchWebContent, pullResourcesFromServer, pullArticlesFromServer, pullAnnouncementsFromServer, pullUserRolesFromServer, pullFeedbacksFromServer, pullSubjectDetailsFromServer } from './modules/sync.js';
 import { initAdminAuth } from './modules/admin.js?v=20261112-chapter-review3';
 import { SUBJECTS_REGISTRY, KNOWLEDGE_BLOCKS, getAllSubjects, getSubjectById, getSubjectsByBlock } from './modules/subjects.js?v=20261110-ft4498';
-import { NavController } from './modules/navigation.js?v=20261112-chapter-review3';
+import { NavController } from './modules/navigation.js?v=20261202-ftecawatch8';
 import { AuthModule, getUserRole, getActiveAdminEmails } from './modules/auth.js?v=20261111-authotp1';
 import './modules/authModal.js?v=20261111-authotp1';
 import { ArticlesModule } from './modules/articles.js?v=20261031-news1';

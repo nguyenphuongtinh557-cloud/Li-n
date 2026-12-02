@@ -50,6 +50,7 @@ const mimeTypes = {
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.wav': 'audio/wav',
+  '.mp3': 'audio/mpeg',
   '.mp4': 'video/mp4',
   '.woff': 'application/font-woff',
   '.ttf': 'application/font-ttf',
@@ -473,13 +474,39 @@ const server = http.createServer(async (req, res) => {
         res.end(`Server Error: ${error.code}`, 'utf-8');
       }
     } else {
-      // Success
-      res.writeHead(200, { 
+      // Success — hỗ trợ HTTP Range: Chromium cần 206 khi đọc tiếp byte giữa chừng
+      // (audio/video), nếu trả 200 toàn file cho Range request thì media pipeline
+      // báo "FFmpegDemuxer: data source error" và phần tử audio chết giữa lúc phát.
+      const total = content.length;
+      const baseHeaders = {
         'Content-Type': contentType,
         'Access-Control-Allow-Origin': '*', // Enable CORS for local development
-        'Cache-Control': 'no-cache'
-      });
-      res.end(content, 'utf-8');
+        'Cache-Control': 'no-cache',
+        'Accept-Ranges': 'bytes'
+      };
+      let start = 0, end = total - 1, status = 200;
+      const rangeHeader = req.headers.range;
+      if (rangeHeader) {
+        const m = /^bytes=(\d*)-(\d*)$/.exec(String(rangeHeader).trim());
+        const badRange = () => {
+          res.writeHead(416, Object.assign({}, baseHeaders, { 'Content-Range': `bytes */${total}` }));
+          res.end();
+        };
+        if (!m || (m[1] === '' && m[2] === '')) return badRange();
+        if (m[1] === '') {
+          start = Math.max(0, total - parseInt(m[2], 10));
+        } else {
+          start = parseInt(m[1], 10);
+          if (m[2] !== '') end = Math.min(end, parseInt(m[2], 10));
+        }
+        if (!Number.isFinite(start) || start > end || start >= total) return badRange();
+        status = 206;
+        baseHeaders['Content-Range'] = `bytes ${start}-${end}/${total}`;
+      }
+      const body = status === 206 ? content.subarray(start, end + 1) : content;
+      baseHeaders['Content-Length'] = String(body.length);
+      res.writeHead(status, baseHeaders);
+      res.end(body);
     }
   });
 });

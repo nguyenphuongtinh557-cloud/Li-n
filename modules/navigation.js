@@ -8,6 +8,7 @@ import { DB } from './db.js';
 import { AuthModule, getActiveAdminEmails, getUserRole, hasPendingRedirect } from './auth.js?v=20261111-authotp1';
 import { ArticlesModule } from './articles.js?v=20261031-news1';
 import { getSecuritySettings, updateSecuritySetting, openPasscodeDialog, stopActiveMedia } from './security.js?v=20261104-security';
+import { getFtecaVideos, renderFtecaVideoPanel, renderFtecaWatch } from './ftecaVideos.js?v=20261202-ftecawatch8';
 
 const lazyStyles = new Map();
 
@@ -85,7 +86,7 @@ const ONTAP_TAB_ROUTES = {
 };
 
 // Tab trong trang chi tiết môn học cũng có path riêng, nối tiếp sau id môn.
-const SUBJECT_TAB_SLUGS = { lecture: 'tai-lieu', bank: 'ngan-hang-cau-hoi', exam: 'de-thi', review: 'on-tap' };
+const SUBJECT_TAB_SLUGS = { lecture: 'tai-lieu', video: 'video', bank: 'ngan-hang-cau-hoi', exam: 'de-thi', review: 'on-tap' };
 const SUBJECT_SLUG_TABS = Object.fromEntries(Object.entries(SUBJECT_TAB_SLUGS).map(([tab, slug]) => [slug, tab]));
 
 function encodeRouteSegment(value) {
@@ -96,6 +97,7 @@ function encodeRouteSegment(value) {
 function parseSubjectRoute(segments) {
   const tab = SUBJECT_SLUG_TABS[segments[2]] || null;
   const item = segments[3] || null;
+  if (item && tab === 'video') return { page: 'fteca-watch', subject: segments[1] || null, tab: 'video', item };
   if (item) return { page: 'study-reader', subject: segments[1] || null, tab: tab || 'lecture', item };
   return { page: 'subject-detail', subject: segments[1] || null, tab };
 }
@@ -135,6 +137,12 @@ function buildRoutePath(pageId, extra = {}) {
     const route = ONTAP_TAB_ROUTES[extra.tab] || ONTAP_TAB_ROUTES['exam-tab'];
     const subject = route.subject ? String(extra.subject || DB.getActiveSubject() || '').trim() : '';
     return `${route.path}${subject ? `/${encodeRouteSegment(subject)}` : ''}`;
+  }
+  if (pageId === 'fteca-watch') {
+    const subject = String(extra.subject || '').trim();
+    if (!subject) return PAGE_PATHS['study-space'];
+    const item = String(extra.item || '').trim();
+    return `/mon/${encodeRouteSegment(subject)}/video${item ? `/${encodeRouteSegment(item)}` : ''}`;
   }
   if (pageId === 'subject-detail') {
     const subject = String(extra.subject || '').trim();
@@ -274,7 +282,7 @@ export const NavController = {
   async restoreSharedRoute() {
     const route = this.getSharedRoute();
     const subject = isKnownSubject(route.subject) ? route.subject : null;
-    if ((route.page === 'subject-detail' || route.page === 'study-reader') && !subject) {
+    if ((route.page === 'subject-detail' || route.page === 'study-reader' || route.page === 'fteca-watch') && !subject) {
       route.page = 'study-space';
       route.subject = null;
     }
@@ -306,6 +314,9 @@ export const NavController = {
       } else if (subject && route.page === 'subject-detail') {
         this.applyActiveSubject(subject);
         this.openSubjectDetail(subject, 'study-space', { tab: route.tab });
+      } else if (subject && route.page === 'fteca-watch') {
+        this.applyActiveSubject(subject);
+        this.openFtecaWatch(subject, route.item);
       } else if (subject && route.page === 'study-reader') {
         // Chương/bài có thể chưa tải xong ở lần mở đầu -> mở reader rồi nạp lại sau.
         this.applyActiveSubject(subject);
@@ -330,6 +341,8 @@ export const NavController = {
         this.syncUrl('about', { article: route.article }, { replace: true });
       } else if (subject && route.page === 'subject-detail') {
         this.syncUrl('subject-detail', { subject, tab: route.tab }, { replace: true });
+      } else if (subject && route.page === 'fteca-watch') {
+        this.syncUrl('fteca-watch', { subject, tab: 'video', item: route.item }, { replace: true });
       } else if (subject && route.page === 'study-reader') {
         this.syncUrl('subject-detail', { subject, tab: route.tab || 'lecture', item: route.item }, { replace: true });
       } else if (subject) {
@@ -490,14 +503,17 @@ export const NavController = {
     if (activeNav) activeNav.classList.add('active');
 
     // 2. Any normal page navigation must tear down the immersive reader first.
-    if (pageId !== 'study-reader') {
+    if (pageId !== 'study-reader' && pageId !== 'fteca-watch') {
       document.getElementById('page-study-reader')?.classList.add('hidden');
       document.querySelector('.app-layout')?.classList.remove('study-reader-active');
+    }
+    if (pageId === 'fteca-watch') {
+      document.querySelector('.app-layout')?.classList.add('study-reader-active');
     }
     document.querySelector('.app-layout')?.classList.toggle('summary-study-active', pageId === 'summary-study');
     const ceraFab = document.getElementById('cera-fab');
     const ceraPanel = document.getElementById('cera-panel');
-    const hideCera = pageId === 'summary-study' || pageId === 'shared-quiz';
+    const hideCera = pageId === 'summary-study' || pageId === 'shared-quiz' || pageId === 'fteca-watch';
     [ceraFab, ceraPanel].forEach(element => element?.classList.toggle('hidden', hideCera));
     // Hide all normal page containers and show selected.
     document.querySelectorAll('.page-container').forEach(page => {
@@ -714,6 +730,7 @@ export const NavController = {
     const safeIntroUrl = value => { try { const url = new URL(String(value || ''), window.location.href); return ['http:', 'https:'].includes(url.protocol) ? url.href : ''; } catch { return ''; } };
     const renderIntroCanvas = () => introCanvas.map(item => { const x=Math.max(0,Math.min(92,Number(item.x)||0)), y=Math.max(0,Math.min(92,Number(item.y)||0)), w=Math.max(12,Math.min(100,Number(item.width)||35)), h=Math.max(8,Math.min(100,Number(item.height)||20)), style=`left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Number(item.zIndex)||1}`; if(item.type==='text') return `<div class="student-intro-canvas-item text" style="${style}">${safe(item.content).replace(/\n/g,'<br>')}</div>`; const src=safeIntroUrl(item.src); if(!src) return ''; if(item.type==='image') return `<figure class="student-intro-canvas-item image" style="${style}"><img src="${safe(src)}" alt="${safe(item.alt || '')}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><figcaption class="student-intro-canvas-image-error" hidden>Không tải được ảnh này.</figcaption></figure>`; const youtube=/^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\//i.test(src); return youtube ? `<div class="student-intro-canvas-item video" style="${style}"><iframe src="${safe(src)}" title="Video môn học" loading="lazy" allowfullscreen></iframe></div>` : ''; }).join('');
     const chapters = details.chapters || [];
+    const ftecaVideos = getFtecaVideos(s.id);
     const safe = escapeSubjectDetailText;
 
     // Store active details on window for TOC interaction
@@ -774,6 +791,12 @@ export const NavController = {
                 <span class="sd5-quick-text">Tài liệu học tập</span>
                 <i class="fa-solid fa-chevron-right sd5-quick-arrow" aria-hidden="true"></i>
               </button>
+              ${ftecaVideos.length ? `
+              <button type="button" class="sd5-quick-row" data-sd5-quick="video" onclick="window.openSubjectSection('video')">
+                <span class="sd5-quick-icon"><i class="fa-solid fa-clapperboard"></i></span>
+                <span class="sd5-quick-text">FTECA Video</span>
+                <i class="fa-solid fa-chevron-right sd5-quick-arrow" aria-hidden="true"></i>
+              </button>` : ''}
               <button type="button" class="sd5-quick-row" data-sd5-quick="bank" onclick="window.openSubjectSection('bank')">
                 <span class="sd5-quick-icon"><i class="fa-solid fa-circle-question"></i></span>
                 <span class="sd5-quick-text">Ngân hàng câu hỏi</span>
@@ -793,6 +816,7 @@ export const NavController = {
             <div class="sd5-content">
               <div class="sd5-tabs" role="tablist" aria-label="Nội dung môn học">
               <button type="button" class="sd5-tab is-active" role="tab" aria-selected="true" data-sd5-tab="lecture" onclick="window.openSubjectSection('lecture')"><i class="fa-solid fa-book-open"></i><span>Tài liệu học tập</span></button>
+              ${ftecaVideos.length ? `<button type="button" class="sd5-tab sd5-tab-video" role="tab" aria-selected="false" data-sd5-tab="video" onclick="window.openSubjectSection('video')"><i class="fa-solid fa-clapperboard"></i><span>FTECA Video</span></button>` : ''}
               <button type="button" class="sd5-tab" role="tab" aria-selected="false" data-sd5-tab="bank" onclick="window.openSubjectSection('bank')"><i class="fa-solid fa-circle-question"></i><span>Ngân hàng câu hỏi</span></button>
               <button type="button" class="sd5-tab" role="tab" aria-selected="false" data-sd5-tab="exam" onclick="window.openSubjectSection('exam')"><i class="fa-solid fa-file-lines"></i><span>Đề thi</span></button>
               <button type="button" class="sd5-tab" role="tab" aria-selected="false" data-sd5-tab="review" onclick="window.openSubjectSection('review')"><i class="fa-solid fa-bullseye"></i><span>Ôn tập</span></button>
@@ -809,6 +833,15 @@ export const NavController = {
                 <div class="sd5-empty"><i class="fa-solid fa-feather-pointed"></i><span>Admin chưa cập nhật nội dung giới thiệu chi tiết cho môn học này.</span></div>
               `}
             </section>
+
+            ${ftecaVideos.length ? `
+            <section class="sd5-panel sd5-video-panel" data-sd5-panel="video" role="tabpanel" hidden>
+              <header class="sd5-panel-head sd5-video-head">
+                <h2><i class="fa-solid fa-clapperboard"></i>FTECA Video</h2>
+                <p class="sd5-video-note">Video bài giảng của môn — kèm mô tả nội dung theo hướng giáo trình.</p>
+              </header>
+              ${renderFtecaVideoPanel(s.id, ftecaVideos)}
+            </section>` : ''}
 
             <section class="sd5-panel sd5-action" data-sd5-panel="bank" role="tabpanel" hidden>
               <div class="sd5-action-inner">
@@ -878,6 +911,39 @@ export const NavController = {
     this.navigateToPage('subject-detail', null, { subject: subjectId, tab: options.tab });
     window.setSubjectDetailTab?.(options.tab || 'lecture', { skipUrl: true });
     window.scrollTo({ top: 0, behavior: 'auto' });
+  },
+
+  // ─── FTECA VIDEO: TRANG XEM VIDEO RIÊNG ───────────────────────────────────
+  openFtecaWatch(subjectId, videoId, options = {}) {
+    const s = getSubjectById(subjectId);
+    if (!s) return;
+    const videos = getFtecaVideos(s.id);
+    if (!videos.length) {
+      this.openSubjectDetail(s.id, 'study-space', { tab: 'lecture' });
+      return;
+    }
+    const video = videos.find(item => item.id === videoId);
+    if (!video) {
+      // Video không thuộc thư viện của môn -> quay về tab FTECA Video.
+      this.openSubjectDetail(s.id, 'study-space', { tab: 'video' });
+      return;
+    }
+    const page = document.getElementById('page-fteca-watch');
+    if (!page) return;
+    this._activeWatch = { subjectId: s.id, videoId: video.id };
+    page.innerHTML = renderFtecaWatch(s.id, s.name, video);
+    this.navigateToPage('fteca-watch', null, { subject: s.id, tab: 'video', item: video.id });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  },
+
+  closeFtecaWatch() {
+    const watch = this._activeWatch || {};
+    this._activeWatch = null;
+    if (watch.subjectId && getSubjectById(watch.subjectId)) {
+      this.openSubjectDetail(watch.subjectId, 'study-space', { tab: 'video' });
+    } else {
+      this.navigateToPage('home');
+    }
   },
 
   startSubjectExam(subjectId) {
@@ -2168,6 +2234,8 @@ window.setSubjectDetailTab = function(tab, options = {}) {
     panel.classList.toggle('is-active', active);
     panel.hidden = !active;
   });
+  const shell = document.querySelector('#page-subject-detail .sd5-shell');
+  if (shell) shell.classList.toggle('is-video-tab', tab === 'video');
   if (options.skipUrl || window.NavController?.activePage !== 'subject-detail') return;
   const subject = String(window._activeSubjectDetails?.subjectId || '').trim();
   if (subject) window.NavController.syncUrl('subject-detail', { subject, tab });
@@ -2177,6 +2245,10 @@ window.setSubjectDetailTab = function(tab, options = {}) {
 window.openSubjectSection = function(tab) {
   const subjectId = String(window._activeSubjectDetails?.subjectId || '').trim();
   if (!subjectId) return;
+  if (tab === 'video') {
+    window.setSubjectDetailTab('video');
+    return;
+  }
   if (tab === 'bank') {
     window.NavController?.navigateToPage('ontap', 'bank-tab', { subject: subjectId });
     return;
