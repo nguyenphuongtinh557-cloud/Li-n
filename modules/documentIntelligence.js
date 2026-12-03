@@ -11,7 +11,7 @@
  * [6] Global Summary → overall insights
  */
 
-import { AIPool } from './aiPool.js';
+import { AIPool } from './aiPool.js?v=20261203-guestai1';
 
 async function callGemini(prompt, { temperature = 0.3, maxTokens = 2048 } = {}) {
   return AIPool.callChat({

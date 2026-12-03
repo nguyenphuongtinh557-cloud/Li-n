@@ -3,7 +3,7 @@
  * Allows students to ask questions directly about the active document.
  */
 
-import { AIPool } from './aiPool.js';
+import { AIPool } from './aiPool.js?v=20261203-guestai1';
 
 export function initDocAssistant({ container, getDocumentTitle, getDocumentText }) {
   if (!container) return;

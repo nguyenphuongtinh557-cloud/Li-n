@@ -14,7 +14,7 @@
  *   - TXT:  native FileReader UTF-8
  */
 
-import { AIPool } from './aiPool.js';
+import { AIPool } from './aiPool.js?v=20261203-guestai1';
 
 // ─── CONSTANTS ────────────────────────────────────────────────────────────────
 const MAX_CHUNKS = 8;

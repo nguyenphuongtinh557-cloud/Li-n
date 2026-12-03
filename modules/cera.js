@@ -9,7 +9,7 @@
  */
 
 import { DB } from './db.js';
-import { AIPool } from './aiPool.js';
+import { AIPool } from './aiPool.js?v=20261203-guestai1';
 import { formatKnowledgeContext, searchAllKnowledge } from './knowledgeBase.js?v=20261113-allkb3';
 import { buildCeraContext, resolveCeraSubjectForQuery } from './ceraContext.js?v=20261113-allkb3';
 

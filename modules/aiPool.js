@@ -11,12 +11,14 @@ import { AuthModule } from './auth.js?v=20261111-authotp1';
 const PROXY_URL = '/api/ai-proxy';
 
 async function callProxy(payload) {
+  // AI features are open to signed-out users too; attach token only when available.
   const token = await AuthModule.getIdToken();
-  if (!token) throw new Error('missing-auth-token');
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
 
   const response = await fetch(PROXY_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    headers,
     body: JSON.stringify(payload)
   });
   const data = await response.json().catch(() => ({}));

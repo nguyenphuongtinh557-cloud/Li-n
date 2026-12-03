@@ -5,7 +5,7 @@
  */
 
 import { DB } from './db.js';
-import { AIPool } from './aiPool.js';
+import { AIPool } from './aiPool.js?v=20261203-guestai1';
 
 // System prompt base
 const BASE_SYSTEM_PROMPT = `Bạn là chuyên gia giảng dạy môn Quản lý Chất lượng và An toàn Thực phẩm tại Việt Nam.
