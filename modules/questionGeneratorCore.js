@@ -76,11 +76,14 @@ function parseJSONResponse(rawText) {
       return parsed.questions;
     }
     
-    return [];
+    throw new Error('AI response missing the "questions" array');
   } catch (error) {
     console.error('[QuestionGenerator] JSON parse error:', error);
     console.error('[QuestionGenerator] Raw text:', rawText);
-    return [];
+    // Stable error code so callers (UI + future agent tool) can branch on it
+    const invalidResponseError = new Error('AI returned an invalid or malformed question JSON structure.');
+    invalidResponseError.code = 'invalid-ai-response';
+    throw invalidResponseError;
   }
 }
 
@@ -149,7 +152,7 @@ async function callAI(config) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${firebaseToken}`
+        ...(firebaseToken ? { Authorization: `Bearer ${firebaseToken}` } : {})
       },
       body: JSON.stringify({
         provider,
@@ -229,6 +232,43 @@ async function callAIDirect(provider, model, systemPrompt, userMessage, temperat
     const data = await response.json();
     return { content: data.choices[0].message.content };
   }
+}
+
+/**
+ * Resolve the unified AI question generation status from a generation result.
+ *
+ * Priority:
+ * - Use the canonical `status` when it is one of 'completed' | 'partial' | 'failed'.
+ * - For legacy results without a valid `status`, infer from the actual number of
+ *   questions versus the requested number (fallback count is used when unavailable).
+ *
+ * `success` is intentionally NOT trusted on its own to conclude 'completed': it may
+ * be true for legacy results that only produced a subset of the requested questions.
+ *
+ * @param {object} generation - Generation result (new contract or legacy shape)
+ * @param {number} fallbackRequestedCount - Requested question count fallback (e.g. UI input)
+ * @returns {'completed'|'partial'|'failed'}
+ */
+export function resolveQuestionGenerationStatus(generation = {}, fallbackRequestedCount = 0) {
+  const VALID_STATUSES = ['completed', 'partial', 'failed'];
+  const status = generation?.status;
+  if (VALID_STATUSES.includes(status)) {
+    return status;
+  }
+  
+  const actual = Array.isArray(generation?.questions) ? generation.questions.length : Number(generation?.actualCount) || 0;
+  const requested = Number(generation?.requestedCount) 
+    || Number(generation?.stats?.requested) 
+    || Number(fallbackRequestedCount) 
+    || 0;
+  
+  if (actual > 0 && actual >= requested) {
+    return 'completed';
+  }
+  if (actual > 0 && actual < requested) {
+    return 'partial';
+  }
+  return 'failed';
 }
 
 export const QuestionGenerator = {
@@ -457,10 +497,56 @@ export const QuestionGenerator = {
     // P0 Fix #3 & #4: Include detailed stats and error reporting
     const failedChunks = chunkResults.filter(r => !r.ok);
     
+    // Unified AI question generation contract:
+    // - 'completed': enough valid questions were produced to satisfy the request
+    // - 'partial'  : only a subset of the requested questions could be produced (or some chunks failed)
+    // - 'failed'    : no usable question could be produced
+    const status = finalQuestions.length === 0 
+      ? 'failed' 
+      : (isPartialResult ? 'partial' : 'completed');
+    const success = status === 'completed';
+    
+    // Build a stable error summary for failed turns (never silently report an empty list as success)
+    let error = null;
+    if (finalQuestions.length === 0) {
+      const failedChunkWithError = chunkResults.find(c => !c.ok && c.error) 
+        || null;
+      const chunkWithLayerErrors = chunkResults.find(c => Array.isArray(c.layerErrors) && c.layerErrors.length > 0) 
+        || null;
+      const layerError = chunkWithLayerErrors?.layerErrors?.[0] || null;
+      
+      error = {
+        code: failedChunkWithError?.errorCode 
+          || layerError?.errorCode 
+          || (failedChunks.length > 0 ? 'generation-failed' : 'no-questions-generated'),
+        message: failedChunkWithError?.error 
+          || layerError?.error 
+          || 'AI did not return any usable question for the provided content.',
+        chunkIndex: failedChunkWithError?.chunkIndex ?? chunkWithLayerErrors?.chunkIndex ?? null,
+        layerErrors: chunkWithLayerErrors?.layerErrors || null
+      };
+    }
+    
+    // Quality warnings from questions that survived validation
+    const qualityWarnings = [];
+    validation.valid.forEach(v => {
+      (v.warnings || []).forEach(w => {
+        if (typeof w === 'string') qualityWarnings.push(w);
+      });
+    });
+    
     return {
+      // Canonical AI question generation contract
+      status,
+      success,
       questions: finalQuestions,
-      success: !isPartialResult || finalQuestions.length > 0,
+      requestedCount: targetCount,
+      actualCount: finalQuestions.length,
       isPartialResult,
+      shortfall: isPartialResult ? targetCount - finalQuestions.length : 0,
+      qualityWarnings,
+      error,
+      // Detailed diagnostics kept for the review UI and history stats
       stats: {
         requested: targetCount,
         totalGenerated: allQuestions.length,

@@ -70,6 +70,7 @@ const PAGE_PATHS = {
   'summary-study': '/tom-tat',
   'shared-quiz': '/de-thi',
   about: '/doc-bao',
+  highlights: '/tam-diem',
   notifications: '/thong-bao',
   report: '/ho-tro',
   upgrade: '/nang-cap-tai-khoan',
@@ -201,6 +202,7 @@ function parseRouteLocation() {
     case 'tom-tat-giao-trinh': return { page: 'curriculum-summary' };
     case 'tom-tat': return { page: 'summary-study', sharedSummary: second || null };
     case 'doc-bao': return { page: 'about', article: second || null };
+    case 'tam-diem': return { page: 'highlights' };
     case 'khong-gian-hoc-tap': return { page: 'study-space' };
     case 'thong-bao': return { page: 'notifications' };
     case 'ho-tro': return { page: 'report' };
@@ -293,11 +295,7 @@ export const NavController = {
     const hasUser = Boolean(user && user.email);
     const isAdmin = hasUser && getActiveAdminEmails().includes(user.email.toLowerCase());
     // Deep link vào trang bị khoá phải hạ cánh đúng trang thực sự hiển thị.
-    if (route.page === 'curriculum-summary' && !hasUser) {
-      window.requireLoggedInForFeature?.('Tóm tắt giáo trình');
-      route.page = 'home';
-      route.tab = null;
-    } else if (route.page === 'admin' && !isAdmin) {
+    if (route.page === 'admin' && !isAdmin) {
       window.showToast?.('⛔ Trang Quản Trị Admin chỉ dành riêng cho Quản trị viên hệ thống!', 'error');
       route.page = 'ontap';
       route.tab = 'exam-tab';
@@ -418,18 +416,9 @@ export const NavController = {
     document.body.classList.toggle('summary-page-active', pageId === 'curriculum-summary');
     document.body.classList.toggle('summary-study-body-active', pageId === 'summary-study');
     document.body.classList.toggle('shared-quiz-body-active', pageId === 'shared-quiz');
+    document.body.classList.toggle('highlights-page-active', pageId === 'highlights');
     document.getElementById('study-utility-toolbar')?.classList.toggle('hidden', pageId === 'shared-quiz');
-    const hasUser = this.currentUser || AuthModule?.user;
-    if ((pageId === 'aigen' || pageId === 'curriculum-summary') && (!hasUser || !hasUser.email)) {
-      const featureName = pageId === 'aigen' ? 'Tạo câu hỏi bằng AI' : 'Tóm tắt giáo trình';
-      if (window.requireLoggedInForFeature) {
-        window.requireLoggedInForFeature(featureName);
-      } else if (window.showToast) {
-        window.showToast(`🔒 Vui lòng đăng nhập FTECA để sử dụng ${featureName}.`, 'error');
-        window.AuthModal?.openLogin?.();
-      }
-      return;
-    }
+    // AI generation (aigen) is open to signed-out users as well; no login gate here.
 
     if (pageId === 'about') {
       setTimeout(() => {
@@ -445,6 +434,9 @@ export const NavController = {
     }
     if (pageId === 'home') {
       setTimeout(() => window.updateHomeStats?.(), 20);
+    }
+    if (pageId === 'highlights') {
+      setTimeout(() => window.initHighlightsPage?.(), 20);
     }
     if (pageId === 'notifications') {
       void window.refreshAnnouncementsFromServer?.();
@@ -513,7 +505,7 @@ export const NavController = {
     document.querySelector('.app-layout')?.classList.toggle('summary-study-active', pageId === 'summary-study');
     const ceraFab = document.getElementById('cera-fab');
     const ceraPanel = document.getElementById('cera-panel');
-    const hideCera = pageId === 'summary-study' || pageId === 'shared-quiz' || pageId === 'fteca-watch';
+    const hideCera = pageId === 'summary-study' || pageId === 'shared-quiz' || pageId === 'highlights' || pageId === 'fteca-watch';
     [ceraFab, ceraPanel].forEach(element => element?.classList.toggle('hidden', hideCera));
     // Hide all normal page containers and show selected.
     document.querySelectorAll('.page-container').forEach(page => {

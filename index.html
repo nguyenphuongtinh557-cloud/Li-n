@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="summary-mobile.css?v=sm5">
   <link rel="stylesheet" href="security.css?v=20261104-security">
   <link rel="stylesheet" href="auth.css?v=20261111-authotp1">
+  <link rel="stylesheet" href="highlights.css?v=20261105-highlights3">
   <script>
     // Ẩn nội dung ngay từ đầu nếu tài khoản đang bật mật khẩu mở ứng dụng,
     // tránh lộ nội dung trước khi màn khóa kịp dựng.
@@ -148,9 +149,8 @@
           <button id="snav-study-space" class="sidebar-nav-item" onclick="NavController.navigateToPage('study-space')">
             <i class="fa-solid fa-graduation-cap"></i> <span>Không gian học tập</span>
           </button>
-          <button id="snav-highlights" class="sidebar-nav-item" onclick="window._guardDevFeature('Tâm điểm &amp; bản cập nhật')">
-            <i class="fa-solid fa-newspaper"></i> <span>Tâm điểm &amp; bản cập nhật</span>
-            <span class="badge-soon">Sắp ra</span>
+          <button id="snav-highlights" class="sidebar-nav-item" onclick="NavController.navigateToPage('highlights')">
+            <i class="fa-solid fa-bolt"></i> <span>Tâm điểm &amp; bản cập nhật</span>
           </button>
         </div>
 
@@ -472,14 +472,17 @@
                   <span class="mh-tile-icon"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></span>
                   <span class="mh-tile-label">Không gian học tập</span>
                 </button>
-                <button class="mh-tile" onclick="window._guardDevFeature('Tâm điểm &amp; bản cập nhật')">
-                  <span class="mh-tile-icon"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span>
+                <button class="mh-tile" onclick="NavController.navigateToPage('highlights')">
+                  <span class="mh-tile-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
                   <span class="mh-tile-label">Tâm điểm &amp; cập nhật</span>
                 </button>
               </div>
             </section>
           </div><!-- /home-mobile -->
         </section>
+
+        <!-- ══════ PAGE: TÂM ĐIỂM & BẢN CẬP NHẬT ══════ -->
+        <section id="page-highlights" class="page-container hidden" aria-label="Tâm điểm và bản cập nhật"></section>
 
         <!-- ══════ PAGE 2: GIỚI THIỆU VỀ NGÀNH ══════ -->
         <section id="page-about" class="page-container hidden">

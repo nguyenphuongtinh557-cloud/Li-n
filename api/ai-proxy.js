@@ -129,7 +129,8 @@ async function verifyUser(req, firebaseConfig) {
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
 
   if (!token) {
-    throw Object.assign(new Error('missing-auth-token'), { status: 401 });
+    // AI generation is open to signed-out users too; treat anonymous calls as guest.
+    return { uid: 'guest', email: '', emailVerified: false };
   }
 
   getFirebaseApp(firebaseConfig);

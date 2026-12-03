@@ -5,7 +5,7 @@
 
 import { DB } from './modules/db.js';
 import { AIPool } from './modules/aiPool.js';
-import { QuestionGenerator } from './modules/questionGeneratorCore.js';
+import { QuestionGenerator, resolveQuestionGenerationStatus } from './modules/questionGeneratorCore.js';
 import { DocumentExtractor } from './modules/documentExtractor.js';
 import { AIQuestionHistory } from './modules/aiQuestionHistory.js';
 import { ExamEngine, ExamTimer } from './modules/exam.js';
@@ -18,6 +18,7 @@ import { pullFromGitHub, pullAdminEdits, fetchWebContent, pullResourcesFromServe
 import { initAdminAuth } from './modules/admin.js?v=20261112-chapter-review3';
 import { SUBJECTS_REGISTRY, KNOWLEDGE_BLOCKS, getAllSubjects, getSubjectById, getSubjectsByBlock } from './modules/subjects.js?v=20261110-ft4498';
 import { NavController } from './modules/navigation.js?v=20261202-ftecawatch8';
+import { initHighlightsPage } from './modules/highlights.js?v=20261105-highlights3';
 import { AuthModule, getUserRole, getActiveAdminEmails } from './modules/auth.js?v=20261111-authotp1';
 import './modules/authModal.js?v=20261111-authotp1';
 import { ArticlesModule } from './modules/articles.js?v=20261031-news1';
@@ -3003,11 +3004,8 @@ async function handleGenerateQuestions() {
     return;
   }
 
+  // AI generation is open to signed-out users too; attach token when available.
   const firebaseToken = await AuthModule.getIdToken();
-  if (!firebaseToken) {
-    showToast('Vui lòng đăng nhập lại bằng tài khoản Google để sinh câu hỏi và lưu lịch sử cá nhân.', 'error');
-    return;
-  }
 
   State.source.generating = true;
   const generateBtn = document.getElementById('btn-generate');
@@ -3032,9 +3030,11 @@ async function handleGenerateQuestions() {
       setGenerationStep(generationStepFromProgress(progress));
     });
     const questions = generation.questions || [];
+    const status = resolveQuestionGenerationStatus(generation, count);
+    const isPartialResult = status === 'partial';
 
     // P0 Fix #3: Handle partial results and failed chunks
-    if (!questions.length) {
+    if (status === 'failed' || !questions.length) {
       hideGenerationScreen();
       const invalidCount = generation.stats?.invalidQuestions || 0;
       const failedChunks = generation.failedChunks?.length || 0;
@@ -3060,7 +3060,7 @@ async function handleGenerateQuestions() {
 
     // P0 Fix #3: Warn if partial result
     let hasWarning = false;
-    if (generation.isPartialResult) {
+    if (isPartialResult) {
       const shortfall = generation.stats?.shortfall || 0;
       const failedChunks = generation.failedChunks?.length || 0;
       let warningMsg = `Chỉ sinh được ${questions.length}/${count} câu. `;
@@ -3130,7 +3130,7 @@ async function handleGenerateQuestions() {
         ...(generation.stats || {}),
         savedToBank: 0,
         userEdits: 0,
-        isPartialResult: generation.isPartialResult || false,
+        isPartialResult: isPartialResult,
         chunkResults: generation.chunkResults || [],
         failedChunks: generation.failedChunks || []
       }
@@ -3151,7 +3151,7 @@ async function handleGenerateQuestions() {
     syncSourceConfigVisibility();
 
     // P0 Fix #3: Show appropriate message for partial/full results with details
-    if (generation.isPartialResult) {
+    if (isPartialResult) {
       const shortfall = generation.stats?.shortfall || 0;
       const failedChunks = generation.failedChunks?.length || 0;
       let warningMsg = `Chỉ sinh được ${questions.length}/${count} câu (thiếu ${shortfall}). `;
@@ -5062,10 +5062,6 @@ function toggleCeraChat() {
     return false;
   }
 
-  if (!window.requireLoggedInForFeature || !window.requireLoggedInForFeature('trợ lý AI')) {
-    return false;
-  }
-
   // Nếu người dùng vừa thực hiện hành động Kéo-Thả (Drag) FAB thì không toggle mở panel
   if (fab.dataset.dragged === 'true') return false;
 
@@ -5304,10 +5300,6 @@ async function ceraSend() {
   }
   if (sendBtn.disabled) return;
 
-  if (!window.requireLoggedInForFeature || !window.requireLoggedInForFeature('trợ lý AI')) {
-    return;
-  }
-
   const text = input.value.trim();
   const attachedImage = _ceraAttachedBase64;
 
@@ -5494,6 +5486,7 @@ Object.assign(window, {
   saveSettings,
   toggleTheme,
   applyThemeChoice,
+  initHighlightsPage,
   togglePauseExam,
   openModal,
   closeModal,
@@ -7817,15 +7810,13 @@ setInterval(updateHomeStats, 30000);
 
 function studySpaceAIAction(action) {
   if (action === 'quiz') {
-    if (!window.requireLoggedInForFeature('Tạo đề thi AI')) return;
+    // AI generation is open to signed-out users too.
     return NavController.navigateToPage('aigen');
   }
   if (action === 'summary') {
-    if (!window.requireLoggedInForFeature('Tóm tắt giáo trình')) return;
     return NavController.navigateToPage('curriculum-summary');
   }
   if (action === 'chat') {
-    if (!window.requireLoggedInForFeature('trợ lý AI')) return;
     const panel = document.getElementById('cera-panel');
     if (!panel || !panel.classList.contains('is-open')) toggleCeraChat();
     return;
