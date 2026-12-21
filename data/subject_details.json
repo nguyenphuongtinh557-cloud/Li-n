@@ -9873,6 +9873,25 @@
               "cache": {},
               "updatedAt": null
             }
+          },
+          {
+            "id": "les_1797822856638",
+            "title": "Trình bày khái niệm căn bản tính và vật liệu nút. Giải thích\n4.\ncách lựa chọn căn bản tính và vật liệu nút trong bài toán cân\nbằng vật chất.",
+            "duration": "10:00",
+            "status": "published",
+            "type": "editor",
+            "blocks": [],
+            "content": "",
+            "description": "",
+            "order": 3,
+            "updatedAt": "2026-12-21T03:14:16.694Z",
+            "aiSummary": {
+              "enabled": false,
+              "contentHash": "",
+              "status": "none",
+              "cache": {},
+              "updatedAt": null
+            }
           }
         ],
         "order": 0
@@ -9880,6 +9899,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:14:02.265Z"
+    "updatedAt": "2026-12-21T03:14:16.922Z"
   }
 }
