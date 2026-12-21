@@ -9819,11 +9819,19 @@
         "lessons": [
           {
             "id": "les_1797822797250",
-            "title": "Trình bày khái niệm cân bằng vật chất và định luật bảo toàn\nkhối lượng. Nêu ý nghĩa của cân bằng vật chất trong công\nnghiệp chế biến thực phẩm.",
+            "title": "Trình bày khái niệm cân bằng vật chất và định luật bảo toànkhối lượng. Nêu ý nghĩa của cân bằng vật chất trong côngnghiệp chế biến thực phẩm.",
             "duration": "10:00",
             "status": "published",
             "type": "editor",
-            "blocks": [],
+            "blocks": [
+              {
+                "id": "block_1797823082804_0",
+                "type": "lessonDocument",
+                "content": "<p>Cân bằng vật chất là phương pháp tính lượng vật chất đi vào, đi ra và sự thay đổi lượng vật chất tích lũy trong một hệ thống. Định luật bảo toàn khối lượng cho biết tổng khối lượng không tự sinh ra hoặc mất đi trong quá trình.</p>\n<p style=\"text-align: center;\"><strong>Tổng khối lượng vào = Tổng khối lượng ra + Lượng tích lũy.</strong></p>\n<p>Lượng tích lũy là khối lượng cuối trừ khối lượng đầu trong hệ. Khi hệ ở trạng thái ổn định, lượng tích lũy bằng 0.</p>\n<p>Trong chế biến thực phẩm, cân bằng vật chất giúp tính lượng nguyên liệu, sản phẩm và phụ phẩm, xác định hao hụt, đánh giá hiệu suất thu hồi, tính thành phần sau phối trộn và hỗ trợ chọn kích thước thiết bị.</p>",
+                "settings": {},
+                "order": 0
+              }
+            ],
             "content": "",
             "description": "",
             "order": 0,
@@ -9982,6 +9990,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:16:47.868Z"
+    "updatedAt": "2026-12-21T03:18:03.065Z"
   }
 }
