@@ -9873,11 +9873,19 @@
           },
           {
             "id": "les_1797822842323",
-            "title": "Giản đồ dòng và đường bao hệ thống là gì? Tại sao cần xác\n3.\nđịnh đường bao hệ thống trước khi thiết lập phương trình cân\nbằng vật chất?",
+            "title": "Giản đồ dòng và đường bao hệ thống là gì? Tại sao cần xác3.định đường bao hệ thống trước khi thiết lập phương trình cânbằng vật chất?",
             "duration": "10:00",
             "status": "published",
             "type": "editor",
-            "blocks": [],
+            "blocks": [
+              {
+                "id": "block_1797823181410_0",
+                "type": "lessonDocument",
+                "content": "<p>Giản đồ dòng biểu diễn sự di chuyển của vật chất qua các công đoạn. Các khối biểu diễn thiết bị hoặc công đoạn, các mũi tên biểu diễn dòng vật chất và hướng chuyển động. Có thể ghi khối lượng, lưu lượng và thành phần trên các dòng.</p>\n<p>Đường bao hệ thống là ranh giới giả định quanh một thiết bị, nhóm công đoạn hoặc toàn bộ quá trình. Cần xác định đường bao trước để biết những dòng nào thực sự đi vào hoặc ra khỏi hệ đang xét. Dòng nằm hoàn toàn bên trong đường bao không được tính là dòng vào hay ra của toàn hệ, giúp tránh tính trùng.</p>",
+                "settings": {},
+                "order": 0
+              }
+            ],
             "content": "",
             "description": "",
             "order": 2,
@@ -9998,6 +10006,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:19:04.511Z"
+    "updatedAt": "2026-12-21T03:19:41.475Z"
   }
 }
