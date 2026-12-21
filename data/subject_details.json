@@ -9900,11 +9900,19 @@
           },
           {
             "id": "les_1797822856638",
-            "title": "Trình bày khái niệm căn bản tính và vật liệu nút. Giải thích\n4.\ncách lựa chọn căn bản tính và vật liệu nút trong bài toán cân\nbằng vật chất.",
+            "title": "Trình bày khái niệm căn bản tính và vật liệu nút. Giải thích4.cách lựa chọn căn bản tính và vật liệu nút trong bài toán cânbằng vật chất.",
             "duration": "10:00",
             "status": "published",
             "type": "editor",
-            "blocks": [],
+            "blocks": [
+              {
+                "id": "block_1797823302739_0",
+                "type": "lessonDocument",
+                "content": "<p>Căn bản tính là lượng nguyên liệu, sản phẩm hoặc khoảng thời gian được chọn làm mốc tính toán. Với quá trình gián đoạn, thường chọn lượng nguyên liệu của một mẻ hoặc 100 kg nguyên liệu. Với quá trình liên tục, thường chọn 1 giờ hoặc 1 phút. Nếu chỉ cần tỉ lệ và đề không cho lượng cụ thể, có thể chọn một căn bản thuận tiện rồi quy đổi khi cần.</p>\n<p>Vật liệu nút là cấu tử được chọn để liên kết các dòng khi lập cân bằng, thường là cấu tử có khối lượng được bảo toàn trong hệ đang xét. Chọn cấu tử không bị phản ứng, không đi vào các dòng chưa được tính đến, và có thành phần đủ rõ để lập phương trình.</p>\n<p>Ví dụ, khi cô đặc dung dịch đường và chỉ nước bay hơi, chọn đường làm vật liệu nút. Khi sấy, có thể chọn chất khô nếu không thất thoát chất khô.</p>",
+                "settings": {},
+                "order": 0
+              }
+            ],
             "content": "",
             "description": "",
             "order": 3,
@@ -10006,6 +10014,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:19:41.475Z"
+    "updatedAt": "2026-12-21T03:21:42.890Z"
   }
 }
