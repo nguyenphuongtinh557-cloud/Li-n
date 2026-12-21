@@ -9846,11 +9846,19 @@
           },
           {
             "id": "les_1797822819766",
-            "title": "Phân biệt quá trình gián đoạn và quá trình liên tục. Cho ví dụ\n2.\nminh họa trong sản xuất thực phẩm.",
+            "title": "Phân biệt quá trình gián đoạn và quá trình liên tục. Cho ví dụ2.minh họa trong sản xuất thực phẩm.",
             "duration": "10:00",
             "status": "published",
             "type": "editor",
-            "blocks": [],
+            "blocks": [
+              {
+                "id": "block_1797823144178_0",
+                "type": "lessonDocument",
+                "content": "<p><strong>Gián đoạn: </strong>nguyên liệu được nạp theo từng mẻ, xử lý rồi lấy sản phẩm ra. Thành phần hoặc lượng vật chất trong thiết bị có thể thay đổi trong một mẻ. Ví dụ, nấu mứt theo từng mẻ trong nồi.<br><strong>Liên tục: </strong>nguyên liệu được cấp và sản phẩm được lấy ra liên tục trong thời gian vận hành. Nếu vận hành ổn định, lượng và thành phần vật chất trong hệ không đổi theo thời gian. Ví dụ, dòng sữa đi liên tục qua thiết bị thanh trùng.</p>",
+                "settings": {},
+                "order": 0
+              }
+            ],
             "content": "",
             "description": "",
             "order": 1,
@@ -9990,6 +9998,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:18:03.065Z"
+    "updatedAt": "2026-12-21T03:19:04.511Z"
   }
 }
