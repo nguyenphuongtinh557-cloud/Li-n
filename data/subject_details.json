@@ -9816,12 +9816,32 @@
       {
         "id": "chap_1797822791733",
         "title": "Câu hỏi thảo luận",
-        "lessons": [],
+        "lessons": [
+          {
+            "id": "les_1797822797250",
+            "title": "Trình bày khái niệm cân bằng vật chất và định luật bảo toàn\nkhối lượng. Nêu ý nghĩa của cân bằng vật chất trong công\nnghiệp chế biến thực phẩm.",
+            "duration": "10:00",
+            "status": "published",
+            "type": "editor",
+            "blocks": [],
+            "content": "",
+            "description": "",
+            "order": 0,
+            "updatedAt": "2026-12-21T03:13:17.295Z",
+            "aiSummary": {
+              "enabled": false,
+              "contentHash": "",
+              "status": "none",
+              "cache": {},
+              "updatedAt": null
+            }
+          }
+        ],
         "order": 0
       }
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:13:11.786Z"
+    "updatedAt": "2026-12-21T03:13:17.125Z"
   }
 }
