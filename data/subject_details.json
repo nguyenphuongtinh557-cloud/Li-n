@@ -9918,12 +9918,32 @@
       {
         "id": "chap_1797822892249",
         "title": "Câu hỏi thảo luận nâng cao",
-        "lessons": [],
+        "lessons": [
+          {
+            "id": "les_1797822910936",
+            "title": "Trong một dây chuyền chế biến thực phẩm gồm nhiều công\nđoạn liên tiếp, việc lựa chọn đường bao hệ thống khác nhau\nảnh hưởng như thế nào đến quá trình thiết lập phương trình\ncân bằng vật chất? Phân tích ưu điểm và hạn chế của việc lựa\nchọn đường bao cho từng thiết bị so với toàn bộ dầy chuyền.",
+            "duration": "10:00",
+            "status": "published",
+            "type": "editor",
+            "blocks": [],
+            "content": "",
+            "description": "",
+            "order": 0,
+            "updatedAt": "2026-12-21T03:15:10.948Z",
+            "aiSummary": {
+              "enabled": false,
+              "contentHash": "",
+              "status": "none",
+              "cache": {},
+              "updatedAt": null
+            }
+          }
+        ],
         "order": 1
       }
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:14:52.034Z"
+    "updatedAt": "2026-12-21T03:15:11.188Z"
   }
 }
