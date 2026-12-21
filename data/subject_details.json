@@ -9927,11 +9927,19 @@
           },
           {
             "id": "les_1797822875259",
-            "title": "Phân biệt cân bằng vật chất tổng quát và cân bằng vật chất\n5.\ntheo cấu tử. Viết phương trình và cho ví dụ minh họa.",
+            "title": "Phân biệt cân bằng vật chất tổng quát và cân bằng vật chất5.theo cấu tử. Viết phương trình và cho ví dụ minh họa.",
             "duration": "10:00",
             "status": "published",
             "type": "editor",
-            "blocks": [],
+            "blocks": [
+              {
+                "id": "block_1797823402675_0",
+                "type": "lessonDocument",
+                "content": "<p>Cân bằng vật chất tổng quát xét tổng khối lượng của mọi dòng. Cân bằng theo cấu tử xét riêng khối lượng của từng thành phần, chẳng hạn nước hoặc đường.</p>\n<p>Với hệ không tích lũy, cân bằng tổng quát là:</p>\n<p style=\"text-align: center;\"><strong>Tổng khối lượng vào = Tổng khối lượng ra.</strong></p>\n<p>Với cấu tử A không sinh ra hoặc tiêu hao:</p>\n<p style=\"text-align: center;\"><strong>Tổng (khối lượng dòng vào × phần khối lượng A) = Tổng (khối lượng dòng ra × phần khối lượng A).</strong></p>\n<p>Ví dụ minh họa, cô đặc 100 kg dung dịch chứa 20% đường lên 50% đường, giả sử chỉ nước bay hơi và không mất đường. Gọi P là khối lượng dung dịch sau cô đặc, W là nước bay hơi.</p>\n<p>- Cân bằng đường: 100 × 0,20 = P × 0,50, suy ra P = 40 kg.<br>- Cân bằng tổng quát: 100 = 40 + W, suy ra W = 60 kg.</p>\n<p>Ví dụ sử dụng số liệu minh họa tự chọn. Nếu có phản ứng tạo thành hoặc tiêu hao cấu tử A thì cân bằng cấu tử phải tính thêm lượng sinh ra và tiêu hao.</p>\n<p>Tham khảo ảnh 15, 28–29 và 32.</p>",
+                "settings": {},
+                "order": 0
+              }
+            ],
             "content": "",
             "description": "",
             "order": 4,
@@ -10014,6 +10022,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:21:42.890Z"
+    "updatedAt": "2026-12-21T03:23:23.150Z"
   }
 }
