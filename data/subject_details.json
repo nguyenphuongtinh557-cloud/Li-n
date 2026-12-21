@@ -9854,6 +9854,25 @@
               "cache": {},
               "updatedAt": null
             }
+          },
+          {
+            "id": "les_1797822842323",
+            "title": "Giản đồ dòng và đường bao hệ thống là gì? Tại sao cần xác\n3.\nđịnh đường bao hệ thống trước khi thiết lập phương trình cân\nbằng vật chất?",
+            "duration": "10:00",
+            "status": "published",
+            "type": "editor",
+            "blocks": [],
+            "content": "",
+            "description": "",
+            "order": 2,
+            "updatedAt": "2026-12-21T03:14:02.340Z",
+            "aiSummary": {
+              "enabled": false,
+              "contentHash": "",
+              "status": "none",
+              "cache": {},
+              "updatedAt": null
+            }
           }
         ],
         "order": 0
@@ -9861,6 +9880,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:13:39.590Z"
+    "updatedAt": "2026-12-21T03:14:02.265Z"
   }
 }
