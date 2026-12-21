@@ -173,6 +173,7 @@ const CHAPTERS = {
 };
 
 const SUBJECT_CHAPTER_LABELS = {
+  FT4460: { 1: 'Cân bằng vật chất' },
   FT4488: {
     1: 'Chương 1: Nguyên liệu rau quả',
     2: 'Chương 2: Thu hoạch rau quả',

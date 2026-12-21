@@ -6,6 +6,8 @@
 import { pushToGitHub, pushUserRolesToServer, pushCustomSubjectsToServer, pushAnnouncementToServer, deleteAnnouncementFromServer, pushArticlesToServer, pushResourceToServer, deleteResourceFromServer, pushFeedbackToServer, updateFeedbackOnServer, deleteFeedbackFromServer, pushSubjectDetailsToServer, isLocalSubjectDetailsEditor, persistSubjectDetailsLocally } from './sync.js';
 import { FT4488_SEED_QUESTIONS } from '../data/seed_questions_ft4488.js';
 import { FT4498_SEED_QUESTIONS } from '../data/seed_questions_ft4498.js';
+import { FT4457_QUESTIONS } from '../data/seed_questions_ft4457.js';
+import { FT4460_SEED_QUESTIONS } from '../data/seed_questions_ft4460.js';
 
 const KEYS = {
   BANK: 'qlcl_question_bank',
@@ -27,8 +29,23 @@ const KEYS = {
   STATIC_QUESTION_OVERRIDES: 'qlcl_static_question_overrides',
 };
 
-// Ngân hàng tĩnh FT4488 + FT4498: luôn có sẵn khi đọc, không chiếm quota localStorage.
-const STATIC_BANK = [...FT4488_SEED_QUESTIONS, ...FT4498_SEED_QUESTIONS].map(q => ({ ...q, _seed: true, _static: true }));
+// Ngân hàng tĩnh: luôn có sẵn khi đọc, không chiếm quota localStorage.
+// FT4457 dùng schema khác (subject/id chuỗi/chapter chữ) nên chuẩn hóa về dạng chung.
+const FT4457_SEED_QUESTIONS = FT4457_QUESTIONS.map((q, index) => ({
+  ...q,
+  id: Number.isFinite(Number(q.id)) ? Number(q.id) : 920001 + index,
+  subjectId: q.subjectId || q.subject || 'FT4457',
+  chapter: q.chapter ?? 0,
+  _seed: true,
+  _static: true
+}));
+
+const STATIC_BANK = [
+  ...FT4488_SEED_QUESTIONS,
+  ...FT4498_SEED_QUESTIONS,
+  ...FT4457_SEED_QUESTIONS,
+  ...FT4460_SEED_QUESTIONS
+].map(q => ({ ...q, _seed: true, _static: true }));
 const STATIC_BANK_BY_ID = new Map(STATIC_BANK.map(q => [q.id, q]));
 let subjectDetailsSessionCache = null;
 
