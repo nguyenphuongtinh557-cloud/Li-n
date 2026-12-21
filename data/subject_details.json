@@ -9892,6 +9892,25 @@
               "cache": {},
               "updatedAt": null
             }
+          },
+          {
+            "id": "les_1797822875259",
+            "title": "Phân biệt cân bằng vật chất tổng quát và cân bằng vật chất\n5.\ntheo cấu tử. Viết phương trình và cho ví dụ minh họa.",
+            "duration": "10:00",
+            "status": "published",
+            "type": "editor",
+            "blocks": [],
+            "content": "",
+            "description": "",
+            "order": 4,
+            "updatedAt": "2026-12-21T03:14:35.343Z",
+            "aiSummary": {
+              "enabled": false,
+              "contentHash": "",
+              "status": "none",
+              "cache": {},
+              "updatedAt": null
+            }
           }
         ],
         "order": 0
@@ -9899,6 +9918,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:14:16.922Z"
+    "updatedAt": "2026-12-21T03:14:35.547Z"
   }
 }
