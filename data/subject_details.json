@@ -9956,6 +9956,25 @@
               "cache": {},
               "updatedAt": null
             }
+          },
+          {
+            "id": "les_1797823003210",
+            "title": "Phân tích sự khác biệt giữa cân bằng vật chất trong quá trình\nchế biến có biến đổi vật lý (sấy, cô đặc, phối trộn) và quá\ntrình có biến đổi sinh hóa (lên men). Giải thích vì sao trong\nquá trình lên men, khối lượng của một cấu tử có thể giảm\nnhưng định luật bảo toàn khối lượng vẫn được đảm bảo.",
+            "duration": "10:00",
+            "status": "published",
+            "type": "editor",
+            "blocks": [],
+            "content": "",
+            "description": "",
+            "order": 2,
+            "updatedAt": "2026-12-21T03:16:43.229Z",
+            "aiSummary": {
+              "enabled": false,
+              "contentHash": "",
+              "status": "none",
+              "cache": {},
+              "updatedAt": null
+            }
           }
         ],
         "order": 1
@@ -9963,6 +9982,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:16:27.228Z"
+    "updatedAt": "2026-12-21T03:16:43.537Z"
   }
 }
