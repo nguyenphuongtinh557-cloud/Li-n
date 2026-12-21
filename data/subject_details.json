@@ -9961,11 +9961,19 @@
         "lessons": [
           {
             "id": "les_1797822910936",
-            "title": "Trong một dây chuyền chế biến thực phẩm gồm nhiều công\nđoạn liên tiếp, việc lựa chọn đường bao hệ thống khác nhau\nảnh hưởng như thế nào đến quá trình thiết lập phương trình\ncân bằng vật chất? Phân tích ưu điểm và hạn chế của việc lựa\nchọn đường bao cho từng thiết bị so với toàn bộ dầy chuyền.",
+            "title": "Trong một dây chuyền chế biến thực phẩm gồm nhiều côngđoạn liên tiếp, việc lựa chọn đường bao hệ thống khác nhauảnh hưởng như thế nào đến quá trình thiết lập phương trìnhcân bằng vật chất? Phân tích ưu điểm và hạn chế của việc lựachọn đường bao cho từng thiết bị so với toàn bộ dầy chuyền.",
             "duration": "10:00",
             "status": "published",
             "type": "editor",
-            "blocks": [],
+            "blocks": [
+              {
+                "id": "block_1797823552858_0",
+                "type": "lessonDocument",
+                "content": "<p class=\"MsoNormal\" align=\"justify\">Đường bao (ranh giới hệ thống) là ranh giới giả định do người tính toán vạch ra quanh một thiết bị, một nhóm công đoạn hoặc toàn bộ dây chuyền. Chỉ những dòng vật chất cắt qua đường bao mới được tính là dòng vào hoặc dòng ra của hệ đang xét. Vì vậy, chọn đường bao khác nhau sẽ làm thay đổi tập hợp các dòng đưa vào phương trình, số ẩn số cần tìm và số phương trình độc lập có thể lập. Phương trình cân bằng vật chất tổng quát trong một khoảng thời gian là:</p>\n<p class=\"MsoNormal\" align=\"center\"><strong>Tổng vào = Tổng ra + Lượng tích lũy</strong></p>\n<p class=\"MsoNormal\" align=\"justify\"><span style=\"font-family: Times New Roman;\">Ở trạng thái ổn định (không tích lũy), tổng vào bằng tổng ra. Với từng cấu tử không tham gia phản ứng, ta lập phương trình tương tự cho riêng cấu tử đó. Nếu có phản ứng, phải tính thêm lượng sinh ra và lượng tiêu hao.</span></p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Đường bao quanh từng thiết bị.</strong> Ưu điểm của cách chọn này là thấy rõ dòng vào, dòng ra và hao hụt tại mỗi công đoạn, nhờ đó dễ khoanh vùng nơi thất thoát và tính được tải của từng thiết bị. Hạn chế là cần nhiều số liệu trung gian, số phương trình và số ẩn tăng lên, đồng thời phải theo dõi cẩn thận các dòng nối giữa các thiết bị.</p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Đường bao quanh toàn bộ dây chuyền.</strong> Ưu điểm là các dòng nội bộ không cắt đường bao nên triệt tiêu khi cộng các cân bằng công đoạn; chỉ cần số liệu đầu vào và đầu ra nên tính nhanh được tổng lượng nguyên liệu, sản phẩm và phụ phẩm. Hạn chế là không cho biết chênh lệch phát sinh ở công đoạn nào, và thường không đủ phương trình để xác định các dòng trung gian.</p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Ví dụ.</strong> Trong chuỗi cô đặc → kết tinh → ly tâm → sấy, dịch đi từ thiết bị cô đặc sang thiết bị kết tinh là dòng ra của thiết bị này và là dòng vào của thiết bị kia. Khi xét toàn dây chuyền, dòng này nằm bên trong đường bao nên không xuất hiện trong phương trình, trong khi hơi nước và dịch mẹ rời khỏi dây chuyền vẫn phải được tính trong cân bằng tổng.</p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Kết luận.</strong> Trong thực tế nên lập cân bằng tổng cho toàn dây chuyền trước để kiểm tra tổng thể, sau đó mới lập cân bằng cho từng công đoạn hoặc nhóm công đoạn cần làm rõ.</p>",
+                "settings": {},
+                "order": 0
+              }
+            ],
             "content": "",
             "description": "",
             "order": 0,
@@ -10022,6 +10030,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:23:23.150Z"
+    "updatedAt": "2026-12-21T03:25:52.865Z"
   }
 }
