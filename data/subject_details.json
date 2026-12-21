@@ -9988,11 +9988,19 @@
           },
           {
             "id": "les_1797822986853",
-            "title": "Trong quá trình sản xuất thực phẩm, khối lượng nguyên liệu\nđầu vào có thể lớn hơn tổng khối lượng sản phẩm và phụ\n2.\nphẩm thu được. Hãy phân tích các nguyên nhân có thể dẫn\nđến sự chênh lệch này. Đề xuất phương pháp kiểm tra và xác\nđịnh các dòng vật chất chưa được tính đến.",
+            "title": "Trong quá trình sản xuất thực phẩm, khối lượng nguyên liệuđầu vào có thể lớn hơn tổng khối lượng sản phẩm và phụ2.phẩm thu được. Hãy phân tích các nguyên nhân có thể dẫnđến sự chênh lệch này. Đề xuất phương pháp kiểm tra và xácđịnh các dòng vật chất chưa được tính đến.",
             "duration": "10:00",
             "status": "published",
             "type": "editor",
-            "blocks": [],
+            "blocks": [
+              {
+                "id": "block_1797823593900_0",
+                "type": "lessonDocument",
+                "content": "<p class=\"MsoNormal\" align=\"justify\">Theo định luật bảo toàn khối lượng, vật chất không tự mất đi. Khi khối lượng nguyên liệu lớn hơn tổng sản phẩm và phụ phẩm đã ghi nhận, nghĩa là có một phần vật chất rời khỏi hệ mà chưa được tính, hoặc còn nằm lại trong hệ, hoặc số liệu đo có sai số.</p>\n<h2><strong>a) Nguyên nhân chênh lệch</strong></h2>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Thứ nhất,</strong> do bay hơi: nước và các chất dễ bay hơi thoát ra khi gia nhiệt, sấy, cô đặc hoặc chiên.</p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Thứ hai,</strong> do các dòng thải chưa được ghi nhận: nước rửa, dịch thải, bã lọc và khí thải mang theo vật chất. Đáng chú ý, một phần chất hòa tan trong nguyên liệu có thể đi theo nước rửa và bị bỏ đi.</p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Thứ ba,</strong> do hao hụt cơ học: nguyên liệu rơi vãi, rò rỉ hoặc bám dính trên thiết bị và đường ống.</p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Thứ tư,</strong> do lượng tồn đọng (tích lũy): vật chất còn nằm trong bồn, đường ống và thiết bị tại thời điểm kết thúc nhưng chưa được tính vào cân bằng.</p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Thứ năm,</strong> do con người, thiết bị và quy trình: thao tác chưa đúng (ví dụ gọt bỏ quá nhiều phần ăn được), thiết bị hoạt động chưa phù hợp, nhiệt độ hoặc thời gian xử lý không đúng yêu cầu.</p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Thứ sáu,</strong> do sai số đo lường: cân, đo lưu lượng, lấy mẫu hoặc ghi chép chưa chính xác. Sai số này có thể tạo ra chênh lệch biểu kiến dù thực tế không có hao hụt tương ứng. Ngoài ra cũng cần kiểm tra xem các dòng nước và nguyên liệu phụ đi vào có bị bỏ sót hay không.</p>\n<h2><strong>b) Phương pháp kiểm tra và xác định các dòng chưa tính</strong></h2>\n<p class=\"15\" align=\"justify\"><!-- [if !supportLists]--><span style=\"mso-list: Ignore;\">Bước 1. </span><!--[endif]-->Chọn đường bao và cùng một mẻ (hoặc cùng một khoảng thời gian) cho mọi số liệu.</p>\n<p class=\"15\" align=\"justify\"><!-- [if !supportLists]--><span style=\"mso-list: Ignore;\">Bước 2. </span><!--[endif]-->Vẽ giản đồ dòng, liệt kê đầy đủ các dòng vào, dòng ra, cùng lượng tồn đầu kỳ và cuối kỳ.</p>\n<p class=\"15\" align=\"justify\"><!-- [if !supportLists]--><span style=\"mso-list: Ignore;\">Bước 3. </span><!--[endif]-->Cân hoặc đo lưu lượng các dòng chính và dòng phụ; khi cần, xác định độ ẩm hoặc hàm lượng chất khô. Kiểm tra và hiệu chuẩn dụng cụ đo.</p>\n<p class=\"15\" align=\"justify\"><!-- [if !supportLists]--><span style=\"mso-list: Ignore;\">Bước 4. </span><!--[endif]-->Tính phần chưa khép kín: <strong>R = Tổng vào − Tổng ra đã ghi nhận − Thay đổi lượng tồn</strong>. Nếu R &gt; 0, có thể còn dòng ra chưa được tính hoặc có sai số đo, cần đo kiểm trước khi kết luận.</p>\n<p class=\"15\" align=\"justify\"><!-- [if !supportLists]--><span style=\"mso-list: Ignore;\">Bước 5. </span><!--[endif]-->Lập cân bằng riêng cho từng công đoạn và từng cấu tử (nước, chất khô) để khoanh vùng nơi thất thoát.</p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Ví dụ minh họa.</strong> Nguyên liệu 1.000 kg, sản phẩm 600 kg, phụ phẩm 250 kg thì chênh lệch là 150 kg. Chưa thể kết luận cả 150 kg là nước bay hơi; cần kiểm tra thêm lượng bay hơi, dòng thải, lượng tồn đọng và sai số đo.</p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Lưu ý khi cân mẫu sau sấy.</strong> Nếu cân khi mẫu còn nóng, kết quả bị sai do mẫu còn bay hơi và luồng không khí nóng; nếu để nguội ngoài không khí, mẫu hút ẩm trở lại. Do đó nên làm nguội trong bình hút ẩm hoặc dụng cụ kín, khô rồi cân theo cùng một quy trình. Khi cần khối lượng khô, phải sấy đến khối lượng không đổi.</p>",
+                "settings": {},
+                "order": 0
+              }
+            ],
             "content": "",
             "description": "",
             "order": 1,
@@ -10030,6 +10038,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:25:52.865Z"
+    "updatedAt": "2026-12-21T03:26:33.925Z"
   }
 }
