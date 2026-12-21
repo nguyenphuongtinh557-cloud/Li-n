@@ -10015,11 +10015,19 @@
           },
           {
             "id": "les_1797823003210",
-            "title": "Phân tích sự khác biệt giữa cân bằng vật chất trong quá trình\nchế biến có biến đổi vật lý (sấy, cô đặc, phối trộn) và quá\ntrình có biến đổi sinh hóa (lên men). Giải thích vì sao trong\nquá trình lên men, khối lượng của một cấu tử có thể giảm\nnhưng định luật bảo toàn khối lượng vẫn được đảm bảo.",
+            "title": "Phân tích sự khác biệt giữa cân bằng vật chất trong quá trìnhchế biến có biến đổi vật lý (sấy, cô đặc, phối trộn) và quátrình có biến đổi sinh hóa (lên men). Giải thích vì sao trongquá trình lên men, khối lượng của một cấu tử có thể giảmnhưng định luật bảo toàn khối lượng vẫn được đảm bảo.",
             "duration": "10:00",
             "status": "published",
             "type": "editor",
-            "blocks": [],
+            "blocks": [
+              {
+                "id": "block_1797823702160_0",
+                "type": "lessonDocument",
+                "content": "<p class=\"MsoNormal\" align=\"justify\"><strong>Quá trình biến đổi vật lý</strong> (sấy, cô đặc, phối trộn) không làm thay đổi bản chất hóa học của các cấu tử mà chỉ phân bố lại chúng giữa các pha hoặc các dòng. Khi sấy, nước rời khỏi nguyên liệu nên nguyên liệu khô hơn nhưng chất khô được bảo toàn. Khi cô đặc, nước bay hơi làm dung dịch đậm đặc hơn, còn chất tan không bay hơi được bảo toàn. Khi phối trộn, nồng độ thay đổi do các dòng được trộn lại, nhưng tổng lượng mỗi cấu tử từ các dòng vào bằng lượng ra nếu không có tích lũy. Như vậy, với các quá trình này, nếu không thất thoát thì khối lượng từng cấu tử cũng được bảo toàn.</p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Quá trình biến đổi sinh hóa</strong> (lên men) thì khác: một số cấu tử bị vi sinh vật tiêu thụ và chuyển thành các cấu tử khác. Vì vậy không thể mặc nhiên coi khối lượng từng cấu tử là không đổi. Cân bằng cho cấu tử A phải có thêm số hạng phản ứng:</p>\n<p class=\"MsoNormal\" align=\"center\"><strong>Vào A + A sinh ra = Ra A + A tiêu hao + A tích lũy</strong></p>\n<p class=\"MsoNormal\" align=\"justify\"><strong>Vì sao một cấu tử giảm nhưng định luật bảo toàn khối lượng vẫn đúng?</strong> Định luật bảo toàn khối lượng áp dụng cho tổng khối lượng của cả hệ, không áp dụng riêng cho từng cấu tử khi có phản ứng. Lượng đường giảm là vì đường được chuyển hóa thành các chất khác; khối lượng đó không biến mất mà chuyển sang các sản phẩm. Lấy lên men rượu làm ví dụ:</p>\n<p class=\"MsoNormal\" align=\"center\"><strong>C</strong><strong><sub>6</sub></strong><strong>H</strong><strong><sub>12</sub></strong><strong>O</strong><strong><sub>6</sub></strong><strong>  <span style=\"font-family: Times New Roman;\">→  2 C</span></strong><strong><sub>2</sub></strong><strong>H</strong><strong><sub>5</sub></strong><strong>OH  +  2 CO</strong><strong><sub>2</sub></strong></p>\n<p class=\"MsoNormal\" align=\"center\"><strong>180 g  →  92 g  +  88 g        (92 + 88 = 180)</strong></p>\n<p class=\"MsoNormal\" align=\"justify\">Đường giảm, ethanol và CO₂ tăng, còn tổng khối lượng giữ nguyên. Nếu CO₂ thoát ra ngoài thì khối lượng dịch lên men đo được sẽ giảm; đó là do khí rời khỏi đường bao chứ không phải khối lượng bị mất đi. Khi tính đủ mọi chất, kể cả khí thoát ra, lượng còn trong hệ và các dòng vào khác, tổng khối lượng vẫn cân bằng.</p>\n<h1><strong>Kết luận</strong></h1>\n<p class=\"MsoNormal\" align=\"justify\">Việc chọn đường bao quyết định cách lập và mức độ chi tiết của phương trình cân bằng vật chất: đường bao toàn dây chuyền cho cái nhìn tổng thể, đường bao từng thiết bị giúp định vị hao hụt. Khi nguyên liệu vào lớn hơn sản phẩm và phụ phẩm, cần rà soát các dòng bay hơi, dòng thải, lượng tồn và sai số đo để tìm phần vật chất chưa được tính. Cuối cùng, cân bằng tổng khối lượng luôn đúng cho cả quá trình vật lý và sinh hóa, còn cân bằng từng cấu tử chỉ đơn giản (vào = ra) khi không có phản ứng; khi có lên men phải thêm số hạng sinh ra và tiêu hao.</p>",
+                "settings": {},
+                "order": 0
+              }
+            ],
             "content": "",
             "description": "",
             "order": 2,
@@ -10038,6 +10046,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:26:33.925Z"
+    "updatedAt": "2026-12-21T03:28:22.673Z"
   }
 }
