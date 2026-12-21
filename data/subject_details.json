@@ -9835,6 +9835,25 @@
               "cache": {},
               "updatedAt": null
             }
+          },
+          {
+            "id": "les_1797822819766",
+            "title": "Phân biệt quá trình gián đoạn và quá trình liên tục. Cho ví dụ\n2.\nminh họa trong sản xuất thực phẩm.",
+            "duration": "10:00",
+            "status": "published",
+            "type": "editor",
+            "blocks": [],
+            "content": "",
+            "description": "",
+            "order": 1,
+            "updatedAt": "2026-12-21T03:13:39.811Z",
+            "aiSummary": {
+              "enabled": false,
+              "contentHash": "",
+              "status": "none",
+              "cache": {},
+              "updatedAt": null
+            }
           }
         ],
         "order": 0
@@ -9842,6 +9861,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:13:17.125Z"
+    "updatedAt": "2026-12-21T03:13:39.590Z"
   }
 }
