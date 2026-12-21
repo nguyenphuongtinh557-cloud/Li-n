@@ -9776,5 +9776,52 @@
     "introCanvas": [],
     "introCanvasHeight": 620,
     "updatedAt": "2026-11-10T12:53:48.136Z"
+  },
+  "FT4460": {
+    "subjectId": "FT4460",
+    "code": "FT4460",
+    "name": "",
+    "status": "published",
+    "banner": "",
+    "shortDesc": "",
+    "credits": 3,
+    "semester": 1,
+    "program": "Chương trình Đào tạo Đại học",
+    "intro": "",
+    "cards": {
+      "objectives": {
+        "title": "Mục tiêu môn học",
+        "content": ""
+      },
+      "mainContent": {
+        "title": "Nội dung chính",
+        "content": ""
+      },
+      "targetAudience": {
+        "title": "Đối tượng học",
+        "content": ""
+      },
+      "learningFormat": {
+        "title": "Hình thức học",
+        "content": ""
+      }
+    },
+    "instructor": {
+      "name": "",
+      "role": "Giảng viên phụ trách",
+      "avatar": "",
+      "email": ""
+    },
+    "chapters": [
+      {
+        "id": "chap_1797822791733",
+        "title": "Câu hỏi thảo luận",
+        "lessons": [],
+        "order": 0
+      }
+    ],
+    "introCanvas": [],
+    "introCanvasHeight": 620,
+    "updatedAt": "2026-12-21T03:13:11.786Z"
   }
 }
