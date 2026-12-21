@@ -9937,6 +9937,25 @@
               "cache": {},
               "updatedAt": null
             }
+          },
+          {
+            "id": "les_1797822986853",
+            "title": "Trong quá trình sản xuất thực phẩm, khối lượng nguyên liệu\nđầu vào có thể lớn hơn tổng khối lượng sản phẩm và phụ\n2.\nphẩm thu được. Hãy phân tích các nguyên nhân có thể dẫn\nđến sự chênh lệch này. Đề xuất phương pháp kiểm tra và xác\nđịnh các dòng vật chất chưa được tính đến.",
+            "duration": "10:00",
+            "status": "published",
+            "type": "editor",
+            "blocks": [],
+            "content": "",
+            "description": "",
+            "order": 1,
+            "updatedAt": "2026-12-21T03:16:26.864Z",
+            "aiSummary": {
+              "enabled": false,
+              "contentHash": "",
+              "status": "none",
+              "cache": {},
+              "updatedAt": null
+            }
           }
         ],
         "order": 1
@@ -9944,6 +9963,6 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-21T03:15:11.188Z"
+    "updatedAt": "2026-12-21T03:16:27.228Z"
   }
 }
