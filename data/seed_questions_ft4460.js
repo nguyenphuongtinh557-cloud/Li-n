@@ -1,17 +1,17 @@
-/** FT4460 · Cân bằng vật chất · 100 câu từ hai bản tự luận. */
+/** FT4460 · Cân bằng vật chất · 100 câu đã rà soát. */
 export const FT4460_SEED_QUESTIONS = [
   {
     "id": 946001,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cân bằng vật chất theo dõi những lượng nào?",
+    "q": "Khi lập cân bằng vật chất cho một hệ chế biến, cần theo dõi những lượng nào?",
     "options": [
-      "Chỉ lượng nguyên liệu và thời gian",
-      "Chỉ lượng sản phẩm và nhiệt độ",
+      "Thể tích thiết bị và lưu lượng cấp liệu",
       "Lượng vào, ra và thay đổi lượng tích lũy",
-      "Chỉ lượng vào và kích thước thiết bị"
+      "Khối lượng nguyên liệu và thời gian vận hành",
+      "Khối lượng sản phẩm và nhiệt độ xử lý"
     ],
-    "correct": 2,
+    "correct": 1,
     "exp": "Cân bằng vật chất là phương pháp tính lượng vật chất đi vào, đi ra và sự thay đổi lượng vật chất tích lũy trong một hệ thống.",
     "difficulty": 1,
     "bloom": "understand",
@@ -24,12 +24,12 @@ export const FT4460_SEED_QUESTIONS = [
     "chapter": 1,
     "q": "Định luật bảo toàn khối lượng khẳng định điều gì?",
     "options": [
-      "Khối lượng ra luôn bằng khối lượng nguyên liệu chính",
-      "Chỉ sản phẩm chính được bảo toàn",
-      "Mỗi cấu tử luôn giữ nguyên khối lượng",
-      "Tổng khối lượng được bảo toàn"
+      "Khối lượng sản phẩm chính luôn bằng nguyên liệu chính",
+      "Tổng khối lượng được bảo toàn",
+      "Khối lượng từng cấu tử luôn giữ nguyên",
+      "Khối lượng dòng ra luôn bằng dòng vào dù có tích lũy"
     ],
-    "correct": 3,
+    "correct": 1,
     "exp": "tổng khối lượng không tự sinh ra hoặc mất đi trong quá trình.",
     "difficulty": 1,
     "bloom": "understand",
@@ -40,12 +40,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946003,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Biểu thức nào mô tả cân bằng tổng khối lượng?",
+    "q": "Trong một khoảng thời gian, phương trình cân bằng tổng khối lượng của hệ là gì?",
     "options": [
-      "Ra = vào + tích lũy",
-      "Vào + ra = tích lũy",
+      "Tổng ra = tổng vào + tích lũy",
+      "Tổng vào + tổng ra = tích lũy",
       "Vào = ra + tích lũy",
-      "Vào = ra − tích lũy"
+      "Tổng vào = tổng ra − tích lũy"
     ],
     "correct": 2,
     "exp": "Tổng khối lượng vào = Tổng khối lượng ra + Lượng tích lũy.",
@@ -60,12 +60,12 @@ export const FT4460_SEED_QUESTIONS = [
     "chapter": 1,
     "q": "Lượng tích lũy trong một khoảng thời gian được tính thế nào?",
     "options": [
-      "Khối lượng ra trừ khối lượng vào",
-      "Tổng khối lượng cuối và đầu",
-      "Khối lượng cuối trừ khối lượng đầu",
-      "Khối lượng đầu trừ khối lượng cuối"
+      "Khối lượng đầu trừ khối lượng cuối",
+      "Tổng khối lượng vào trừ khối lượng cuối",
+      "Tổng khối lượng đầu và cuối",
+      "Khối lượng cuối trừ khối lượng đầu"
     ],
-    "correct": 2,
+    "correct": 3,
     "exp": "Lượng tích lũy là khối lượng cuối trừ khối lượng đầu trong hệ.",
     "difficulty": 1,
     "bloom": "understand",
@@ -76,14 +76,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946005,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Ở trạng thái ổn định, lượng tích lũy bằng bao nhiêu?",
+    "q": "Với hệ vận hành ở trạng thái ổn định, lượng tích lũy khối lượng bằng bao nhiêu?",
     "options": [
-      "Tổng lượng sản phẩm",
-      "Tổng lượng ra",
-      "0",
-      "Tổng lượng vào"
+      "Bằng tổng khối lượng dòng ra",
+      "Bằng chênh lệch giữa dòng vào và dòng ra chính",
+      "Bằng tổng khối lượng dòng vào",
+      "0"
     ],
-    "correct": 2,
+    "correct": 3,
     "exp": "Khi hệ ở trạng thái ổn định, lượng tích lũy bằng 0.",
     "difficulty": 1,
     "bloom": "understand",
@@ -96,12 +96,12 @@ export const FT4460_SEED_QUESTIONS = [
     "chapter": 1,
     "q": "Cân bằng tổng rút gọn ra sao khi hệ ổn định?",
     "options": [
-      "Tổng vào = 0",
-      "Tổng vào = tổng ra",
       "Tổng ra = 0",
-      "Tổng vào = tổng ra + tổng ra"
+      "Tổng vào = 2 × tổng ra",
+      "Tổng vào = 0",
+      "Tổng vào = tổng ra"
     ],
-    "correct": 1,
+    "correct": 3,
     "exp": "Khi hệ ở trạng thái ổn định, lượng tích lũy bằng 0.",
     "difficulty": 1,
     "bloom": "understand",
@@ -112,12 +112,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946007,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cân bằng vật chất giúp xác định những lượng nào?",
+    "q": "Khi dùng cân bằng vật chất để tính lượng nguyên liệu và các dòng thu được, nhóm đại lượng nào cần xác định?",
     "options": [
-      "Chỉ nguyên liệu và thời gian",
-      "Chỉ phụ phẩm và kích thước",
+      "Áp suất và công suất của thiết bị",
+      "Nhiệt độ và thời gian của từng công đoạn",
       "Nguyên liệu, sản phẩm và phụ phẩm",
-      "Chỉ sản phẩm và nhiệt độ"
+      "Thể tích và diện tích truyền nhiệt của thiết bị"
     ],
     "correct": 2,
     "exp": "tính lượng nguyên liệu, sản phẩm và phụ phẩm",
@@ -130,12 +130,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946008,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cân bằng vật chất giúp đánh giá cặp đại lượng nào?",
+    "q": "Khi đánh giá mức độ sử dụng nguyên liệu bằng cân bằng vật chất, cặp chỉ tiêu nào phù hợp?",
     "options": [
       "Hao hụt và hiệu suất thu hồi",
-      "Lượng tồn đầu và cuối kỳ",
       "Nhiệt độ và thời gian xử lý",
-      "Khối lượng đầu và nhiệt độ cuối"
+      "Công suất và diện tích truyền nhiệt",
+      "Áp suất và nhiệt độ vận hành"
     ],
     "correct": 0,
     "exp": "xác định hao hụt, đánh giá hiệu suất thu hồi",
@@ -148,12 +148,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946009,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Sau phối trộn, cân bằng vật chất có thể dùng để tính gì?",
+    "q": "Khi phối trộn các dòng nguyên liệu có thành phần khác nhau, cân bằng vật chất giúp tính đại lượng nào của hỗn hợp?",
     "options": [
-      "Chỉ thời gian phối trộn",
+      "Thời gian cần để trộn đồng đều",
       "Thành phần hỗn hợp",
-      "Chỉ lượng phụ phẩm trước trộn",
-      "Chỉ kích thước thiết bị"
+      "Nhiệt độ cân bằng sau khi trộn",
+      "Công suất động cơ khuấy"
     ],
     "correct": 1,
     "exp": "tính thành phần sau phối trộn",
@@ -166,14 +166,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946010,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cân bằng vật chất hỗ trợ công việc thiết kế nào?",
+    "q": "Khi thiết kế dây chuyền, kết quả cân bằng vật chất hỗ trợ quyết định nào?",
     "options": [
+      "Nhiệt độ gia nhiệt tối ưu",
       "Chọn kích thước thiết bị",
-      "Chọn căn bản thời gian",
-      "Tính lượng nước bay hơi",
-      "Xác định thành phần phối trộn"
+      "Diện tích truyền nhiệt khi chưa có dữ liệu nhiệt",
+      "Thời gian gia nhiệt cần thiết"
     ],
-    "correct": 0,
+    "correct": 1,
     "exp": "hỗ trợ chọn kích thước thiết bị.",
     "difficulty": 1,
     "bloom": "understand",
@@ -186,12 +186,12 @@ export const FT4460_SEED_QUESTIONS = [
     "chapter": 1,
     "q": "Quá trình gián đoạn vận hành theo cách nào?",
     "options": [
-      "Nạp liên tục và chỉ lấy khi kết thúc mọi mẻ",
-      "Nạp, xử lý và lấy sản phẩm theo mẻ",
-      "Cấp và lấy sản phẩm liên tục",
-      "Chỉ lấy sản phẩm mà không nạp liệu"
+      "Cấp liệu theo mẻ nhưng lấy sản phẩm liên tục",
+      "Cấp liệu và lấy sản phẩm đồng thời liên tục",
+      "Cấp liệu liên tục và lấy sản phẩm theo từng mẻ",
+      "Nạp, xử lý và lấy sản phẩm theo mẻ"
     ],
-    "correct": 1,
+    "correct": 3,
     "exp": "nguyên liệu được nạp theo từng mẻ, xử lý rồi lấy sản phẩm ra.",
     "difficulty": 1,
     "bloom": "understand",
@@ -202,14 +202,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946012,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trong một mẻ, lượng hoặc thành phần vật chất trong thiết bị có thể thế nào?",
+    "q": "Trong một mẻ chế biến gián đoạn, lượng hoặc thành phần vật chất trong thiết bị thay đổi thế nào?",
     "options": [
-      "Luôn bằng lượng dòng ra",
-      "Luôn bằng 0",
-      "Bắt buộc không đổi",
-      "Có thể thay đổi"
+      "Luôn bằng lượng nguyên liệu ban đầu",
+      "Luôn giữ nguyên ở mọi thời điểm",
+      "Có thể thay đổi",
+      "Luôn giảm về 0 trong khi xử lý"
     ],
-    "correct": 3,
+    "correct": 2,
     "exp": "Thành phần hoặc lượng vật chất trong thiết bị có thể thay đổi trong một mẻ.",
     "difficulty": 1,
     "bloom": "understand",
@@ -220,14 +220,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946013,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Ví dụ nào trong tài liệu minh họa quá trình gián đoạn?",
+    "q": "Trường hợp nào là ví dụ của quá trình chế biến gián đoạn?",
     "options": [
+      "Dòng dịch qua thiết bị cô đặc liên tục",
       "Nấu mứt theo từng mẻ",
-      "Phối trộn liên tục mọi dòng",
-      "Cấp nguyên liệu và lấy sản phẩm liên tục",
-      "Dòng sữa qua thiết bị liên tục"
+      "Phối trộn trong thiết bị được cấp và tháo liên tục",
+      "Thanh trùng dòng sữa liên tục"
     ],
-    "correct": 0,
+    "correct": 1,
     "exp": "Ví dụ, nấu mứt theo từng mẻ trong nồi.",
     "difficulty": 1,
     "bloom": "understand",
@@ -240,10 +240,10 @@ export const FT4460_SEED_QUESTIONS = [
     "chapter": 1,
     "q": "Dấu hiệu của quá trình liên tục là gì?",
     "options": [
-      "Chỉ lấy sản phẩm liên tục, không cấp liệu",
-      "Chỉ cấp liệu liên tục, không lấy sản phẩm",
+      "Nạp theo từng mẻ, tháo liên tục",
+      "Nạp và tháo theo từng mẻ",
       "Cấp liệu và lấy sản phẩm liên tục",
-      "Chỉ nạp một mẻ rồi lấy một lần"
+      "Nạp liên tục, tháo theo từng mẻ"
     ],
     "correct": 2,
     "exp": "nguyên liệu được cấp và sản phẩm được lấy ra liên tục trong thời gian vận hành.",
@@ -258,12 +258,12 @@ export const FT4460_SEED_QUESTIONS = [
     "chapter": 1,
     "q": "Trong hệ liên tục vận hành ổn định, lượng và thành phần trong hệ thế nào?",
     "options": [
-      "Luôn tăng theo thời gian",
-      "Luôn giảm theo thời gian",
-      "Không đổi theo thời gian",
-      "Bằng tổng lượng đã cấp từ đầu"
+      "Tăng đều theo thời gian vận hành",
+      "Bằng tổng lượng đã cấp từ lúc khởi động",
+      "Giảm đều theo thời gian vận hành",
+      "Không đổi theo thời gian"
     ],
-    "correct": 2,
+    "correct": 3,
     "exp": "Nếu vận hành ổn định, lượng và thành phần vật chất trong hệ không đổi theo thời gian.",
     "difficulty": 1,
     "bloom": "understand",
@@ -274,12 +274,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946016,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Ví dụ nào minh họa quá trình liên tục?",
+    "q": "Trường hợp nào minh họa quá trình chế biến liên tục?",
     "options": [
-      "Nạp nguyên liệu rồi xử lý từng mẻ",
+      "Sấy một khay nguyên liệu rồi lấy ra",
       "Dòng sữa qua thiết bị thanh trùng liên tục",
-      "Nấu mứt theo từng mẻ trong nồi",
-      "Lấy sản phẩm sau khi hoàn tất một mẻ"
+      "Nấu mứt trong nồi theo từng mẻ",
+      "Nạp một mẻ dung dịch vào nồi cô đặc rồi tháo hết"
     ],
     "correct": 1,
     "exp": "Ví dụ, dòng sữa đi liên tục qua thiết bị thanh trùng.",
@@ -294,12 +294,12 @@ export const FT4460_SEED_QUESTIONS = [
     "chapter": 1,
     "q": "Giản đồ dòng biểu diễn điều gì?",
     "options": [
+      "Kích thước hình học của thiết bị",
+      "Sự phân bố nhiệt độ trong thiết bị",
       "Sự di chuyển vật chất qua các công đoạn",
-      "Chỉ tổng khối lượng thiết bị",
-      "Chỉ nhiệt độ ở cuối dây chuyền",
-      "Chỉ thời gian của một mẻ"
+      "Sự thay đổi áp suất theo thời gian"
     ],
-    "correct": 0,
+    "correct": 2,
     "exp": "Giản đồ dòng biểu diễn sự di chuyển của vật chất qua các công đoạn.",
     "difficulty": 1,
     "bloom": "understand",
@@ -310,12 +310,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946018,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trên giản đồ dòng, các khối biểu diễn gì?",
+    "q": "Trên giản đồ dòng của dây chuyền chế biến, các khối thường biểu diễn gì?",
     "options": [
-      "Chỉ ranh giới thời gian",
+      "Các giá trị lưu lượng trên dòng",
       "Thiết bị hoặc công đoạn",
-      "Chỉ thành phần của dòng",
-      "Chỉ lượng nước bay hơi"
+      "Các vị trí lấy mẫu trên dòng",
+      "Các dòng vật chất và chiều chuyển động"
     ],
     "correct": 1,
     "exp": "Các khối biểu diễn thiết bị hoặc công đoạn",
@@ -328,14 +328,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946019,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trên giản đồ dòng, mũi tên biểu diễn gì?",
+    "q": "Trên giản đồ dòng của dây chuyền chế biến, các mũi tên biểu diễn gì?",
     "options": [
-      "Thời gian vận hành và nhiệt độ",
       "Dòng vật chất và chiều chuyển động",
-      "Tên công đoạn và kích thước thiết bị",
-      "Khối lượng thiết bị và lượng tích lũy"
+      "Tên và kích thước của thiết bị",
+      "Khối lượng tích lũy trong thiết bị",
+      "Thời gian vận hành của công đoạn"
     ],
-    "correct": 1,
+    "correct": 0,
     "exp": "các mũi tên biểu diễn dòng vật chất và hướng chuyển động.",
     "difficulty": 1,
     "bloom": "understand",
@@ -346,14 +346,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946020,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Thông tin nào có thể ghi trên dòng của giản đồ?",
+    "q": "Ngoài chiều dòng vật chất, những thông tin nào có thể ghi trên dòng của giản đồ?",
     "options": [
-      "Chỉ lượng tồn cuối kỳ",
-      "Chỉ tên thiết bị và kích thước",
-      "Chỉ thời gian và nhiệt độ",
-      "Khối lượng, lưu lượng và thành phần"
+      "Khối lượng, lưu lượng và thành phần",
+      "Kích thước và vật liệu chế tạo thiết bị",
+      "Nhiệt độ và thời gian dừng máy",
+      "Công suất động cơ và áp suất"
     ],
-    "correct": 3,
+    "correct": 0,
     "exp": "Có thể ghi khối lượng, lưu lượng và thành phần trên các dòng.",
     "difficulty": 1,
     "bloom": "understand",
@@ -364,14 +364,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946021,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Có thể chọn đường bao quanh phạm vi nào?",
+    "q": "Khi lập cân bằng vật chất, có thể vạch đường bao quanh phạm vi nào?",
     "options": [
-      "Chỉ một thiết bị đang vận hành ổn định",
-      "Chỉ toàn bộ dây chuyền sản xuất",
-      "Một thiết bị, nhóm công đoạn hoặc toàn quá trình",
-      "Chỉ dòng sản phẩm cuối và dòng thải"
+      "Các dòng nối thiết bị trong dây chuyền",
+      "Khoảng thời gian của một mẻ",
+      "Phần không gian chứa sản phẩm chính",
+      "Một thiết bị, nhóm công đoạn hoặc toàn quá trình"
     ],
-    "correct": 2,
+    "correct": 3,
     "exp": "Đường bao hệ thống là ranh giới giả định quanh một thiết bị, nhóm công đoạn hoặc toàn bộ quá trình.",
     "difficulty": 1,
     "bloom": "understand",
@@ -382,12 +382,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946022,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Vì sao cần xác định đường bao trước khi lập cân bằng?",
+    "q": "Vì sao cần xác định đường bao trước khi lập cân bằng vật chất?",
     "options": [
       "Để xác định dòng vào và ra của hệ",
-      "Để không cần xác định phạm vi hệ",
-      "Để mọi dòng nội bộ thành dòng ra",
-      "Để bỏ qua dòng thải"
+      "Để thay thế phép đo lưu lượng",
+      "Để xác định khối lượng vỏ thiết bị",
+      "Để xác định nhiệt độ của từng dòng"
     ],
     "correct": 0,
     "exp": "Cần xác định đường bao trước để biết những dòng nào thực sự đi vào hoặc ra khỏi hệ đang xét.",
@@ -400,14 +400,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946023,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi xét toàn hệ, vì sao không cộng dòng hoàn toàn bên trong vào dòng vào hoặc ra?",
+    "q": "Khi lập cân bằng cho toàn dây chuyền, vì sao không tính dòng nối hai thiết bị bên trong như dòng vào hoặc ra của toàn hệ?",
     "options": [
-      "Vì mọi dòng nội bộ đều bay hơi",
-      "Vì dòng nội bộ luôn là chất thải",
-      "Vì dòng nội bộ không có khối lượng",
-      "Để tránh tính trùng dòng nội bộ"
+      "Để tránh tính trùng dòng nội bộ",
+      "Vì dòng nội bộ luôn là dòng thải",
+      "Vì dòng nội bộ không mang cấu tử",
+      "Vì dòng nội bộ luôn có lưu lượng bằng 0"
     ],
-    "correct": 3,
+    "correct": 0,
     "exp": "Dòng nằm hoàn toàn bên trong đường bao không được tính là dòng vào hay ra của toàn hệ, giúp tránh tính trùng.",
     "difficulty": 1,
     "bloom": "understand",
@@ -418,12 +418,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946024,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Căn bản tính là gì?",
+    "q": "Trong bài toán cân bằng vật chất, căn bản tính là gì?",
     "options": [
+      "Khối lượng vật chất tích lũy trong hệ",
       "Cấu tử được chọn để liên kết các dòng",
-      "Lượng vật chất tích lũy trong hệ",
       "Mốc lượng nguyên liệu, sản phẩm hoặc thời gian",
-      "Ranh giới giả định quanh một thiết bị"
+      "Ranh giới giả định quanh thiết bị"
     ],
     "correct": 2,
     "exp": "Căn bản tính là lượng nguyên liệu, sản phẩm hoặc khoảng thời gian được chọn làm mốc tính toán.",
@@ -436,12 +436,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946025,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Căn bản nào thường thuận tiện cho quá trình gián đoạn?",
+    "q": "Với quá trình gián đoạn, căn bản tính nào thường thuận tiện?",
     "options": [
       "Một mẻ hoặc 100 kg nguyên liệu",
-      "Chỉ 1 giờ vận hành liên tục",
-      "Chỉ lượng nước bay hơi",
-      "Luôn là 100 kg sản phẩm khô"
+      "Một giờ vận hành liên tục",
+      "Một phút vận hành liên tục",
+      "Khối lượng thiết bị rỗng"
     ],
     "correct": 0,
     "exp": "Với quá trình gián đoạn, thường chọn lượng nguyên liệu của một mẻ hoặc 100 kg nguyên liệu.",
@@ -454,14 +454,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946026,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Căn bản thời gian thường chọn cho quá trình liên tục là gì?",
+    "q": "Với quá trình liên tục, căn bản thời gian nào thường được chọn để tính lượng vật chất?",
     "options": [
-      "Chỉ thời gian ngừng máy",
-      "100 kg hoặc 1 mẻ bắt buộc",
-      "1 giờ hoặc 1 phút",
-      "Chỉ khối lượng đầu cuối"
+      "Khối lượng thiết bị rỗng",
+      "Nhiệt độ cuối của một mẻ",
+      "Một mẻ nguyên liệu",
+      "1 giờ hoặc 1 phút"
     ],
-    "correct": 2,
+    "correct": 3,
     "exp": "Với quá trình liên tục, thường chọn 1 giờ hoặc 1 phút.",
     "difficulty": 1,
     "bloom": "understand",
@@ -472,14 +472,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946027,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi đề chỉ cho tỉ lệ, chưa cho lượng cụ thể, nên làm gì?",
+    "q": "Nếu đề cân bằng vật chất chỉ cho tỉ lệ các dòng mà không cho lượng cụ thể, nên chọn căn bản tính thế nào?",
     "options": [
-      "Không thể lập cân bằng",
-      "Bắt buộc biết khối lượng thực tế trước",
+      "Chọn khối lượng thiết bị làm căn bản vật chất",
       "Chọn căn bản thuận tiện rồi quy đổi khi cần",
-      "Chọn tùy ý đáp án cuối mà không cân bằng"
+      "Phải biết khối lượng thực tế mới lập được cân bằng",
+      "Đặt lượng tích lũy bằng lượng sản phẩm"
     ],
-    "correct": 2,
+    "correct": 1,
     "exp": "Nếu chỉ cần tỉ lệ và đề không cho lượng cụ thể, có thể chọn một căn bản thuận tiện rồi quy đổi khi cần.",
     "difficulty": 1,
     "bloom": "understand",
@@ -490,14 +490,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946028,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Vật liệu nút có vai trò gì?",
+    "q": "Trong cân bằng vật chất, vật liệu nút có vai trò gì?",
     "options": [
-      "Thay thế toàn bộ đường bao hệ thống",
-      "Chỉ là vật liệu làm thiết bị",
       "Liên kết các dòng bằng cân bằng cấu tử được chọn",
-      "Luôn là dòng có khối lượng lớn nhất"
+      "Xác định kích thước hình học của thiết bị",
+      "Xác định thời gian cần cho một mẻ",
+      "Thay cho việc xác định đường bao hệ"
     ],
-    "correct": 2,
+    "correct": 0,
     "exp": "Vật liệu nút là cấu tử được chọn để liên kết các dòng khi lập cân bằng, thường là cấu tử có khối lượng được bảo toàn trong hệ đang xét.",
     "difficulty": 1,
     "bloom": "understand",
@@ -508,14 +508,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946029,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Tiêu chí chọn vật liệu nút phù hợp là gì?",
+    "q": "Để chọn một cấu tử làm vật liệu nút, cần ưu tiên những đặc điểm nào?",
     "options": [
-      "Phản ứng và chưa biết thành phần",
-      "Có dòng ra chưa được tính đến",
-      "Chỉ có mặt trong dòng chưa đo",
-      "Không phản ứng, rõ thành phần, đủ dòng"
+      "Có lượng thất thoát chưa được tính",
+      "Có mặt trong dòng chưa được đo",
+      "Không phản ứng, rõ thành phần, đủ dòng",
+      "Có phản ứng mạnh và chưa rõ thành phần"
     ],
-    "correct": 3,
+    "correct": 2,
     "exp": "Chọn cấu tử không bị phản ứng, không đi vào các dòng chưa được tính đến, và có thành phần đủ rõ để lập phương trình.",
     "difficulty": 1,
     "bloom": "understand",
@@ -526,14 +526,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946030,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi cô đặc dung dịch đường chỉ mất nước, vì sao có thể chọn đường?",
+    "q": "Khi cô đặc dung dịch đường và chỉ nước bay hơi, vì sao có thể chọn đường làm vật liệu nút?",
     "options": [
-      "Nước và đường đều bay hơi hết",
-      "Đường là dòng hơi ra khỏi hệ",
-      "Khối lượng đường tăng do cô đặc",
-      "Khối lượng đường được bảo toàn"
+      "Khối lượng đường được bảo toàn",
+      "Khối lượng đường giảm cùng lượng nước",
+      "Khối lượng đường tăng cùng nồng độ",
+      "Đường và nước cùng bay hơi theo tỉ lệ"
     ],
-    "correct": 3,
+    "correct": 0,
     "exp": "khi cô đặc dung dịch đường và chỉ nước bay hơi, chọn đường làm vật liệu nút.",
     "difficulty": 1,
     "bloom": "understand",
@@ -544,11 +544,11 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946031,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Điều kiện để chọn chất khô làm vật liệu nút khi sấy là gì?",
+    "q": "Khi chọn chất khô làm vật liệu nút trong quá trình sấy, điều kiện nào cần được bảo đảm?",
     "options": [
-      "Độ ẩm phải giữ nguyên",
-      "Chất khô phải bay hơi hết",
-      "Nước phải giữ nguyên khối lượng",
+      "Độ ẩm phải giữ nguyên trong suốt quá trình",
+      "Khối lượng nước phải giữ nguyên",
+      "Chất khô phải bay hơi cùng nước",
       "Không thất thoát chất khô"
     ],
     "correct": 3,
@@ -562,14 +562,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946032,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cân bằng vật chất tổng quát xét đại lượng nào?",
+    "q": "Cân bằng vật chất tổng quát xét đại lượng nào của các dòng qua hệ?",
     "options": [
+      "Khối lượng từng cấu tử riêng lẻ",
       "Tổng khối lượng của mọi dòng",
-      "Chỉ khối lượng nước",
-      "Chỉ khối lượng sản phẩm chính",
-      "Chỉ khối lượng đường"
+      "Khối lượng nước trong sản phẩm",
+      "Khối lượng đường trong nguyên liệu"
     ],
-    "correct": 0,
+    "correct": 1,
     "exp": "Cân bằng vật chất tổng quát xét tổng khối lượng của mọi dòng.",
     "difficulty": 1,
     "bloom": "understand",
@@ -580,14 +580,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946033,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cân bằng theo cấu tử xét gì?",
+    "q": "Cân bằng theo cấu tử xét đại lượng nào của các dòng qua hệ?",
     "options": [
-      "Khoảng thời gian của từng công đoạn",
-      "Tổng khối lượng của các thiết bị",
-      "Tổng khối lượng của tất cả các dòng",
-      "Khối lượng của từng thành phần trong các dòng"
+      "Tổng khối lượng mọi dòng không phân biệt thành phần",
+      "Khối lượng của từng thành phần trong các dòng",
+      "Thời gian lưu của từng dòng",
+      "Tổng khối lượng của các thiết bị"
     ],
-    "correct": 3,
+    "correct": 1,
     "exp": "Cân bằng theo cấu tử xét riêng khối lượng của từng thành phần, chẳng hạn nước hoặc đường.",
     "difficulty": 1,
     "bloom": "understand",
@@ -600,12 +600,12 @@ export const FT4460_SEED_QUESTIONS = [
     "chapter": 1,
     "q": "Trong hệ không tích lũy, biểu thức cân bằng tổng quát nào đúng?",
     "options": [
-      "Tổng ra = tích lũy",
-      "Tổng vào = tổng ra",
-      "Tổng vào = tích lũy",
-      "Tổng vào + tổng ra = 0"
+      "Tổng vào = lượng tích lũy",
+      "Tổng vào + tổng ra = 0",
+      "Tổng ra = lượng tích lũy",
+      "Tổng vào = tổng ra"
     ],
-    "correct": 1,
+    "correct": 3,
     "exp": "Với hệ không tích lũy, cân bằng tổng quát là:",
     "difficulty": 1,
     "bloom": "understand",
@@ -616,14 +616,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946035,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Với cấu tử A không phản ứng và không tích lũy, cân bằng dùng đại lượng nào?",
+    "q": "Với cấu tử A không phản ứng và không tích lũy, khi lập cân bằng theo A cần tính lượng A trong mỗi dòng bằng cách nào?",
     "options": [
       "Khối lượng dòng chia phần khối lượng A",
+      "Khối lượng dòng cộng phần khối lượng A",
       "Khối lượng dòng nhân phần khối lượng A",
-      "Chỉ cộng phần khối lượng A của các dòng",
-      "Chỉ cộng khối lượng các dòng không xét A"
+      "Khối lượng dòng nhân phần khối lượng B"
     ],
-    "correct": 1,
+    "correct": 2,
     "exp": "Tổng (khối lượng dòng vào × phần khối lượng A) = Tổng (khối lượng dòng ra × phần khối lượng A).",
     "difficulty": 1,
     "bloom": "understand",
@@ -634,14 +634,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946036,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trong ví dụ cô đặc của đề dễ, lượng đường ban đầu là bao nhiêu?",
+    "q": "Cô đặc 100 kg dung dịch chứa 20% đường. Khối lượng đường ban đầu là bao nhiêu?",
     "options": [
       "40 kg",
+      "20 kg",
       "50 kg",
-      "60 kg",
-      "20 kg"
+      "60 kg"
     ],
-    "correct": 3,
+    "correct": 1,
     "exp": "cô đặc 100 kg dung dịch chứa 20% đường lên 50% đường",
     "difficulty": 1,
     "bloom": "understand",
@@ -652,12 +652,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946037,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trong ví dụ cô đặc, khối lượng dung dịch sau cô đặc là bao nhiêu?",
+    "q": "Cô đặc 100 kg dung dịch chứa 20% đường lên 50% đường, giả sử không mất đường. Khối lượng dung dịch sau cô đặc là bao nhiêu?",
     "options": [
-      "20 kg",
+      "50 kg",
       "60 kg",
       "40 kg",
-      "50 kg"
+      "20 kg"
     ],
     "correct": 2,
     "exp": "100 × 0,20 = P × 0,50, suy ra P = 40 kg.",
@@ -670,17 +670,17 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946038,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trong ví dụ cô đặc, lượng nước bay hơi là bao nhiêu?",
+    "q": "Cô đặc 100 kg dung dịch chứa 20% đường lên 50% đường, giả sử chỉ nước bay hơi và không mất đường. Khối lượng nước bay hơi là bao nhiêu?",
     "options": [
+      "80 kg",
+      "20 kg",
       "40 kg",
-      "100 kg",
-      "60 kg",
-      "20 kg"
+      "60 kg"
     ],
-    "correct": 2,
+    "correct": 3,
     "exp": "100 = 40 + W, suy ra W = 60 kg.",
     "difficulty": 1,
-    "bloom": "apply",
+    "bloom": "understand",
     "topic": "Đề dễ · Câu 5 — Cân bằng tổng và cấu tử",
     "sourceQuestion": "Q038"
   },
@@ -688,17 +688,17 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946039,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Giả thiết nào dùng trong ví dụ cô đặc?",
+    "q": "Trong phép tính cô đặc 100 kg dung dịch 20% đường lên 50% đường, giả thiết nào cho phép dùng cân bằng đường để tính khối lượng dung dịch cuối?",
     "options": [
-      "Chỉ nước bay hơi, không mất đường",
-      "Khối lượng dung dịch không đổi",
-      "Đường được tạo thêm trong cô đặc",
-      "Đường và nước cùng bay hơi hết"
+      "Đường được tạo thêm trong khi cô đặc",
+      "Khối lượng dung dịch giữ nguyên khi cô đặc",
+      "Đường được giữ lại trong dung dịch, nước là thành phần bay hơi",
+      "Đường và nước cùng bay hơi theo tỉ lệ"
     ],
-    "correct": 0,
+    "correct": 2,
     "exp": "giả sử chỉ nước bay hơi và không mất đường.",
     "difficulty": 1,
-    "bloom": "apply",
+    "bloom": "understand",
     "topic": "Đề dễ · Câu 5 — Cân bằng tổng và cấu tử",
     "sourceQuestion": "Q039"
   },
@@ -706,14 +706,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946040,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi cấu tử A có phản ứng, phải bổ sung gì vào cân bằng?",
+    "q": "Khi phản ứng làm sinh ra hoặc tiêu hao cấu tử A, cần bổ sung những số hạng nào vào cân bằng của A?",
     "options": [
-      "Lượng sinh ra và tiêu hao A",
-      "Bỏ qua lượng A thay đổi do phản ứng",
-      "Chỉ lượng nước bay hơi",
-      "Chỉ tổng khối lượng thiết bị"
+      "Khối lượng A trong dòng ra, bỏ qua phản ứng",
+      "Tích lũy tổng của hệ thay cho lượng A",
+      "Khối lượng A vào và ra, giả sử không phản ứng",
+      "Lượng sinh ra và tiêu hao A"
     ],
-    "correct": 0,
+    "correct": 3,
     "exp": "Nếu có phản ứng tạo thành hoặc tiêu hao cấu tử A thì cân bằng cấu tử phải tính thêm lượng sinh ra và tiêu hao.",
     "difficulty": 1,
     "bloom": "understand",
@@ -724,14 +724,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946041,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Đường bao hệ thống được hiểu là gì?",
+    "q": "Trong cân bằng vật chất, đường bao hệ thống được hiểu là gì?",
     "options": [
-      "Ranh giới giả định do người tính toán chọn",
-      "Đường chuyển động của một cấu tử",
       "Tổng khối lượng các dòng vào",
-      "Ranh giới luôn trùng với vỏ một thiết bị"
+      "Đường chuyển động của một cấu tử",
+      "Ranh giới luôn trùng với vỏ một thiết bị",
+      "Ranh giới giả định do người tính toán chọn"
     ],
-    "correct": 0,
+    "correct": 3,
     "exp": "Đường bao (ranh giới hệ thống) là ranh giới giả định do người tính toán vạch ra",
     "difficulty": 2,
     "bloom": "understand",
@@ -742,14 +742,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946042,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Dòng nào được tính là dòng vào hoặc ra của hệ đang xét?",
+    "q": "Khi đã vạch đường bao cho một thiết bị, dòng nào được tính là dòng vào hoặc ra của thiết bị đó?",
     "options": [
-      "Dòng cắt qua đường bao",
-      "Chỉ dòng sản phẩm chính",
-      "Mọi dòng giữa hai thiết bị bất kể đường bao",
-      "Mọi dòng nằm trong hệ"
+      "Mọi dòng nằm hoàn toàn bên trong hệ",
+      "Dòng sản phẩm chính dù nằm trong hệ",
+      "Mọi dòng nối hai thiết bị trong hệ",
+      "Dòng cắt qua đường bao"
     ],
-    "correct": 0,
+    "correct": 3,
     "exp": "Chỉ những dòng vật chất cắt qua đường bao mới được tính là dòng vào hoặc dòng ra của hệ đang xét.",
     "difficulty": 2,
     "bloom": "understand",
@@ -760,14 +760,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946043,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Thay đổi đường bao có thể ảnh hưởng gì đến việc lập phương trình?",
+    "q": "Với dây chuyền nhiều công đoạn, thay đổi đường bao có thể làm thay đổi những gì khi lập cân bằng?",
     "options": [
-      "Chỉ thay đổi thứ tự các công đoạn",
-      "Chỉ thay đổi đơn vị và tên các dòng",
+      "Thứ tự công đoạn, còn phạm vi hệ giữ nguyên",
       "Thay đổi dòng cần xét, số ẩn và số phương trình độc lập",
-      "Giữ nguyên mọi dòng, số ẩn và phương trình"
+      "Nhiệt độ và áp suất của mọi dòng",
+      "Tên dòng và đơn vị đo, còn số ẩn giữ nguyên"
     ],
-    "correct": 2,
+    "correct": 1,
     "exp": "chọn đường bao khác nhau sẽ làm thay đổi tập hợp các dòng đưa vào phương trình, số ẩn số cần tìm và số phương trình độc lập có thể lập.",
     "difficulty": 3,
     "bloom": "understand",
@@ -778,11 +778,11 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946044,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trong một khoảng thời gian, phương trình tổng quát là gì?",
+    "q": "Với tổng khối lượng qua một đường bao trong cùng khoảng thời gian, phương trình cân bằng là gì?",
     "options": [
-      "Tổng vào luôn bằng tổng ra",
-      "Tổng ra = tổng vào + tích lũy",
       "Tổng vào + tổng ra = tích lũy",
+      "Tổng vào = tổng ra − tích lũy",
+      "Tổng ra = tổng vào + tích lũy",
       "Tổng vào = tổng ra + tích lũy"
     ],
     "correct": 3,
@@ -796,14 +796,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946045,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Với hệ ổn định, quan hệ tổng vào và tổng ra là gì?",
+    "q": "Với hệ vận hành ổn định và không tích lũy, tổng khối lượng vào và ra có quan hệ gì?",
     "options": [
       "Tổng vào bằng 0",
+      "Tổng vào luôn lớn hơn tổng ra",
       "Tổng vào bằng tổng ra",
-      "Tổng ra bằng lượng tích lũy",
-      "Tổng vào luôn lớn hơn tổng ra"
+      "Tổng ra bằng lượng tích lũy"
     ],
-    "correct": 1,
+    "correct": 2,
     "exp": "Ở trạng thái ổn định (không tích lũy), tổng vào bằng tổng ra.",
     "difficulty": 2,
     "bloom": "understand",
@@ -814,14 +814,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946046,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi cấu tử không tham gia phản ứng, có thể lập cân bằng thế nào?",
+    "q": "Nếu một cấu tử không tham gia phản ứng, có thể lập cân bằng theo cách nào để xác định lượng của cấu tử đó?",
     "options": [
-      "Bỏ qua các dòng chứa cấu tử",
-      "Lập cân bằng riêng cho cấu tử đó",
-      "Bắt buộc thêm lượng sinh ra của cấu tử",
-      "Chỉ lập cân bằng tổng thiết bị"
+      "Cân bằng tổng khối lượng rồi bỏ qua thành phần",
+      "Cân bằng nhiệt cho cấu tử đó",
+      "Cân bằng riêng cho cấu tử đó",
+      "Cân bằng lượng tồn của cấu tử mà bỏ qua dòng vào, ra"
     ],
-    "correct": 1,
+    "correct": 2,
     "exp": "Với từng cấu tử không tham gia phản ứng, ta lập phương trình tương tự cho riêng cấu tử đó.",
     "difficulty": 2,
     "bloom": "understand",
@@ -832,14 +832,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946047,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Ưu điểm của đường bao từng thiết bị là gì?",
+    "q": "Khi chọn đường bao riêng cho từng thiết bị, lợi ích nào giúp tìm vị trí hao hụt?",
     "options": [
-      "Chỉ cần khối lượng đầu và cuối dây chuyền",
-      "Không cần theo dõi thiết bị",
-      "Không cần biết dòng trung gian",
-      "Thấy rõ các dòng và hao hụt tại từng công đoạn"
+      "Thấy rõ các dòng và hao hụt tại từng công đoạn",
+      "Dùng số liệu đầu và cuối dây chuyền thay cho mọi dòng",
+      "Giảm nhu cầu theo dõi các dòng trung gian",
+      "Loại bỏ nhu cầu xác định các ẩn trung gian"
     ],
-    "correct": 3,
+    "correct": 0,
     "exp": "Ưu điểm của cách chọn này là thấy rõ dòng vào, dòng ra và hao hụt tại mỗi công đoạn",
     "difficulty": 2,
     "bloom": "understand",
@@ -850,12 +850,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946048,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cân bằng theo từng thiết bị hỗ trợ xác định gì?",
+    "q": "Khi có số liệu dòng qua từng thiết bị, cân bằng riêng giúp xác định đại lượng nào phục vụ vận hành?",
     "options": [
-      "Chỉ thời gian toàn dây chuyền",
-      "Tải của từng thiết bị",
-      "Chỉ kích thước đường bao",
-      "Chỉ tổng khối lượng sản phẩm cuối"
+      "Tổng thời gian vận hành dây chuyền",
+      "Tải vật chất của từng thiết bị",
+      "Kích thước hình học của đường bao",
+      "Tổng khối lượng sản phẩm cuối dây chuyền"
     ],
     "correct": 1,
     "exp": "tính được tải của từng thiết bị.",
@@ -868,12 +868,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946049,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Hạn chế khi chọn đường bao từng thiết bị là gì?",
+    "q": "So với cân bằng toàn dây chuyền, hạn chế khi lập cân bằng riêng từng thiết bị là gì?",
     "options": [
-      "Không thể xác định dòng vào từng thiết bị",
-      "Không thể tính tải thiết bị",
+      "Dùng một phương trình tổng quát cho từng thiết bị",
+      "Giảm số ẩn trung gian xuống bằng 0",
       "Cần nhiều số liệu, phương trình và ẩn trung gian",
-      "Luôn chỉ cần một phương trình"
+      "Dùng số liệu đầu và cuối toàn hệ để xác định mọi dòng"
     ],
     "correct": 2,
     "exp": "Hạn chế là cần nhiều số liệu trung gian, số phương trình và số ẩn tăng lên",
@@ -886,14 +886,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946050,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi cân bằng từng thiết bị, cần theo dõi kỹ dòng nào?",
+    "q": "Khi lập cân bằng riêng cho từng thiết bị trong dây chuyền, nhóm dòng nào cần theo dõi kỹ?",
     "options": [
-      "Chỉ dòng ra toàn hệ",
-      "Chỉ dòng sản phẩm cuối",
-      "Chỉ dòng không cắt đường bao thiết bị",
-      "Các dòng nối giữa các thiết bị"
+      "Các dòng nối giữa các thiết bị",
+      "Các dòng ra khỏi toàn dây chuyền",
+      "Các dòng sản phẩm cuối dây chuyền",
+      "Các dòng nằm hoàn toàn trong một thiết bị"
     ],
-    "correct": 3,
+    "correct": 0,
     "exp": "phải theo dõi cẩn thận các dòng nối giữa các thiết bị.",
     "difficulty": 3,
     "bloom": "understand",
@@ -904,14 +904,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946051,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Vì sao dòng nội bộ triệt tiêu khi cộng cân bằng các công đoạn?",
+    "q": "Khi cộng các phương trình cân bằng công đoạn để lập cân bằng toàn dây chuyền, vì sao các dòng nối nội bộ triệt tiêu?",
     "options": [
-      "Dòng nội bộ luôn bay hơi",
+      "Dòng nội bộ không mang khối lượng",
+      "Dòng nội bộ được cộng hai lần vào tổng vào",
       "Dòng ra công đoạn này là dòng vào công đoạn kia",
-      "Dòng nội bộ được tính hai lần vào tổng vào",
-      "Dòng nội bộ không có khối lượng"
+      "Dòng nội bộ luôn chuyển thành hơi"
     ],
-    "correct": 1,
+    "correct": 2,
     "exp": "các dòng nội bộ không cắt đường bao nên triệt tiêu khi cộng các cân bằng công đoạn",
     "difficulty": 2,
     "bloom": "understand",
@@ -922,14 +922,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946052,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cân bằng toàn dây chuyền thuận lợi cho tính toán nào?",
+    "q": "Khi chỉ cần bức tranh tổng thể của dây chuyền, cân bằng quanh toàn hệ thuận lợi cho việc tính gì?",
     "options": [
-      "Từng dòng trung gian khi chưa có dữ kiện",
-      "Vị trí hao hụt của mọi thiết bị",
-      "Tổng nguyên liệu, sản phẩm và phụ phẩm",
-      "Tải từng thiết bị chỉ từ dòng cuối"
+      "Tổng lượng nguyên liệu, sản phẩm và phụ phẩm",
+      "Lưu lượng từng dòng trung gian khi chưa có dữ kiện",
+      "Vị trí hao hụt tại từng thiết bị",
+      "Tải từng thiết bị từ dòng sản phẩm cuối"
     ],
-    "correct": 2,
+    "correct": 0,
     "exp": "chỉ cần số liệu đầu vào và đầu ra nên tính nhanh được tổng lượng nguyên liệu, sản phẩm và phụ phẩm.",
     "difficulty": 3,
     "bloom": "understand",
@@ -940,14 +940,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946053,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cân bằng toàn hệ khó chỉ ra điều gì?",
+    "q": "Khi chỉ có cân bằng quanh toàn dây chuyền, thông tin nào thường chưa xác định được?",
     "options": [
       "Lượng sản phẩm đã đo ở đầu ra",
       "Tổng khối lượng qua đường bao",
-      "Vị trí phát sinh chênh lệch",
-      "Lượng nguyên liệu đã đo ở đầu vào"
+      "Lượng nguyên liệu đã đo ở đầu vào",
+      "Vị trí phát sinh chênh lệch"
     ],
-    "correct": 2,
+    "correct": 3,
     "exp": "Hạn chế là không cho biết chênh lệch phát sinh ở công đoạn nào",
     "difficulty": 2,
     "bloom": "understand",
@@ -958,14 +958,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946054,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Vì sao có thể cần cân bằng thêm từng công đoạn?",
+    "q": "Vì sao có thể cần lập thêm cân bằng riêng từng công đoạn sau khi cân bằng toàn dây chuyền?",
     "options": [
-      "Các dòng ngoài hệ không thể đo được",
+      "Dòng trung gian luôn bằng 0",
       "Cân bằng toàn hệ làm mất định luật bảo toàn",
-      "Cân bằng toàn hệ thường chưa đủ tìm dòng trung gian",
-      "Dòng trung gian luôn bằng 0"
+      "Dòng ngoài hệ không thể đo được",
+      "Cân bằng toàn hệ thường chưa đủ tìm dòng trung gian"
     ],
-    "correct": 2,
+    "correct": 3,
     "exp": "thường không đủ phương trình để xác định các dòng trung gian.",
     "difficulty": 2,
     "bloom": "understand",
@@ -976,12 +976,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946055,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Dịch từ cô đặc sang kết tinh là dòng gì khi xét riêng hai thiết bị?",
+    "q": "Trong chuỗi cô đặc rồi kết tinh, dịch chuyển từ thiết bị cô đặc sang thiết bị kết tinh được ghi thế nào khi xét riêng hai thiết bị?",
     "options": [
       "Dòng ra của cô đặc, dòng vào của kết tinh",
-      "Dòng thải của toàn dây chuyền",
       "Dòng ra của cả hai thiết bị",
-      "Dòng vào của cả hai thiết bị"
+      "Dòng vào của cả hai thiết bị",
+      "Dòng thải khỏi toàn dây chuyền"
     ],
     "correct": 0,
     "exp": "dịch đi từ thiết bị cô đặc sang thiết bị kết tinh là dòng ra của thiết bị này và là dòng vào của thiết bị kia.",
@@ -994,14 +994,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946056,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trong chuỗi cô đặc, kết tinh, ly tâm, sấy, dòng nào rời toàn hệ phải tính?",
+    "q": "Một dây chuyền gồm cô đặc → kết tinh → ly tâm → sấy. Hơi nước từ cô đặc và dịch mẹ từ ly tâm được đưa ra ngoài; dịch từ cô đặc sang kết tinh ở trong dây chuyền. Khi xét toàn dây chuyền, các dòng này được tính thế nào?",
     "options": [
-      "Hơi nước và dịch mẹ",
-      "Chỉ dòng nối kết tinh với ly tâm",
-      "Chỉ dòng nối ly tâm với sấy",
-      "Chỉ dịch từ cô đặc sang kết tinh"
+      "Tính dịch nối là dòng ra; bỏ qua hơi nước và dịch mẹ",
+      "Tính hơi nước là dòng ra; xem dịch mẹ và dịch nối là dòng nội bộ",
+      "Tính cả ba dòng là dòng ra của toàn dây chuyền",
+      "Tính hơi nước và dịch mẹ là dòng ra; dịch nối là dòng nội bộ"
     ],
-    "correct": 0,
+    "correct": 3,
     "exp": "hơi nước và dịch mẹ rời khỏi dây chuyền vẫn phải được tính trong cân bằng tổng.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1012,14 +1012,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946057,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Nên bắt đầu kiểm tra dây chuyền từ đâu?",
+    "q": "Khi kiểm tra cân bằng một dây chuyền nhiều công đoạn, nên bắt đầu bằng bước nào?",
     "options": [
-      "Bỏ qua cân bằng tổng",
-      "Chỉ xét dòng nối giữa hai thiết bị",
-      "Chỉ cân bằng thiết bị cuối",
-      "Lập cân bằng tổng cho toàn dây chuyền"
+      "Tính lại khối lượng sản phẩm đã đóng gói",
+      "Cân bằng thiết bị cuối dây chuyền",
+      "Lập cân bằng tổng cho toàn dây chuyền",
+      "Xét dòng nối giữa hai thiết bị trước"
     ],
-    "correct": 3,
+    "correct": 2,
     "exp": "Trong thực tế nên lập cân bằng tổng cho toàn dây chuyền trước để kiểm tra tổng thể",
     "difficulty": 2,
     "bloom": "understand",
@@ -1030,14 +1030,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946058,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Sau khi kiểm tra toàn hệ, nên làm gì để làm rõ chênh lệch?",
+    "q": "Sau khi cân bằng toàn dây chuyền và thấy chênh lệch, nên làm gì để xác định vị trí phát sinh?",
     "options": [
+      "Tính lại khối lượng sản phẩm cuối",
       "Lặp lại cân bằng tổng mà không xét công đoạn",
-      "Chỉ xét dòng ra khỏi toàn bộ dây chuyền",
-      "Xét từng công đoạn hoặc nhóm cần làm rõ",
-      "Chỉ tính lại khối lượng sản phẩm cuối"
+      "Xét dòng ra khỏi toàn dây chuyền",
+      "Xét từng công đoạn hoặc nhóm cần làm rõ"
     ],
-    "correct": 2,
+    "correct": 3,
     "exp": "sau đó mới lập cân bằng cho từng công đoạn hoặc nhóm công đoạn cần làm rõ.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1048,14 +1048,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946059,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Chênh lệch giữa nguyên liệu và sản phẩm đã ghi có thể do đâu?",
+    "q": "Nếu khối lượng nguyên liệu lớn hơn tổng sản phẩm và phụ phẩm đã ghi, nhóm nguyên nhân nào cần được kiểm tra đầy đủ?",
     "options": [
-      "Chỉ do nước bay hơi khỏi nguyên liệu",
-      "Chỉ do sai số cân ở đầu ra",
-      "Chỉ do vật chất còn trong bồn cuối kỳ",
-      "Dòng chưa tính, tồn trong hệ hoặc sai số đo"
+      "Dòng chưa tính, tồn trong hệ hoặc sai số đo",
+      "Sai số cân ở đầu ra dù chưa kiểm tra dụng cụ",
+      "Vật chất còn trong bồn cuối kỳ dù chưa đo lượng tồn",
+      "Nước bay hơi và không cần kiểm tra các dòng khác"
     ],
-    "correct": 3,
+    "correct": 0,
     "exp": "có một phần vật chất rời khỏi hệ mà chưa được tính, hoặc còn nằm lại trong hệ, hoặc số liệu đo có sai số.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1066,12 +1066,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946060,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi gia nhiệt, những gì có thể thoát ra do bay hơi?",
+    "q": "Trong sấy hoặc cô đặc bằng gia nhiệt, nhóm vật chất nào có thể rời hệ do bay hơi?",
     "options": [
-      "Chỉ bã lọc",
-      "Chỉ chất khô không bay hơi",
+      "Bã lọc và chất khô không bay hơi",
+      "Nguyên liệu rơi vãi và bã lọc",
       "Nước và các chất dễ bay hơi",
-      "Chỉ nguyên liệu rơi vãi"
+      "Chất khô bám trên thành thiết bị"
     ],
     "correct": 2,
     "exp": "nước và các chất dễ bay hơi thoát ra khi gia nhiệt, sấy, cô đặc hoặc chiên.",
@@ -1084,14 +1084,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946061,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Những dòng nào có thể bị bỏ sót khi ghi nhận đầu ra?",
+    "q": "Khi kiểm tra cân bằng một công đoạn chế biến, nhóm dòng thải nào dễ bị bỏ sót trong số liệu đầu ra?",
     "options": [
+      "Sản phẩm chính đã đóng gói",
       "Nước rửa, dịch thải, bã lọc và khí thải",
-      "Chỉ dòng nối hai thiết bị trong hệ",
-      "Chỉ nguyên liệu đã cân đầu vào",
-      "Chỉ sản phẩm đã đóng gói"
+      "Dòng nối hai thiết bị trong hệ",
+      "Nguyên liệu chính đã cân ở đầu vào"
     ],
-    "correct": 0,
+    "correct": 1,
     "exp": "nước rửa, dịch thải, bã lọc và khí thải mang theo vật chất.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1102,14 +1102,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946062,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Vì sao nước rửa có thể mang theo một phần nguyên liệu?",
+    "q": "Trong công đoạn rửa nguyên liệu, vì sao nước thải có thể mang theo một phần khối lượng nguyên liệu?",
     "options": [
-      "Chất hòa tan trong nguyên liệu đi theo nước",
       "Chất hòa tan luôn nằm lại trong nguyên liệu",
-      "Nước rửa làm chất khô tự mất đi",
-      "Chỉ có hơi nước thoát khỏi nước rửa"
+      "Chất hòa tan trong nguyên liệu đi theo nước",
+      "Nước bay hơi làm chất tan rời hệ dưới dạng hơi",
+      "Nước rửa làm toàn bộ chất khô chuyển thành hơi"
     ],
-    "correct": 0,
+    "correct": 1,
     "exp": "một phần chất hòa tan trong nguyên liệu có thể đi theo nước rửa và bị bỏ đi.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1120,14 +1120,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946063,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Đâu là nhóm nguyên nhân hao hụt cơ học?",
+    "q": "Nhóm hiện tượng nào gây hao hụt cơ học khi chuyển và xử lý nguyên liệu?",
     "options": [
-      "Rơi vãi, rò rỉ và bám dính",
-      "Bay hơi và chuyển hóa cấu tử",
       "Tăng lượng tồn đầu kỳ",
-      "Sai số cân và ghi chép"
+      "Sai số cân và ghi chép",
+      "Bay hơi và chuyển hóa cấu tử",
+      "Rơi vãi, rò rỉ và bám dính"
     ],
-    "correct": 0,
+    "correct": 3,
     "exp": "nguyên liệu rơi vãi, rò rỉ hoặc bám dính trên thiết bị và đường ống.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1138,14 +1138,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946064,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Vật chất còn trong thiết bị cuối kỳ cần được xét thế nào?",
+    "q": "Khi cuối mẻ còn vật chất trong thiết bị, cần ghi nhận lượng này thế nào trong cân bằng?",
     "options": [
       "Tính toàn bộ vào dòng khí thoát ra",
       "Tính toàn bộ vào sai số dụng cụ đo",
-      "Tính toàn bộ vào dòng sản phẩm đã xuất",
-      "Tính vào thay đổi lượng tồn so với đầu kỳ"
+      "Tính vào thay đổi lượng tồn so với đầu kỳ",
+      "Tính toàn bộ vào sản phẩm đã xuất"
     ],
-    "correct": 3,
+    "correct": 2,
     "exp": "vật chất còn nằm trong bồn, đường ống và thiết bị tại thời điểm kết thúc nhưng chưa được tính vào cân bằng.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1156,14 +1156,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946065,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Gọt bỏ quá nhiều phần ăn được là ví dụ của nguyên nhân nào?",
+    "q": "Trong sơ chế, người vận hành gọt bỏ quá nhiều phần ăn được. Chênh lệch này thuộc nhóm nguyên nhân nào?",
     "options": [
-      "Phản ứng của đường",
       "Thao tác con người chưa đúng",
-      "Sai số lưu lượng kế",
-      "Khối lượng tồn đầu kỳ"
+      "Tăng lượng tồn đầu kỳ",
+      "Chuyển hóa đường do lên men",
+      "Sai số lưu lượng kế"
     ],
-    "correct": 1,
+    "correct": 0,
     "exp": "thao tác chưa đúng (ví dụ gọt bỏ quá nhiều phần ăn được)",
     "difficulty": 2,
     "bloom": "understand",
@@ -1174,12 +1174,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946066,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Yếu tố nào thuộc thiết bị và quy trình xử lý?",
+    "q": "Khi rà soát nguyên nhân hao hụt do thiết bị và quy trình, nhóm yếu tố nào cần kiểm tra?",
     "options": [
-      "Lượng nước rửa và lượng bã lọc",
+      "Khối lượng tích lũy và lượng dòng ra",
       "Tổng khối lượng nguyên liệu và sản phẩm",
       "Hoạt động thiết bị, nhiệt độ và thời gian xử lý",
-      "Khối lượng tích lũy và lượng dòng ra"
+      "Lượng nước rửa và lượng bã lọc"
     ],
     "correct": 2,
     "exp": "thiết bị hoạt động chưa phù hợp, nhiệt độ hoặc thời gian xử lý không đúng yêu cầu.",
@@ -1192,14 +1192,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946067,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Sai số đo lường có thể phát sinh ở bước nào?",
+    "q": "Trong kiểm tra cân bằng vật chất, sai số đo lường có thể phát sinh ở nhóm thao tác nào?",
     "options": [
-      "Chỉ khi cấu tử bị tiêu thụ trong lên men",
-      "Chỉ khi nước bay hơi trong công đoạn sấy",
       "Cân, đo lưu lượng, lấy mẫu hoặc ghi chép",
-      "Chỉ khi nguyên liệu rơi vãi khi chuyển"
+      "Khi cấu tử bị tiêu thụ trong lên men",
+      "Khi nước bay hơi trong công đoạn sấy",
+      "Khi nguyên liệu rơi vãi khi chuyển"
     ],
-    "correct": 2,
+    "correct": 0,
     "exp": "cân, đo lưu lượng, lấy mẫu hoặc ghi chép chưa chính xác.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1210,14 +1210,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946068,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Chênh lệch do cân sai có nhất thiết là hao hụt thực không?",
+    "q": "Nếu số liệu cân cho thấy chênh lệch nhưng nguyên liệu không thực sự thất thoát, cách giải thích nào phù hợp?",
     "options": [
-      "Có, luôn bằng lượng rơi vãi",
-      "Không, có thể chỉ là chênh lệch biểu kiến",
-      "Có, luôn bằng lượng tồn",
-      "Có, luôn bằng lượng nước bay hơi"
+      "Có, luôn bằng lượng nước bay hơi",
+      "Có, luôn bằng lượng nguyên liệu rơi vãi",
+      "Không, có thể là chênh lệch biểu kiến",
+      "Có, luôn bằng lượng tồn cuối kỳ"
     ],
-    "correct": 1,
+    "correct": 2,
     "exp": "Sai số này có thể tạo ra chênh lệch biểu kiến dù thực tế không có hao hụt tương ứng.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1228,14 +1228,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946069,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Ngoài nguyên liệu chính, cần kiểm tra dòng vào nào có thể bị bỏ sót?",
+    "q": "Khi lập cân bằng một công đoạn, ngoài nguyên liệu chính cần kiểm tra những dòng vào nào dễ bị bỏ sót?",
     "options": [
-      "Chỉ sản phẩm đã xuất",
+      "Dòng nội bộ giữa hai thiết bị",
+      "Sản phẩm chính đã xuất",
       "Nước và nguyên liệu phụ",
-      "Chỉ dòng nội bộ ra khỏi thiết bị",
-      "Chỉ khí thải đi ra"
+      "Khí thải đi ra khỏi hệ"
     ],
-    "correct": 1,
+    "correct": 2,
     "exp": "Ngoài ra cũng cần kiểm tra xem các dòng nước và nguyên liệu phụ đi vào có bị bỏ sót hay không.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1246,14 +1246,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946070,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Điều kiện đầu tiên khi so sánh các dòng là gì?",
+    "q": "Trước khi so sánh tổng khối lượng vào và ra của một công đoạn, cần thống nhất điều gì?",
     "options": [
-      "Chỉ chọn cùng thiết bị và bỏ qua đường bao",
-      "Thống nhất đường bao và mẻ hoặc khoảng thời gian",
-      "Chọn cùng lượng sản phẩm nhưng khác mẻ",
-      "Chọn cùng dụng cụ cân nhưng khác thời gian"
+      "Cùng thiết bị nhưng khác khoảng thời gian",
+      "Cùng dụng cụ cân nhưng khác đường bao",
+      "Cùng lượng sản phẩm nhưng khác mẻ",
+      "Thống nhất đường bao và mẻ hoặc khoảng thời gian"
     ],
-    "correct": 1,
+    "correct": 3,
     "exp": "Chọn đường bao và cùng một mẻ (hoặc cùng một khoảng thời gian) cho mọi số liệu.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1264,12 +1264,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946071,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Giản đồ và danh sách kiểm tra cần thể hiện gì?",
+    "q": "Khi lập giản đồ để kiểm tra chênh lệch khối lượng, cần ghi những dòng và lượng nào?",
     "options": [
       "Dòng vào, ra và lượng tồn đầu, cuối kỳ",
-      "Chỉ dòng hơi và dòng nước",
-      "Chỉ nguyên liệu và sản phẩm chính",
-      "Chỉ nhiệt độ và thời gian"
+      "Dòng hơi và dòng nước",
+      "Nhiệt độ và thời gian xử lý",
+      "Nguyên liệu và sản phẩm chính"
     ],
     "correct": 0,
     "exp": "Vẽ giản đồ dòng, liệt kê đầy đủ các dòng vào, dòng ra, cùng lượng tồn đầu kỳ và cuối kỳ.",
@@ -1282,14 +1282,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946072,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cần đo những gì để kiểm tra dòng vật chất?",
+    "q": "Để kiểm tra các dòng vật chất và cân bằng nước hoặc chất khô, cần đo những đại lượng nào?",
     "options": [
-      "Chỉ khối lượng sản phẩm chính đã thu được",
-      "Khối lượng hoặc lưu lượng, khi cần đo ẩm hay chất khô",
-      "Chỉ thời gian vận hành của từng thiết bị",
-      "Chỉ kích thước thiết bị và đường ống"
+      "Khối lượng hoặc lưu lượng, cùng độ ẩm hoặc hàm lượng chất khô khi cần",
+      "Thời gian vận hành từng thiết bị",
+      "Kích thước thiết bị và đường ống",
+      "Khối lượng sản phẩm chính đã thu được"
     ],
-    "correct": 1,
+    "correct": 0,
     "exp": "Cân hoặc đo lưu lượng các dòng chính và dòng phụ; khi cần, xác định độ ẩm hoặc hàm lượng chất khô.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1300,14 +1300,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946073,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cần làm gì với dụng cụ đo khi kiểm tra chênh lệch?",
+    "q": "Khi nghi ngờ chênh lệch do dụng cụ đo, cần làm gì trước khi kết luận có hao hụt?",
     "options": [
-      "Bỏ qua sai số dụng cụ",
-      "Chỉ cân lại sản phẩm chính",
-      "Chỉ đổi đơn vị ghi chép",
-      "Kiểm tra và hiệu chuẩn"
+      "Kiểm tra và hiệu chuẩn",
+      "Cân lại sản phẩm chính mà bỏ qua dụng cụ",
+      "Đổi đơn vị ghi chép của các dòng",
+      "Đối chiếu thời gian vận hành của thiết bị"
     ],
-    "correct": 3,
+    "correct": 0,
     "exp": "Kiểm tra và hiệu chuẩn dụng cụ đo.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1318,14 +1318,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946074,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Công thức phần chưa khép kín R là gì?",
+    "q": "Gọi R là phần chênh lệch chưa khép kín và thay đổi lượng tồn bằng tồn cuối trừ tồn đầu. Biểu thức nào tính R?",
     "options": [
-      "Tổng vào − thay đổi lượng tồn",
-      "Tổng vào − tổng ra đã ghi − thay đổi lượng tồn",
+      "Tổng ra − tổng vào − thay đổi lượng tồn",
       "Tổng vào + tổng ra + thay đổi lượng tồn",
-      "Tổng ra − tổng vào − thay đổi lượng tồn"
+      "R = tổng vào − tổng ra đã ghi − thay đổi lượng tồn",
+      "Tổng vào − thay đổi lượng tồn"
     ],
-    "correct": 1,
+    "correct": 2,
     "exp": "R = Tổng vào − Tổng ra đã ghi nhận − Thay đổi lượng tồn.",
     "difficulty": 3,
     "bloom": "understand",
@@ -1336,14 +1336,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946075,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Nếu R dương, kết luận phù hợp là gì?",
+    "q": "Nếu R = tổng vào − tổng ra đã ghi − thay đổi lượng tồn và R > 0, kết luận nào phù hợp trước khi đo kiểm?",
     "options": [
-      "Có thể thiếu dòng ra hoặc có sai số đo, cần kiểm tra",
       "Toàn bộ chênh lệch chắc chắn là nước bay hơi",
       "Định luật bảo toàn khối lượng không còn đúng",
+      "Có thể thiếu dòng ra hoặc có sai số đo, cần kiểm tra",
       "Các số đo chắc chắn không có sai số"
     ],
-    "correct": 0,
+    "correct": 2,
     "exp": "Nếu R > 0, có thể còn dòng ra chưa được tính hoặc có sai số đo, cần đo kiểm trước khi kết luận.",
     "difficulty": 3,
     "bloom": "understand",
@@ -1354,17 +1354,17 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946076,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Làm sao khoanh vùng thất thoát?",
+    "q": "Để khoanh vùng vị trí thất thoát và cấu tử bị thất thoát trong dây chuyền, nên làm gì?",
     "options": [
-      "Chỉ xét lượng nước đầu vào",
-      "Chỉ cân bằng toàn hệ một lần",
+      "Đo lượng nước đầu vào rồi suy ra mọi hao hụt",
+      "Cân bằng toàn hệ để xác định vị trí hao hụt",
       "Lập cân bằng từng công đoạn và từng cấu tử",
-      "Chỉ xét khối lượng sản phẩm cuối"
+      "Xét khối lượng sản phẩm cuối để xác định cấu tử mất"
     ],
     "correct": 2,
     "exp": "Lập cân bằng riêng cho từng công đoạn và từng cấu tử (nước, chất khô) để khoanh vùng nơi thất thoát.",
     "difficulty": 3,
-    "bloom": "apply",
+    "bloom": "understand",
     "topic": "Đề khó · Câu 2 — Chênh lệch và kiểm tra",
     "sourceQuestion": "Q076"
   },
@@ -1372,14 +1372,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946077,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Theo ví dụ đề khó, chênh lệch giữa 1.000 kg vào và 600 kg sản phẩm, 250 kg phụ phẩm là bao nhiêu?",
+    "q": "Một công đoạn nhận 1.000 kg nguyên liệu, thu 600 kg sản phẩm và 250 kg phụ phẩm. Chênh lệch giữa đầu vào và hai dòng đã ghi là bao nhiêu?",
     "options": [
-      "250 kg",
-      "850 kg",
+      "350 kg",
       "150 kg",
-      "350 kg"
+      "250 kg",
+      "850 kg"
     ],
-    "correct": 2,
+    "correct": 1,
     "exp": "Nguyên liệu 1.000 kg, sản phẩm 600 kg, phụ phẩm 250 kg thì chênh lệch là 150 kg.",
     "difficulty": 3,
     "bloom": "understand",
@@ -1390,12 +1390,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946078,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Vì sao chưa thể kết luận toàn bộ 150 kg chênh lệch là nước bay hơi?",
+    "q": "Một công đoạn nhận 1.000 kg nguyên liệu, thu 600 kg sản phẩm và 250 kg phụ phẩm. Vì sao chưa thể kết luận toàn bộ 150 kg chênh lệch là nước bay hơi?",
     "options": [
-      "Vì nước không thể bay hơi",
+      "Mọi chênh lệch đều do rơi vãi",
       "Cần kiểm tra dòng thải, tồn đọng và sai số đo",
-      "Vì mọi chênh lệch đều là rơi vãi",
-      "Vì khối lượng vào đã bằng tổng ra"
+      "Nước không thể bay hơi trong chế biến",
+      "Khối lượng vào đã bằng tổng khối lượng ra đã ghi"
     ],
     "correct": 1,
     "exp": "Chưa thể kết luận cả 150 kg là nước bay hơi",
@@ -1408,14 +1408,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946079,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cân mẫu nóng sau sấy có thể sai do đâu?",
+    "q": "Khi cân mẫu ngay sau sấy lúc mẫu còn nóng, yếu tố nào có thể làm kết quả cân sai lệch?",
     "options": [
-      "Vì mọi cân đều không đo được khối lượng",
-      "Chỉ do lượng chất khô tăng",
-      "Bay hơi tiếp diễn và luồng không khí nóng",
-      "Chỉ do mẫu đã hút ẩm ngoài không khí"
+      "Khối lượng cân luôn bằng khối lượng khô",
+      "Mẫu đã hút ẩm từ không khí khi còn nóng",
+      "Chất khô tăng khối lượng khi còn nóng",
+      "Bay hơi tiếp diễn và luồng không khí nóng"
     ],
-    "correct": 2,
+    "correct": 3,
     "exp": "Nếu cân khi mẫu còn nóng, kết quả bị sai do mẫu còn bay hơi và luồng không khí nóng",
     "difficulty": 2,
     "bloom": "understand",
@@ -1426,14 +1426,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946080,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Để mẫu sấy nguội ngoài không khí có thể gây gì?",
+    "q": "Nếu để mẫu đã sấy nguội ngoài không khí ẩm trước khi cân, điều gì có thể xảy ra?",
     "options": [
+      "Mẫu mất toàn bộ chất khô",
       "Mẫu hút ẩm trở lại",
-      "Mẫu luôn mất hết chất khô",
-      "Mẫu biến hoàn toàn thành hơi",
-      "Mẫu không thể đổi khối lượng"
+      "Mẫu giữ nguyên khối lượng trong mọi điều kiện",
+      "Mẫu chuyển hoàn toàn thành hơi"
     ],
-    "correct": 0,
+    "correct": 1,
     "exp": "nếu để nguội ngoài không khí, mẫu hút ẩm trở lại.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1444,14 +1444,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946081,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Nên làm nguội mẫu sau sấy thế nào trước khi cân?",
+    "q": "Sau sấy, nên làm nguội mẫu trong điều kiện nào để hạn chế hút ẩm trở lại trước khi cân?",
     "options": [
-      "Trong bình hút ẩm hoặc dụng cụ kín, khô",
-      "Cân ngay khi còn nóng",
-      "Để hở rồi thêm nước trước khi cân",
-      "Ngoài không khí ẩm đến khi nguội"
+      "Để nguội ngoài không khí ẩm",
+      "Để hở trong phòng rồi thêm nước trước khi cân",
+      "Cân ngay khi mẫu còn nóng",
+      "Trong bình hút ẩm hoặc dụng cụ kín, khô"
     ],
-    "correct": 0,
+    "correct": 3,
     "exp": "nên làm nguội trong bình hút ẩm hoặc dụng cụ kín, khô rồi cân theo cùng một quy trình.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1462,14 +1462,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946082,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi cần xác định khối lượng khô, sấy đến khi nào?",
+    "q": "Khi xác định khối lượng khô bằng phương pháp sấy, cần sấy đến thời điểm nào?",
     "options": [
-      "Đến khi mẫu còn nóng nhất",
-      "Đến khi mẫu hút ẩm trở lại",
       "Đến khi khối lượng tăng liên tục",
-      "Đến khối lượng không đổi"
+      "Đến khối lượng không đổi",
+      "Đến khi mẫu nóng nhất",
+      "Đến khi mẫu hút ẩm trở lại"
     ],
-    "correct": 3,
+    "correct": 1,
     "exp": "Khi cần khối lượng khô, phải sấy đến khối lượng không đổi.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1480,12 +1480,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946083,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trong biến đổi vật lý, các cấu tử thay đổi thế nào?",
+    "q": "Trong sấy, cô đặc và phối trộn không có phản ứng, các cấu tử thay đổi thế nào?",
     "options": [
       "Phân bố lại giữa các pha hoặc dòng",
-      "Luôn biến thành cấu tử mới",
       "Luôn bị vi sinh vật tiêu thụ",
-      "Tổng khối lượng luôn tăng"
+      "Luôn chuyển thành cấu tử hóa học mới",
+      "Luôn tăng tổng khối lượng trong hệ"
     ],
     "correct": 0,
     "exp": "không làm thay đổi bản chất hóa học của các cấu tử mà chỉ phân bố lại chúng giữa các pha hoặc các dòng.",
@@ -1498,12 +1498,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946084,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi sấy không mất chất khô, vì sao nguyên liệu khô hơn?",
+    "q": "Khi sấy nguyên liệu mà không mất chất khô, vì sao nguyên liệu trở nên khô hơn?",
     "options": [
       "Nước chuyển hoàn toàn thành chất khô",
       "Nước rời khỏi nguyên liệu",
-      "Chất khô tự sinh thêm",
-      "Khối lượng nước luôn tăng"
+      "Khối lượng nước luôn tăng",
+      "Chất khô tự sinh thêm"
     ],
     "correct": 1,
     "exp": "Khi sấy, nước rời khỏi nguyên liệu nên nguyên liệu khô hơn nhưng chất khô được bảo toàn.",
@@ -1516,12 +1516,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946085,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trong sấy chỉ loại nước, đại lượng nào được bảo toàn?",
+    "q": "Trong quá trình sấy chỉ loại nước và không thất thoát chất khô, đại lượng nào được bảo toàn?",
     "options": [
-      "Khối lượng nước trong nguyên liệu",
-      "Khối lượng chất khô",
       "Độ ẩm của nguyên liệu",
-      "Khối lượng sản phẩm ướt"
+      "Khối lượng chất khô",
+      "Khối lượng sản phẩm ướt",
+      "Khối lượng nước trong nguyên liệu"
     ],
     "correct": 1,
     "exp": "chất khô được bảo toàn.",
@@ -1534,14 +1534,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946086,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi cô đặc bằng bay hơi nước, vì sao dung dịch đậm đặc hơn?",
+    "q": "Khi cô đặc dung dịch bằng cách làm bay hơi nước, vì sao nồng độ chất tan không bay hơi tăng?",
     "options": [
-      "Nước và chất tan đều tăng khối lượng",
       "Chất tan không bay hơi hết trước nước",
       "Nước giảm, chất tan không bay hơi được giữ lại",
+      "Nước và chất tan đều tăng khối lượng",
       "Nước được tạo thêm trong dung dịch"
     ],
-    "correct": 2,
+    "correct": 1,
     "exp": "Khi cô đặc, nước bay hơi làm dung dịch đậm đặc hơn, còn chất tan không bay hơi được bảo toàn.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1552,14 +1552,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946087,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Vì sao nồng độ có thể thay đổi khi phối trộn?",
+    "q": "Khi phối trộn hai dòng có nồng độ khác nhau và không có phản ứng, vì sao nồng độ hỗn hợp có thể khác nồng độ từng dòng?",
     "options": [
-      "Các dòng được trộn lại",
-      "Mọi cấu tử đều phản ứng",
-      "Tổng khối lượng luôn giảm",
-      "Mọi dòng vào có cùng nồng độ"
+      "Mọi dòng vào đều có cùng nồng độ",
+      "Tổng khối lượng luôn giảm khi trộn",
+      "Các dòng có nồng độ khác nhau đóng góp lượng cấu tử khác nhau vào hỗn hợp",
+      "Mọi cấu tử đều phản ứng với nhau"
     ],
-    "correct": 0,
+    "correct": 2,
     "exp": "Khi phối trộn, nồng độ thay đổi do các dòng được trộn lại",
     "difficulty": 2,
     "bloom": "understand",
@@ -1570,14 +1570,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946088,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi phối trộn không phản ứng và không tích lũy, cân bằng mỗi cấu tử là gì?",
+    "q": "Khi phối trộn không phản ứng và không tích lũy, cân bằng của mỗi cấu tử có dạng nào?",
     "options": [
-      "Lượng ra luôn bằng 0",
       "Tổng lượng vào bằng lượng ra",
+      "Lượng ra bằng lượng vào cộng lượng sinh ra",
       "Lượng vào bằng lượng tích lũy",
-      "Lượng ra bằng lượng vào cộng lượng sinh ra"
+      "Lượng ra luôn bằng 0"
     ],
-    "correct": 1,
+    "correct": 0,
     "exp": "tổng lượng mỗi cấu tử từ các dòng vào bằng lượng ra nếu không có tích lũy.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1588,14 +1588,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946089,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Điểm khác biệt của biến đổi sinh hóa trong lên men là gì?",
+    "q": "Khi lên men, đặc điểm nào khiến cân bằng từng cấu tử khác với cân bằng trong biến đổi vật lý?",
     "options": [
-      "Mọi cấu tử chỉ đổi vị trí giữa các dòng",
-      "Mọi cấu tử đều giữ nguyên khối lượng ban đầu",
+      "Một số cấu tử được tiêu thụ và chuyển thành cấu tử khác",
+      "Các cấu tử giữ nguyên khối lượng ban đầu",
       "Tổng khối lượng tự sinh thêm trong hệ",
-      "Một số cấu tử được tiêu thụ và chuyển thành cấu tử khác"
+      "Các cấu tử phân bố lại nhưng không đổi bản chất"
     ],
-    "correct": 3,
+    "correct": 0,
     "exp": "một số cấu tử bị vi sinh vật tiêu thụ và chuyển thành các cấu tử khác.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1606,12 +1606,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946090,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Cân bằng cấu tử A khi có phản ứng được viết thế nào?",
+    "q": "Khi có phản ứng, phương trình cân bằng khối lượng cho cấu tử A trong một khoảng thời gian có dạng nào?",
     "options": [
       "Vào A = ra A trong mọi phản ứng",
       "Vào A + sinh ra A = ra A + tiêu hao A + tích lũy A",
-      "Vào A + tiêu hao A = ra A + sinh ra A + tích lũy A",
-      "Vào A + ra A = tích lũy A"
+      "Vào A + ra A = tích lũy A",
+      "Vào A + tiêu hao A = ra A + sinh ra A + tích lũy A"
     ],
     "correct": 1,
     "exp": "Vào A + A sinh ra = Ra A + A tiêu hao + A tích lũy",
@@ -1624,14 +1624,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946091,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi có phản ứng, định luật bảo toàn khối lượng áp dụng cho đâu?",
+    "q": "Trong quá trình lên men có chuyển hóa cấu tử, định luật bảo toàn khối lượng vẫn áp dụng cho đại lượng nào?",
     "options": [
+      "Khối lượng riêng của pha lỏng",
       "Tổng khối lượng của cả hệ",
-      "Chỉ khối lượng pha lỏng",
-      "Khối lượng từng cấu tử luôn không đổi",
-      "Chỉ khối lượng đường"
+      "Khối lượng từng cấu tử luôn giữ nguyên",
+      "Khối lượng đường ban đầu"
     ],
-    "correct": 0,
+    "correct": 1,
     "exp": "Định luật bảo toàn khối lượng áp dụng cho tổng khối lượng của cả hệ, không áp dụng riêng cho từng cấu tử khi có phản ứng.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1642,14 +1642,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946092,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Vì sao khối lượng đường có thể giảm trong lên men?",
+    "q": "Trong quá trình lên men rượu, vì sao khối lượng đường có thể giảm dù tổng khối lượng vẫn được bảo toàn?",
     "options": [
-      "Tổng khối lượng tự biến mất",
+      "Đường bay hơi nguyên vẹn khỏi dịch",
+      "Đường chuyển sang dòng khác mà không phản ứng",
       "Đường chuyển hóa thành chất khác",
-      "Đường không có khối lượng",
-      "Đường chỉ được chuyển sang dòng lỏng khác"
+      "Tổng khối lượng tự biến mất"
     ],
-    "correct": 1,
+    "correct": 2,
     "exp": "Lượng đường giảm là vì đường được chuyển hóa thành các chất khác",
     "difficulty": 3,
     "bloom": "understand",
@@ -1660,12 +1660,12 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946093,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trong ví dụ phản ứng được nêu, sản phẩm từ C6H12O6 là gì?",
+    "q": "Trong lên men rượu, glucose chuyển hóa thành ethanol và CO₂. Khi một mol glucose phản ứng, hệ số của ethanol và CO₂ trong phương trình cân bằng lần lượt là bao nhiêu?",
     "options": [
-      "2 C6H12O6 và CO2",
-      "C2H5OH và C6H12O6",
-      "Chỉ CO2",
-      "2 C2H5OH và 2 CO2"
+      "2 và 1",
+      "1 và 1",
+      "1 và 2",
+      "2 và 2"
     ],
     "correct": 3,
     "exp": "C6H12O6 → 2 C2H5OH + 2 CO2",
@@ -1678,17 +1678,17 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946094,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Theo ví dụ lên men rượu, tổng 92 g và 88 g là bao nhiêu?",
+    "q": "Trong lên men rượu, 180 g glucose chuyển hóa hoàn toàn thành 92 g ethanol và CO₂. Nếu không tạo sản phẩm khác, khối lượng CO₂ theo cân bằng tổng là bao nhiêu?",
     "options": [
+      "88 g",
       "272 g",
       "92 g",
-      "88 g",
       "180 g"
     ],
-    "correct": 3,
+    "correct": 0,
     "exp": "180 g → 92 g + 88 g (92 + 88 = 180)",
     "difficulty": 3,
-    "bloom": "apply",
+    "bloom": "understand",
     "topic": "Đề khó · Câu 3 — Biến đổi vật lý và sinh hóa",
     "sourceQuestion": "Q094"
   },
@@ -1696,17 +1696,17 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946095,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trong ví dụ lên men rượu, cấu tử nào giảm và cấu tử nào tăng?",
+    "q": "Trong lên men rượu, glucose chuyển hóa thành ethanol và CO₂. Xét cả CO₂ sinh ra và thoát khỏi bình, khối lượng các chất thay đổi thế nào khi phản ứng diễn ra?",
     "options": [
-      "Cả ba giữ nguyên",
+      "Cả ba cấu tử giữ nguyên",
       "Đường tăng, ethanol và CO₂ giảm",
-      "Đường giảm, ethanol và CO₂ tăng",
-      "Đường và CO₂ giảm, ethanol tăng"
+      "Đường và CO₂ giảm, ethanol tăng",
+      "Đường giảm, ethanol và CO₂ tăng"
     ],
-    "correct": 2,
+    "correct": 3,
     "exp": "Đường giảm, ethanol và CO₂ tăng, còn tổng khối lượng giữ nguyên.",
     "difficulty": 3,
-    "bloom": "apply",
+    "bloom": "understand",
     "topic": "Đề khó · Câu 3 — Biến đổi vật lý và sinh hóa",
     "sourceQuestion": "Q095"
   },
@@ -1714,10 +1714,10 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946096,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Vì sao khối lượng dịch đo được giảm khi CO₂ thoát ra?",
+    "q": "Khi CO₂ thoát ra ngoài trong quá trình lên men, vì sao khối lượng dịch lên men đo được có thể giảm?",
     "options": [
-      "Tổng khối lượng tự mất khỏi cả hệ",
-      "Khối lượng khí CO₂ thoát ra bằng 0",
+      "Khối lượng CO₂ thoát ra bằng 0",
+      "Tổng khối lượng của cả hệ tự mất đi",
       "Đường biến mất mà không tạo sản phẩm",
       "Khí mang khối lượng ra khỏi đường bao của dịch"
     ],
@@ -1732,14 +1732,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946097,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Để kiểm tra bảo toàn tổng khối lượng khi có khí thoát, cần tính gì?",
+    "q": "Khi kiểm tra bảo toàn tổng khối lượng của quá trình lên men có khí thoát ra, cần tính những lượng nào?",
     "options": [
-      "Chỉ khối lượng dịch còn lại sau lên men",
-      "Chỉ khối lượng đường ban đầu trong dịch",
-      "Chỉ khối lượng ethanol tạo thành trong dịch",
-      "Mọi dòng vào, khí thoát và lượng còn trong hệ"
+      "Khối lượng ethanol tạo thành trong dịch",
+      "Mọi dòng vào, khí thoát và lượng còn trong hệ",
+      "Khối lượng dịch còn lại sau lên men",
+      "Khối lượng đường ban đầu trong dịch"
     ],
-    "correct": 3,
+    "correct": 1,
     "exp": "Khi tính đủ mọi chất, kể cả khí thoát ra, lượng còn trong hệ và các dòng vào khác, tổng khối lượng vẫn cân bằng.",
     "difficulty": 3,
     "bloom": "understand",
@@ -1750,14 +1750,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946098,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Với hệ không tích lũy, khi nào cân bằng cấu tử có thể viết vào = ra?",
+    "q": "Với hệ không tích lũy, khi nào cân bằng cho cấu tử A có thể viết tổng lượng A vào bằng tổng lượng A ra?",
     "options": [
-      "Khi chỉ xét dòng ra và bỏ dòng vào",
       "Khi cấu tử không sinh ra hoặc tiêu hao do phản ứng",
-      "Khi có lượng cấu tử tích lũy tăng",
-      "Khi cấu tử bị tiêu thụ trong lên men"
+      "Khi lượng cấu tử tích lũy tăng",
+      "Khi cấu tử bị tiêu thụ trong lên men",
+      "Khi lượng cấu tử vào chưa được xác định"
     ],
-    "correct": 1,
+    "correct": 0,
     "exp": "cân bằng từng cấu tử chỉ đơn giản (vào = ra) khi không có phản ứng; khi có lên men phải thêm số hạng sinh ra và tiêu hao.",
     "difficulty": 3,
     "bloom": "understand",
@@ -1768,14 +1768,14 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946099,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Khi chỉ có biến đổi vật lý, điều kiện nào giúp bảo toàn khối lượng từng cấu tử?",
+    "q": "Trong biến đổi vật lý không có phản ứng, điều kiện nào giúp khối lượng từng cấu tử được bảo toàn khi xét đủ các dòng?",
     "options": [
+      "Không có thất thoát cấu tử ra ngoài các dòng đã tính",
       "Bỏ qua dòng nước bay hơi",
-      "Chỉ tính dòng sản phẩm chính",
-      "Cấu tử bị tiêu thụ do phản ứng",
-      "Không có thất thoát cấu tử"
+      "Tính sản phẩm chính và bỏ qua các dòng khác",
+      "Cấu tử bị tiêu thụ do phản ứng"
     ],
-    "correct": 3,
+    "correct": 0,
     "exp": "Như vậy, với các quá trình này, nếu không thất thoát thì khối lượng từng cấu tử cũng được bảo toàn.",
     "difficulty": 2,
     "bloom": "understand",
@@ -1786,17 +1786,17 @@ export const FT4460_SEED_QUESTIONS = [
     "id": 946100,
     "subjectId": "FT4460",
     "chapter": 1,
-    "q": "Trong ví dụ lên men rượu, 92 g và 88 g lần lượt ứng với chất nào?",
+    "q": "Một bình lên men chuyển 180 g glucose thành 92 g ethanol và 88 g CO₂. Giả sử toàn bộ CO₂ thoát ra, ethanol ở lại và không có dòng vật chất khác. Khối lượng sản phẩm còn trong bình là bao nhiêu?",
     "options": [
-      "Ethanol và CO₂",
-      "CO₂ và ethanol",
-      "Đường và ethanol",
-      "CO₂ và đường"
+      "92 g",
+      "0 g",
+      "180 g",
+      "88 g"
     ],
     "correct": 0,
     "exp": "C6H12O6 → 2 C2H5OH + 2 CO2 180 g → 92 g + 88 g (92 + 88 = 180)",
     "difficulty": 3,
-    "bloom": "apply",
+    "bloom": "understand",
     "topic": "Đề khó · Câu 3 — Biến đổi vật lý và sinh hóa",
     "sourceQuestion": "Q100"
   }
