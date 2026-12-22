@@ -1799,5 +1799,599 @@ export const FT4460_SEED_QUESTIONS = [
     "bloom": "understand",
     "topic": "Đề khó · Câu 3 — Biến đổi vật lý và sinh hóa",
     "sourceQuestion": "Q100"
+  },
+  {
+    "id": 946101,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Chiều cao và bán kính của một bồn hình trụ có thể dùng đơn vị khác nhau. Nhận định nào đúng về thứ nguyên của chúng?",
+    "options": [
+      "Cả hai đều có thứ nguyên chiều dài.",
+      "Chiều cao có thứ nguyên thể tích, bán kính có thứ nguyên chiều dài.",
+      "Thứ nguyên của mỗi đại lượng phụ thuộc vào đơn vị được chọn.",
+      "Cả hai có thứ nguyên diện tích vì cùng mô tả bồn."
+    ],
+    "correct": 0,
+    "exp": "Chiều cao và bán kính đều đo chiều dài; thay đổi đơn vị không làm thay đổi thứ nguyên.",
+    "difficulty": 1,
+    "bloom": "understand",
+    "topic": "Bài giảng · Thứ nguyên",
+    "sourceQuestion": "CBVC-001"
+  },
+  {
+    "id": 946102,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Trong các cặp tiền tố và thừa số sau, cặp nào phù hợp với bảng đơn vị trong bài?",
+    "options": [
+      "Mili và 10⁻⁶.",
+      "Nano và 10⁻¹².",
+      "Micro và 10⁻⁶.",
+      "Pico và 10⁻⁹."
+    ],
+    "correct": 2,
+    "exp": "Micro có thừa số 10⁻⁶. Mili là 10⁻³, nano là 10⁻⁹ và pico là 10⁻¹².",
+    "difficulty": 1,
+    "bloom": "understand",
+    "topic": "Bài giảng · Tiền tố đơn vị",
+    "sourceQuestion": "CBVC-006"
+  },
+  {
+    "id": 946103,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Khi đổi 250 J sang kJ bằng phương trình thứ nguyên, hệ số nào giúp triệt tiêu J đúng chiều?",
+    "options": [
+      "1 kJ / 1000 J.",
+      "1 J / 1000 kJ.",
+      "1000 J / 1 kJ.",
+      "1000 kJ / 1 J."
+    ],
+    "correct": 0,
+    "exp": "Nhân 250 J với 1 kJ/1000 J để triệt tiêu J và còn kJ.",
+    "difficulty": 1,
+    "bloom": "understand",
+    "topic": "Bài giảng · Chuyển đổi đơn vị",
+    "sourceQuestion": "CBVC-011"
+  },
+  {
+    "id": 946104,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Tính [5 J/(kg·K)] × 10 kg × 5 K. Kết quả và đơn vị sau khi triệt tiêu là gì?",
+    "options": [
+      "250 J/K.",
+      "250 J.",
+      "250 J/kg.",
+      "25 J."
+    ],
+    "correct": 1,
+    "exp": "Nhân các giá trị 5 × 10 × 5 = 250; kg và K triệt tiêu, còn J.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Phương trình thứ nguyên",
+    "sourceQuestion": "CBVC-012"
+  },
+  {
+    "id": 946105,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Khi đổi Btu/(lbₘ·°F) sang J/(g·K) cho khoảng nhiệt độ, vì sao cần thừa số 1,8 °F/K?",
+    "options": [
+      "Để triệt tiêu °F ở mẫu và còn K ở mẫu.",
+      "Vì 1 K bằng 1,8 °F trên thang nhiệt độ tuyệt đối.",
+      "Để triệt tiêu °F ở mẫu và đưa K lên tử.",
+      "Vì phải cộng 32 khi chuyển mọi khoảng nhiệt độ."
+    ],
+    "correct": 0,
+    "exp": "Khoảng 1 K bằng 1,8 °F. Hệ số °F/K triệt tiêu °F ở mẫu của nhiệt dung riêng.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Chuyển đổi nhiệt dung riêng",
+    "sourceQuestion": "CBVC-013"
+  },
+  {
+    "id": 946106,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Theo các hệ số xấp xỉ trong bài, 1 Btu/(lbₘ·°F) tương đương gần giá trị nào?",
+    "options": [
+      "1055 J/(g·K).",
+      "0,239 J/(g·K).",
+      "1,8 J/(g·K).",
+      "4,185 J/(g·K)."
+    ],
+    "correct": 3,
+    "exp": "Nhân với 1 J/(9,48 × 10⁻⁴ Btu), 1 lbₘ/453,6 g và 1,8 °F/K để được khoảng 4,185 J/(g·K).",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Chuyển đổi nhiệt dung riêng",
+    "sourceQuestion": "CBVC-014"
+  },
+  {
+    "id": 946107,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Một lò mất nhiệt 6500 Btu/h. Với 1 Btu ≈ 1055,06 J và 1 h = 3600 s, công suất bù nhiệt gần bằng bao nhiêu?",
+    "options": [
+      "3,81 kW.",
+      "6,50 kW.",
+      "1,905 kW.",
+      "13,0 kW."
+    ],
+    "correct": 2,
+    "exp": "6500 × 1055,06 / 3600 ≈ 1905 J/s = 1,905 kW. Công suất không nhân thêm 2 giờ.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Công suất lò điện",
+    "sourceQuestion": "CBVC-015"
+  },
+  {
+    "id": 946108,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Nếu lò mất nhiệt đều 6500 Btu/h trong 2 giờ, tổng nhiệt lượng mất đi là bao nhiêu?",
+    "options": [
+      "6500 Btu.",
+      "26.000 Btu.",
+      "3250 Btu.",
+      "13.000 Btu."
+    ],
+    "correct": 3,
+    "exp": "Nhiệt lượng bằng tốc độ mất nhiệt nhân thời gian, 6500 Btu/h × 2 h = 13.000 Btu.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Năng lượng lò điện",
+    "sourceQuestion": "CBVC-016"
+  },
+  {
+    "id": 946109,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Một mẫu có khối lượng m và khối lượng mol M. Công thức tính lượng chất n phù hợp là gì?",
+    "options": [
+      "n = m − M.",
+      "n = m/M.",
+      "n = m × M.",
+      "n = M/m."
+    ],
+    "correct": 1,
+    "exp": "Từ M = m/n suy ra n = m/M; đơn vị khối lượng phải phù hợp với đơn vị của M.",
+    "difficulty": 1,
+    "bloom": "understand",
+    "topic": "Bài giảng · Lượng chất",
+    "sourceQuestion": "CBVC-017"
+  },
+  {
+    "id": 946110,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Với M(CH₄) ≈ 16,04 kg/kmol, 32,08 kg CH₄ tương ứng bao nhiêu kmol?",
+    "options": [
+      "0,5 kmol.",
+      "16,04 kmol.",
+      "2 kmol.",
+      "32,08 kmol."
+    ],
+    "correct": 2,
+    "exp": "n = 32,08 kg / (16,04 kg/kmol) = 2 kmol.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Lượng chất",
+    "sourceQuestion": "CBVC-018"
+  },
+  {
+    "id": 946111,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Một bình chứa 2 lbₘ NaOH, M ≈ 40 lbₘ/lbmol. Lượng NaOH bằng bao nhiêu lbmol?",
+    "options": [
+      "80 lbmol.",
+      "20 lbmol.",
+      "0,05 lbmol.",
+      "0,5 lbmol."
+    ],
+    "correct": 2,
+    "exp": "n = 2 lbₘ / (40 lbₘ/lbmol) = 0,05 lbmol.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Lượng chất",
+    "sourceQuestion": "CBVC-021"
+  },
+  {
+    "id": 946112,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Đối với hỗn hợp khí lý tưởng ở cùng nhiệt độ và áp suất, phần trăm thể tích có quan hệ thế nào với phần trăm mol?",
+    "options": [
+      "Hai giá trị bằng nhau chỉ khi mọi khí có cùng khối lượng mol.",
+      "Phần trăm mol bằng phần trăm thể tích nhân khối lượng mol.",
+      "Hai giá trị bằng nhau.",
+      "Phần trăm thể tích luôn gấp đôi phần trăm mol."
+    ],
+    "correct": 2,
+    "exp": "Với khí lý tưởng ở cùng nhiệt độ và áp suất, phần thể tích bằng phần mol.",
+    "difficulty": 1,
+    "bloom": "understand",
+    "topic": "Bài giảng · Thành phần khí",
+    "sourceQuestion": "CBVC-022"
+  },
+  {
+    "id": 946113,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Trong hỗn hợp 2 mol O₂, 3 mol N₂ và 5 mol NH₃ có tổng khối lượng 233 g, phần khối lượng NH₃ gần bằng bao nhiêu?",
+    "options": [
+      "85/233 ≈ 0,365.",
+      "5/10 = 0,5.",
+      "17/233 ≈ 0,073.",
+      "84/233 ≈ 0,361."
+    ],
+    "correct": 0,
+    "exp": "NH₃ có khối lượng 5 × 17 = 85 g. Chia cho 233 g được phần khối lượng khoảng 0,365.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Phần khối lượng",
+    "sourceQuestion": "CBVC-026"
+  },
+  {
+    "id": 946114,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Với 2 mol O₂, 3 mol N₂ và 5 mol NH₃, nếu chọn N₂ làm cấu tử chuẩn thì tỷ lệ mol O₂ là bao nhiêu?",
+    "options": [
+      "3/2.",
+      "2/5.",
+      "2/3.",
+      "2/10."
+    ],
+    "correct": 2,
+    "exp": "Tỷ lệ mol lấy số mol O₂ chia cho số mol N₂ làm chuẩn: 2/3.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Tỷ lệ mol",
+    "sourceQuestion": "CBVC-027"
+  },
+  {
+    "id": 946115,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Với 5 kg NaOH và 5 kg nước, lấy M lần lượt 40 và 18 kg/kmol. Phần mol NaOH tính theo hai cấu tử ban đầu gần bằng bao nhiêu?",
+    "options": [
+      "0,690.",
+      "0,500.",
+      "0,310.",
+      "0,125."
+    ],
+    "correct": 2,
+    "exp": "Số kmol NaOH là 5/40 = 0,125; nước là 5/18 ≈ 0,2778. Phần mol NaOH là 0,125/(0,125 + 0,2778) ≈ 0,310, tính theo cấu tử ban đầu.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Phần mol",
+    "sourceQuestion": "CBVC-029"
+  },
+  {
+    "id": 946116,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Vì sao phần mol và phần khối lượng của NH₃ trong ví dụ hỗn hợp 2–3–5 khác nhau?",
+    "options": [
+      "Vì phần khối lượng chỉ phụ thuộc số mol, còn phần mol phụ thuộc khối lượng mol.",
+      "Vì NH₃ có số mol lớn nhất nên phần khối lượng phải lớn hơn phần mol.",
+      "Vì phần mol được tính theo khối lượng còn phần khối lượng theo số mol.",
+      "Hai phần dùng mẫu số khác nhau và khối lượng mol các khí khác nhau."
+    ],
+    "correct": 3,
+    "exp": "Phần mol chia cho tổng số mol, còn phần khối lượng chia cho tổng khối lượng; các khí có khối lượng mol khác nhau.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Phần mol và phần khối lượng",
+    "sourceQuestion": "CBVC-030"
+  },
+  {
+    "id": 946117,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Khi trộn hai chất lỏng có thể tích V₁ và V₂, nhận định nào phù hợp với bài giảng?",
+    "options": [
+      "Thể tích hỗn hợp có thể khác V₁ + V₂.",
+      "Thể tích hỗn hợp luôn bằng tổng thể tích hai chất lỏng.",
+      "Thể tích hỗn hợp luôn nhỏ hơn tổng thể tích hai chất lỏng.",
+      "Thể tích hỗn hợp chỉ xác định từ tỷ lệ khối lượng, không cần dữ liệu khác."
+    ],
+    "correct": 0,
+    "exp": "Thể tích sau trộn có thể khác tổng thể tích ban đầu.",
+    "difficulty": 1,
+    "bloom": "understand",
+    "topic": "Bài giảng · Thể tích chất lỏng",
+    "sourceQuestion": "CBVC-031"
+  },
+  {
+    "id": 946118,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Nồng độ phân tử gam của dung dịch được biểu diễn như thế nào?",
+    "options": [
+      "Số mol chất tan chia cho tổng số mol các cấu tử.",
+      "Số mol cấu tử trong một lít dung dịch.",
+      "Số mol chất tan trong một kilôgam dung môi.",
+      "Số gam chất tan trong một lít dung dịch."
+    ],
+    "correct": 1,
+    "exp": "Nồng độ mol là số mol cấu tử trong một lít dung dịch.",
+    "difficulty": 1,
+    "bloom": "understand",
+    "topic": "Bài giảng · Nồng độ mol",
+    "sourceQuestion": "CBVC-032"
+  },
+  {
+    "id": 946119,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Một dung dịch có 2 mol chất tan trong 0,5 L dung dịch. Nồng độ mol là bao nhiêu?",
+    "options": [
+      "1 mol/L.",
+      "4 mol/L.",
+      "2,5 mol/L.",
+      "0,25 mol/L."
+    ],
+    "correct": 1,
+    "exp": "Nồng độ mol bằng 2 mol / 0,5 L = 4 mol/L.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Nồng độ mol",
+    "sourceQuestion": "CBVC-033"
+  },
+  {
+    "id": 946120,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Lấy nước ở 4 °C làm chuẩn có khối lượng riêng gần 1 g/cm³. Dung dịch có khối lượng riêng 1,2 g/cm³ thì specific gravity gần bằng bao nhiêu?",
+    "options": [
+      "1,2 và không có đơn vị.",
+      "1,2 g/cm³.",
+      "0,833 và không có đơn vị.",
+      "1200 và không có đơn vị."
+    ],
+    "correct": 0,
+    "exp": "Specific gravity là tỷ số hai khối lượng riêng cùng đơn vị. Tỷ số 1,2/1 = 1,2 không có đơn vị.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Khối lượng riêng tương đối",
+    "sourceQuestion": "CBVC-035"
+  },
+  {
+    "id": 946121,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Vì sao nồng độ biểu diễn bằng mol/L có thể thay đổi khi nhiệt độ thay đổi?",
+    "options": [
+      "Thể tích dung dịch có thể thay đổi theo nhiệt độ.",
+      "Số mol chất tan thay đổi ngay cả khi không có phản ứng.",
+      "Tỷ lệ khối lượng các cấu tử luôn thay đổi khi gia nhiệt.",
+      "Khối lượng mol của chất tan tăng theo nhiệt độ."
+    ],
+    "correct": 0,
+    "exp": "Khi nhiệt độ làm thay đổi thể tích dung dịch, số mol trên một lít có thể thay đổi.",
+    "difficulty": 1,
+    "bloom": "understand",
+    "topic": "Bài giảng · Nồng độ và nhiệt độ",
+    "sourceQuestion": "CBVC-036"
+  },
+  {
+    "id": 946122,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Với vật liệu 100 kg chứa 30 kg nước, độ ẩm theo căn bản khô là bao nhiêu?",
+    "options": [
+      "70%.",
+      "30%.",
+      "100%.",
+      "Khoảng 42,9%."
+    ],
+    "correct": 3,
+    "exp": "Khối lượng chất khô là 100 − 30 = 70 kg. Độ ẩm căn bản khô là 30/70 × 100% ≈ 42,9%.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Độ ẩm căn bản khô",
+    "sourceQuestion": "CBVC-038"
+  },
+  {
+    "id": 946123,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Một vật liệu chứa 60 kg nước và 40 kg chất khô. Độ ẩm theo căn bản khô là bao nhiêu?",
+    "options": [
+      "150%.",
+      "66,7%.",
+      "60%.",
+      "40%."
+    ],
+    "correct": 0,
+    "exp": "Độ ẩm căn bản khô bằng 60/40 × 100% = 150%; giá trị này có thể lớn hơn 100%.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Độ ẩm căn bản khô",
+    "sourceQuestion": "CBVC-039"
+  },
+  {
+    "id": 946124,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Trong hai công thức độ ẩm căn bản ướt và căn bản khô, mẫu số lần lượt là gì?",
+    "options": [
+      "Khối lượng nước và khối lượng vật liệu ẩm.",
+      "Khối lượng vật liệu ẩm và khối lượng vật liệu khô.",
+      "Khối lượng vật liệu khô và khối lượng vật liệu ẩm.",
+      "Khối lượng vật liệu ẩm và khối lượng nước."
+    ],
+    "correct": 1,
+    "exp": "Căn bản ướt dùng khối lượng vật liệu ẩm, căn bản khô dùng khối lượng vật liệu khô.",
+    "difficulty": 1,
+    "bloom": "understand",
+    "topic": "Bài giảng · Độ ẩm",
+    "sourceQuestion": "CBVC-040"
+  },
+  {
+    "id": 946125,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Theo cách phân loại trong bài, hai thang nhiệt độ tuyệt đối là những thang nào?",
+    "options": [
+      "Celsius và Fahrenheit.",
+      "Kelvin và Celsius.",
+      "Kelvin và Rankine.",
+      "Rankine và Fahrenheit."
+    ],
+    "correct": 2,
+    "exp": "Kelvin và Rankine là hai thang nhiệt độ tuyệt đối trong bài.",
+    "difficulty": 1,
+    "bloom": "understand",
+    "topic": "Bài giảng · Thang nhiệt độ",
+    "sourceQuestion": "CBVC-041"
+  },
+  {
+    "id": 946126,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Theo công thức làm tròn trong bài, 20 °C tương ứng khoảng bao nhiêu °F?",
+    "options": [
+      "52 °F.",
+      "293 °F.",
+      "36 °F.",
+      "68 °F."
+    ],
+    "correct": 3,
+    "exp": "Theo T_F = 1,8 × T_C + 32, với 20 °C ta có 68 °F.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Chuyển đổi nhiệt độ",
+    "sourceQuestion": "CBVC-042"
+  },
+  {
+    "id": 946127,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Khi nhiệt độ tăng 10 °C, khoảng tăng tương ứng trên thang Fahrenheit là bao nhiêu?",
+    "options": [
+      "10 °F.",
+      "18 °F.",
+      "42 °F.",
+      "50 °F."
+    ],
+    "correct": 1,
+    "exp": "Khoảng tăng 1 °C tương ứng 1,8 °F, nên 10 °C tương ứng 18 °F. Không cộng 32 khi đổi khoảng.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Khoảng nhiệt độ",
+    "sourceQuestion": "CBVC-045"
+  },
+  {
+    "id": 946128,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Trong hệ không phản ứng có n cấu tử, bài giảng nêu cách lập n phương trình độc lập như thế nào?",
+    "options": [
+      "n + 1 phương trình tổng khối lượng độc lập.",
+      "Một phương trình tổng khối lượng và n − 1 phương trình cấu tử.",
+      "Một phương trình cấu tử duy nhất cho mọi n.",
+      "n phương trình tổng khối lượng và một phương trình cấu tử."
+    ],
+    "correct": 1,
+    "exp": "Trong hệ không phản ứng, có thể dùng một phương trình tổng khối lượng và n − 1 phương trình cấu tử độc lập.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Cân bằng theo cấu tử",
+    "sourceQuestion": "CBVC-052"
+  },
+  {
+    "id": 946129,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Theo quy ước vẽ trong bài, khối lượng hoặc lưu lượng được ghi ở đâu so với mũi tên ngang?",
+    "options": [
+      "Ở đầu mũi tên đứng kế tiếp.",
+      "Chỉ bên trong khối thiết bị.",
+      "Phía dưới mũi tên.",
+      "Phía trên mũi tên."
+    ],
+    "correct": 3,
+    "exp": "Theo quy ước trong bài, khối lượng hoặc lưu lượng ghi phía trên mũi tên ngang, thành phần ghi phía dưới.",
+    "difficulty": 1,
+    "bloom": "understand",
+    "topic": "Bài giảng · Quy ước giản đồ",
+    "sourceQuestion": "CBVC-058"
+  },
+  {
+    "id": 946130,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Theo quy ước vẽ trong bài, thành phần cấu tử trên dòng đứng được ghi ở đâu?",
+    "options": [
+      "Phía trái mũi tên đứng.",
+      "Phía phải mũi tên đứng.",
+      "Phía dưới mũi tên ngang gần nhất.",
+      "Phía trên khối thiết bị."
+    ],
+    "correct": 1,
+    "exp": "Với mũi tên đứng, thành phần cấu tử ghi phía phải, còn khối lượng hoặc lưu lượng ghi phía trái.",
+    "difficulty": 1,
+    "bloom": "understand",
+    "topic": "Bài giảng · Quy ước giản đồ",
+    "sourceQuestion": "CBVC-059"
+  },
+  {
+    "id": 946131,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Khi thay đổi căn bản tính từ 100 kg sang 200 kg cho cùng tỷ lệ thành phần, các khối lượng dòng tính theo tỷ lệ sẽ thế nào?",
+    "options": [
+      "Tăng gấp đôi.",
+      "Giảm một nửa.",
+      "Giữ nguyên trong mọi trường hợp.",
+      "Tăng 100 kg cho từng dòng bất kể tỷ lệ."
+    ],
+    "correct": 0,
+    "exp": "Giữ nguyên tỷ lệ và tăng căn bản từ 100 kg lên 200 kg làm mọi khối lượng tính theo tỷ lệ tăng gấp đôi.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Căn bản tính",
+    "sourceQuestion": "CBVC-069"
+  },
+  {
+    "id": 946132,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Vì sao cần biết nồng độ bão hòa của đường ở 20 °C trong ví dụ kết tinh?",
+    "options": [
+      "Để tính công suất làm lạnh chỉ từ thành phần đường.",
+      "Để xác định trực tiếp lượng nước bay hơi ở thiết bị sấy.",
+      "Để xác định khối lượng nguyên liệu ban đầu thay cho số liệu 100 kg.",
+      "Để xác định thành phần dung dịch mẹ ở điều kiện làm lạnh."
+    ],
+    "correct": 3,
+    "exp": "Nồng độ bão hòa ở nhiệt độ làm lạnh giúp xác định thành phần dung dịch mẹ trong bài toán kết tinh.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Kết tinh đường",
+    "sourceQuestion": "CBVC-080"
+  },
+  {
+    "id": 946133,
+    "subjectId": "FT4460",
+    "chapter": 1,
+    "q": "Trong bài toán sản xuất đường, vì sao lượng chất bẩn giữ lại với tinh thể có thể phụ thuộc hiệu quả ly tâm?",
+    "options": [
+      "Vì toàn bộ chất bẩn được tách khỏi tinh thể khi ly tâm.",
+      "Vì nồng độ dung dịch mẹ không phụ thuộc nhiệt độ.",
+      "Vì lượng chất bẩn chỉ phụ thuộc khối lượng tinh thể khô.",
+      "Pha lỏng không được tách hoàn toàn khỏi pha rắn."
+    ],
+    "correct": 3,
+    "exp": "Một phần pha lỏng có thể còn bám tinh thể sau ly tâm, mang theo chất bẩn hòa tan.",
+    "difficulty": 2,
+    "bloom": "apply",
+    "topic": "Bài giảng · Ly tâm tinh thể",
+    "sourceQuestion": "CBVC-081"
   }
 ];
