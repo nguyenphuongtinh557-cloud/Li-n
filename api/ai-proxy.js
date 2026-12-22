@@ -14,6 +14,7 @@
 
 import admin from 'firebase-admin';
 import { isAdminEmail } from '../lib/adminAccess.js';
+import scholarSearchHandler from '../lib/scholarSearchHandler.js';
 import {
   resolveTarget,
   isPremiumRequest,
@@ -328,6 +329,11 @@ async function callGatewayVision(gateway, { prompt, images, userId, provider, mo
 }
 
 export default async function handler(req, res) {
+  // Vercel Hobby giới hạn số hàm serverless. Dùng chung hàm đã triển khai
+  // cho đường dẫn tra cứu học thuật qua rewrite trong vercel.json.
+  if (req.query?.__route === 'scholar-search') {
+    return scholarSearchHandler(req, res);
+  }
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');

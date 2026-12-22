@@ -26,7 +26,7 @@ import subjectDetailsHandler from './api/subject-details.js';
 import lessonSummaryHandler from './api/lesson-summary.js';
 import documentSummaryHandler from './api/document-summary.js';
 import authOtpHandler from './api/auth-otp.js';
-import scholarSearchHandler from './api/scholar-search.js';
+import scholarSearchHandler from './lib/scholarSearchHandler.js';
 import { isLocalSubjectDetailsWriteRequest, writeLocalSubjectDetails } from './modules/localSubjectDetailsStore.js';
 
 const __filename = fileURLToPath(import.meta.url);
