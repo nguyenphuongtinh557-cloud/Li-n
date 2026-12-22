@@ -6,7 +6,7 @@ import handler from '../api/ai-proxy.js';
 test('tra cứu học thuật dùng lại một hàm Vercel', async () => {
   const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
   const route = config.rewrites.find(r => r.source === '/api/scholar-search');
-  assert.equal(route?.destination, '/api/ai-proxy.js?__route=scholar-search');
+  assert.equal(route?.destination, '/api/ai-proxy?__route=scholar-search');
   const apiFiles = readdirSync(new URL('../api/', import.meta.url), { withFileTypes: true })
     .filter(entry => entry.isFile() && entry.name.endsWith('.js'));
   assert.ok(apiFiles.length <= 12, 'Vượt giới hạn hàm của Vercel Hobby');

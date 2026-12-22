@@ -9,7 +9,7 @@
     "api/auth-otp.js": { "maxDuration": 60 }
   },
   "rewrites": [
-    { "source": "/api/scholar-search", "destination": "/api/ai-proxy.js?__route=scholar-search" },
+    { "source": "/api/scholar-search", "destination": "/api/ai-proxy?__route=scholar-search" },
     { "source": "/api/subject-details", "destination": "/api/subject-details.js" },
     { "source": "/api/admin-users", "destination": "/api/admin-users.js" },
     { "source": "/api/auth-otp", "destination": "/api/auth-otp.js" },
