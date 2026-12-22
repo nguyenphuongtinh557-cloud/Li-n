@@ -143,8 +143,10 @@ async function verifyUser(req, firebaseConfig) {
       emailVerified: decoded.email_verified
     };
   } catch (error) {
+    // Endpoint AI cơ bản mở cho khách, nên token cũ/hết hạn không nên chặn
+    // người học. Vẫn đánh dấu invalidToken để các model Premium từ chối.
     console.error('[AI Proxy] Token verification failed:', error.message);
-    throw Object.assign(new Error('invalid-token'), { status: 401 });
+    return { uid: 'guest', email: '', emailVerified: false, invalidToken: true };
   }
 }
 
@@ -171,6 +173,26 @@ const PREMIUM_ALIASES = new Set([
   'or-mistral-large',
   'or-gpt-4o'
 ]);
+
+// Dùng chung cho cả chat và vision khi model được xếp vào nhóm Premium.
+async function checkPremiumAccess(user, configResult) {
+  if (user.invalidToken) {
+    return { status: 401, body: { ok: false, error: 'invalid-token', message: 'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại để dùng model Premium.' } };
+  }
+  if (user.emailVerified !== true) {
+    return { status: 403, body: { ok: false, error: 'email-verification-required', message: 'Vui lòng xác minh email trước khi dùng model Premium.' } };
+  }
+  try {
+    const role = await getUserRole(configResult, user.email);
+    if (role === 'NEWBIE') {
+      return { status: 403, body: { ok: false, error: 'premium-required', message: 'Model này chỉ dành cho tài khoản Premium.' } };
+    }
+  } catch (error) {
+    console.error('[AI Proxy] Không đọc được role từ Firestore:', error.message);
+    return { status: 503, body: { ok: false, error: 'role-check-unavailable', message: 'Không xác minh được quyền Premium, vui lòng thử lại sau.' } };
+  }
+  return null;
+}
 const MAX_TOKENS_LIMIT = 4096;
 const ROLE_CACHE_TTL_MS = 60_000;
 const roleCache = new Map();
@@ -268,10 +290,16 @@ async function callGateway(gateway, { messages, modelAlias, temperature, maxToke
     throw new Error('Gateway returned an empty response');
   }
 
-  return { content: data.content, model: data.model || modelAlias, usage: data.usage };
+  return {
+    content: data.content,
+    model: data.model || modelAlias,
+    usage: data.usage,
+    finishReason: data.finishReason || data.finish_reason || data.choices?.[0]?.finish_reason || ''
+  };
 }
 
-async function callGatewayVision(gateway, { prompt, images, userId }) {
+async function callGatewayVision(gateway, { prompt, images, userId, provider, model }) {
+  const visionAlias = resolveGatewayAlias(provider, model);
   const response = await fetchGateway(`${gateway.baseUrl}/v1/internal/ai/vision`, {
     method: 'POST',
     headers: {
@@ -280,6 +308,7 @@ async function callGatewayVision(gateway, { prompt, images, userId }) {
     },
     body: JSON.stringify({
       feature: GATEWAY_VISION_FEATURE,
+      model: visionAlias,
       userId,
       images,
       prompt,
@@ -360,6 +389,11 @@ export default async function handler(req, res) {
     }
 
     if (body?.mode === 'vision') {
+      const visionAlias = useGateway ? resolveGatewayAlias(body.provider, body.model) : null;
+      if (useGateway ? PREMIUM_ALIASES.has(visionAlias) : isPremiumRequest(body.model)) {
+        const denied = await checkPremiumAccess(user, configResult);
+        if (denied) return json(res, denied.status, denied.body);
+      }
       const prompt = String(body.prompt || '').trim();
       const images = (Array.isArray(body.images) ? body.images : [])
         .slice(0, 5)
@@ -378,14 +412,21 @@ export default async function handler(req, res) {
       }
 
       const result = useGateway
-        ? await callGatewayVision(gateway, { prompt, images, userId: user.uid })
+        ? await callGatewayVision(gateway, {
+            prompt,
+            images,
+            userId: user.uid,
+            provider: body?.provider,
+            model: body?.model
+          })
         : await callDirectVision({ prompt, images });
       return json(res, 200, {
         ok: true,
         content: result.content,
         provider: 'gateway',
         model: result.model,
-        usage: result.usage
+        usage: result.usage,
+        finishReason: result.finishReason || ''
       });
     }
 
@@ -411,31 +452,8 @@ export default async function handler(req, res) {
     }
 
     if (useGateway ? PREMIUM_ALIASES.has(gatewayAlias) : isPremiumRequest(model)) {
-      if (user.emailVerified !== true) {
-        return json(res, 403, {
-          ok: false,
-          error: 'email-verification-required',
-          message: 'Vui lòng xác minh email trước khi dùng model Premium.'
-        });
-      }
-      let role;
-      try {
-        role = await getUserRole(configResult, user.email);
-      } catch (error) {
-        console.error('[AI Proxy] Không đọc được role từ Firestore:', error.message);
-        return json(res, 503, {
-          ok: false,
-          error: 'role-check-unavailable',
-          message: 'Không xác minh được quyền Premium, vui lòng thử lại sau.'
-        });
-      }
-      if (role === 'NEWBIE') {
-        return json(res, 403, {
-          ok: false,
-          error: 'premium-required',
-          message: 'Model này chỉ dành cho tài khoản Premium.'
-        });
-      }
+      const denied = await checkPremiumAccess(user, configResult);
+      if (denied) return json(res, denied.status, denied.body);
     }
 
     const resolvedTemperature = normalizeTemperature(temperature);
@@ -462,7 +480,8 @@ export default async function handler(req, res) {
       content: result.content,
       provider: 'gateway',
       model: result.model,
-      usage: result.usage
+      usage: result.usage,
+      finishReason: result.finishReason || ''
     });
   } catch (error) {
     console.error('[AI Proxy] Error:', error.message);

@@ -141,7 +141,12 @@ export async function adminSaveQuestion() {
   };
 
   // 1. Cập nhật Local DB của Admin
-  DB.updateQuestion(id, updates);
+  try {
+    DB.updateQuestion(id, updates);
+  } catch (error) {
+    alert(error.message || 'Không lưu được câu hỏi.');
+    return;
+  }
 
   // 2. Đóng modal và refresh bảng
   document.getElementById('admin-edit-modal').classList.remove('open');

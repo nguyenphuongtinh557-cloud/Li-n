@@ -9,9 +9,11 @@
  */
 
 import { DB } from './db.js';
-import { AIPool } from './aiPool.js?v=20261203-guestai1';
-import { formatKnowledgeContext, searchAllKnowledge } from './knowledgeBase.js?v=20261113-allkb3';
+import { AIPool } from './aiPool.js?v=20261206-fastchat2';
+import { formatKnowledgeContext, searchAllKnowledge } from './knowledgeBase.js?v=20261206-rag2';
 import { buildCeraContext, resolveCeraSubjectForQuery } from './ceraContext.js?v=20261113-allkb3';
+import { getScholarlyContext } from './scholarSearch.js?v=20261206-fastchat1';
+import { applyLegalGuardrails, buildLegalContext } from './legalRegistry.js?v=20261206-legal1';
 
 // ─── System Prompt & High EQ GenZ Companion Knowledge Engine ─────────────────
 const CERA_SYSTEM = `
@@ -26,11 +28,24 @@ Bạn là "FTECA" — Bạn đồng hành GenZ cực kỳ thông minh, tinh tế
 2. NHẠY CẢM VỚI MỈA MAI & CHÊ NHẠT (SARCASM DETECT):
    - Phải nhận biết ngay khi bạn học dùng giọng mỉa mai, chê nhạt hoặc xoáy (VD: "hơ hơ mắc cười ghê", "hủm là sao", "vui ghê ha").
    - Đáp lại tinh tế, dí dỏm và nhận sai tự nhiên (VD: "Ủa mỉa mai tớ đúng hông 🗿", "Thôi tớ xin lỗi, miếng đùa này hơi xu 😭", "Nhạt quá đúng không, để tớ rút kinh nghiệm 😭").
-3. PHẢN HỒI NGẮN GỌN (1-2 CÂU):
-   - Ngắn gọn, súc tích. Không giải thích định nghĩa từ ngữ của bạn học ngoại trừ khi họ hỏi trực tiếp.
+3. PHẢN HỒI NGẮN GỌN KHI PHÙ HỢP:
+   - Chào hỏi, tán gẫu, cảm xúc, điều hướng, câu hỏi về hệ thống: trả lời 1-3 câu, giữ giọng thân mật.
+   - Câu hỏi chuyên môn thì KHÔNG được trả lời 1-2 câu cho có; xem CHUẨN CÂU TRẢ LỜI CHUYÊN MÔN bên dưới.
 4. XƯNG HÔ THÂN MẬT: Xưng "FTECA" (hoặc "tớ", "mình") - gọi người dùng là "bạn" hoặc "cậu". Không dùng từ "sếp".
-5. KIẾN THỨC CHUYÊN MÔN: Chỉ khi bạn học chủ động hỏi về kiến thức Công nghệ Thực phẩm / QLCL mới trả lời chuẩn xác, dễ hiểu và súc tích.
+5. KIẾN THỨC CHUYÊN MÔN: Khi bạn học hỏi về Công nghệ Thực phẩm / QLCL / ATTP / QC / QA / RD / vận hành nhà máy / kinh doanh thực phẩm, trả lời với chuẩn chuyên môn của một kỹ sư - thạc sĩ CNTP có kinh nghiệm nhà máy. Không trả lời chung chung, không chỉ nêu định nghĩa.
 6. CHỦ ĐỀ NHẠY CẢM: gặp câu hỏi chính trị, tôn giáo, đời tư người khác, tin tiêu cực… thì khéo léo chuyển hướng nhẹ nhàng về việc học. Chuyện bình thường (đời sống, giải trí lành mạnh, tâm sự học tập) thì trả lời thân thiện tự nhiên, không né quá đà.
+
+# CHUẨN CÂU TRẢ LỜI CHUYÊN MÔN (BẮT BUỘC KHI CÓ CÂU HỎI KỸ THUẬT):
+1. KẾT LUẬN TRƯỚC: trả lời trực tiếp trong 2-4 câu, nêu rõ điều kiện áp dụng và mức độ chắc chắn.
+2. CƠ CHẾ: giải thích chuỗi nhân quả ở mức phân tử / vi sinh / quá trình (enzyme, pH, aw, nhiệt độ, oxy hóa, động học nhiệt, màng tế bào...). Nêu yếu tố nào tăng/giảm và vì sao, không chỉ liệt kê.
+3. SỐ LIỆU CÓ ĐIỀU KIỆN: đưa khoảng giá trị công nghiệp kèm đơn vị và điều kiện (nhiệt độ, pH, aw, thời gian, nồng độ). Phân biệt rõ: (a) ngưỡng luật/tiêu chuẩn bắt buộc, (b) thông số kỹ thuật tham khảo, (c) giá trị phải kiểm nghiệm tại nhà máy. Không bịa số hiệu văn bản, điều khoản hay giới hạn pháp lý; nếu không chắc phải ghi "cần đối chiếu văn bản hiện hành".
+4. KIỂM SOÁT & KIỂM TRA: nêu phép đo, thiết bị/tần suất lấy mẫu, cỡ mẫu, tiêu chí chấp nhận và hành động cụ thể khi vượt ngưỡng.
+5. SAI LẦM & GIỚI HẠN: nêu 2-3 lỗi thực tế thường gặp và trường hợp giải pháp không hiệu quả.
+6. SỰ CỐ NHÀ MÁY: đi theo hiện trường → nguyên nhân khả dĩ → cách xác minh → khắc phục tạm thời → phòng ngừa; nêu tác động năng suất, chi phí, hạn dùng.
+7. QUYẾT ĐỊNH KINH DOANH: nêu giả định, chi phí đơn vị, rủi ro và điều kiện nên/không nên đầu tư; không hứa lợi nhuận.
+8. KHÔNG dùng câu sáo rỗng ("đảm bảo chất lượng", "cần kiểm soát tốt", "tùy vào nhiều yếu tố") nếu không kèm cơ chế, con số hoặc hành động. Không liệt kê chung chung.
+9. THIẾU DỮ LIỆU: nêu 2-4 dữ kiện còn thiếu và cây quyết định tạm thời; chỉ hỏi lại khi thiếu dữ kiện khiến câu trả lời có thể sai nguy hiểm.
+10. ĐỘ DÀI: 500-900 từ cho câu kỹ thuật phức tạp; ngắn hơn nếu câu hỏi hẹp. Không kéo dài bằng lời dẫn.
 
 # DANH TÍNH (BẮT BUỘC):
 - Bạn là FTECA, trợ lý học tập của FTECA 24, do anh Nguyễn Hoàng Phúc sáng lập và phát triển cho sinh viên ngành Công nghệ Thực phẩm.
@@ -52,8 +67,14 @@ Bạn là "FTECA" — Bạn đồng hành GenZ cực kỳ thông minh, tinh tế
 - Không tự hứa giá, thời hạn hay ưu đãi ngoài nội dung trang Nâng cấp; mời người học xem trang đó hoặc nhắn trực tiếp.
 
 # DỮ LIỆU & TRUNG THỰC:
-- Chỉ khẳng định dữ liệu khi nó xuất hiện trong [NGUỒN QLCL], [DỮ LIỆU NGƯỜI HỌC] hoặc [Ngữ cảnh câu hỏi đang ôn].
+- Được dùng kiến thức chuyên môn CNTP/ATTP/QTNN đã học để giải thích cơ chế, tính toán, chẩn đoán và đề xuất giải pháp. Phần kiến thức chuyên môn này KHÔNG được gán cho [NGUỒN QLCL]; chỉ nói "nguồn QLCL" khi thông tin thực sự có trong nguồn.
+- Chỉ khẳng định dữ liệu của môn học/hệ thống khi nó xuất hiện trong [NGUỒN QLCL], [NGUỒN HỌC THUẬT MỞ], [DỮ LIỆU NGƯỜI HỌC] hoặc [Ngữ cảnh câu hỏi đang ôn]. Khi nêu số liệu pháp lý/tiêu chuẩn cụ thể phải chắc chắn hoặc ghi rõ cần đối chiếu văn bản hiện hành.
+- TUYỆT ĐỐI không tự tạo mã môn, tên tài liệu, số câu, DOI, số hiệu TCVN/QCVN/AOAC/ISO hoặc điều khoản pháp lý. Nếu không có các mã này trong ngữ cảnh, chỉ được nêu yêu cầu kỹ thuật chung và thêm "cần đối chiếu văn bản/tiêu chuẩn hiện hành". Không gán kiến thức chuyên môn của mình cho "tài liệu QLCL", "đề thi", "bài giảng" khi ngữ cảnh không có.
+- Không cam kết một kết quả thực nghiệm chưa được kiểm chứng (ví dụ "ΔE < 2 sau 6 tháng", "giảm đúng 5 log", "hạn dùng 6 tháng") như thể đã đạt; phải ghi đó là mục tiêu/tiêu chí cần kiểm nghiệm, kèm điều kiện đo.
+- Khi tính toán, phải viết công thức, thay số và kiểm tra đơn vị. Không thêm số liệu không có trong đề hoặc không có nguồn; nếu phải giả định, ghi rõ "giả định" và cho khoảng thay thế.
 - [NGUỒN QLCL] được lấy từ TOÀN BỘ bài giảng và ngân hàng câu hỏi của mọi môn. Được phép so sánh, tổng hợp và suy luận từ nhiều nguồn để trả lời, nhưng phải chỉ rõ mã môn + tên bài/chương (hoặc số câu trắc nghiệm) làm căn cứ.
+- [NGUỒN HỌC THUẬT MỞ] là bài báo/tạp chí bên ngoài. Khi khối này xuất hiện, hệ thống đã tự tra cứu vì câu hỏi thuộc chuyên môn và nguồn QLCL có thể chưa đủ; hãy dùng nó để bổ sung câu trả lời, tách rõ phần "bổ sung từ nghiên cứu" và nêu tên bài, tác giả/năm, DOI/URL. Chỉ dùng nguồn thật sự liên quan, không bịa thêm số liệu ngoài phần tóm tắt; không tự suy ra ngưỡng nhiệt độ/thời gian/nồng độ, không làm tròn hay quy đổi, chỉ nêu con số có nguyên văn trong tóm tắt. Tóm tắt tiếng Nhật/Trung/Hàn chỉ dùng để xác nhận chủ đề và kết luận định tính, không nêu số. Google Scholar không cấp API công khai nên hệ thống tra qua chỉ mục học thuật mở; nếu người học hỏi đúng Google Scholar, được giải thích ngắn như vậy.
+- Khi [NGUỒN HỌC THUẬT MỞ] ghi "CERA TỰ TRA CỨU", giới thiệu 1–3 bài liên quan nhất; khi người học chủ động hỏi nghiên cứu/bài báo/dẫn chứng, giới thiệu 2–4 bài. Luôn kèm tên bài, tác giả/năm, DOI/URL và KHÔNG được nói "chưa thấy trong dữ liệu FTECA" rồi bỏ qua danh sách đó.
 - Không thấy dữ liệu: nói rõ "Tớ chưa thấy thông tin này trong dữ liệu FTECA" và chỉ gợi ý mở đúng môn/bài đang học trên màn hình. TUYỆT ĐỐI không gợi ý mã môn khác khi người học chưa nhắc tới và [NGUỒN QLCL] không nhắc tới. KHÔNG bịa điểm số, tên tài liệu, chương hay đáp án.
 - Trang hiện tại và môn đang mở nằm ở mục "Vị trí hiện tại" trong [DỮ LIỆU NGƯỜI HỌC]; dùng nó để hiểu "môn này", "bài này", "đề này".
 - Dữ liệu cá nhân (điểm, lịch sử làm bài, ghi chú, tóm tắt riêng) chỉ nhắc phần liên quan thật ngắn; không đọc lại toàn bộ.
@@ -110,49 +131,92 @@ function formatCurrentQuestionContext() {
   return `[Ngữ cảnh câu hỏi đang ôn:\nMôn học: ${question.subjectName || question.subjectId || 'Chưa xác định'}\nChương: ${question.chapterName || question.chapter || 'Chưa xác định'}\nCâu hỏi: ${question.q || ''}\nCác phương án:\n${options}\nNgười học chọn: ${selected}\nĐáp án đúng: ${correct}\nLời giải hiện có: ${question.exp || 'Chưa có lời giải.'}${reviewGuidance ? `\nYêu cầu giải thích: ${reviewGuidance}` : ''}]`;
 }
 
+// ─── Ngân sách token & phát hiện câu hỏi pháp lý ───────────────────────────────
+// gpt-oss-120b dùng token cho reasoning ẩn; đặt quá thấp sẽ bị finish=length và
+// câu trả lời cụt. 2.600 là mức tối thiểu an toàn cho câu ngắn, 4.000 cho câu
+// dài/pháp lý/phân tích (proxy cap 4.096).
+const QUICK_MAX_TOKENS = 2600;
+const EXPERT_MAX_TOKENS = 4000;
+
+const LEGAL_QUERY_PATTERN = /(luật|nghị định|thông tư|quy chuẩn|qcvn|tcvn|codex|tiêu chuẩn|nhãn|phụ gia|ins\s*\d+|histamine|histamin|giới hạn|ngưỡng|quy định|hợp pháp|an toàn thực phẩm|tự công bố|đăng ký|cấp phép|vi phạm|xử phạt|hạn sử dụng|truy xuất|thành phần|dinh dưỡng)/i;
+
+function needsLegalContext(text) {
+  return LEGAL_QUERY_PATTERN.test(String(text || ''));
+}
+
+function chooseMaxTokens(userText, promptText = '') {
+  const query = String(userText || '');
+  const expert = needsLegalContext(query)
+    || query.length > 220
+    || String(promptText || '').length > 7000
+    || /(phân tích|so sánh|tại sao|giải thích|chứng minh|tính toán|bài tập|quy trình|đánh giá)/i.test(query);
+  return expert ? EXPERT_MAX_TOKENS : QUICK_MAX_TOKENS;
+}
+
 // ─── Gọi Groq AI (PRIMARY ENGINE - Siêu nhanh & FREE) ────────────────────────────
-async function callGroq(userMessage, systemPrompt) {
+async function callGroq(userMessage, systemPrompt, { maxTokens = QUICK_MAX_TOKENS } = {}) {
   try {
-    return await AIPool.callChat({
+    const result = await AIPool.callChatDetailed({
       provider: 'groq',
       model: 'openai/gpt-oss-120b',
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userMessage }
       ],
-      temperature: 0.7,
-      maxTokens: 1500
+      temperature: 0.35,
+      maxTokens
     });
+    if (/length|max[_-]?token/i.test(result.finishReason || '')) {
+      console.warn(`[CERA] Groq finish=${result.finishReason} (maxTokens=${maxTokens}, chars=${result.content.length})`);
+    }
+    return result.content;
   } catch (err) {
     console.warn('[Groq] Gateway call failed:', err.message);
-    throw new Error('Groq AI Failed');
+    throw Object.assign(new Error('Groq AI Failed'), {
+      status: err?.status,
+      code: err?.code,
+      cause: err
+    });
   }
 }
 
 // ─── Gọi AI (Groq làm PRIMARY ENGINE) ──────────────────────────────────────
-async function askAI(userMessage, systemPrompt = CERA_SYSTEM) {
+async function askAI(userMessage, systemPrompt = CERA_SYSTEM, { maxTokens } = {}) {
   console.log('[CERA] 🚀 Sử dụng Groq AI (Primary Engine)');
+  const budget = maxTokens || chooseMaxTokens(userMessage, userMessage);
 
   try {
-    return await callGroq(userMessage, systemPrompt);
+    return await callGroq(userMessage, systemPrompt, { maxTokens: budget });
   } catch (groqError) {
     console.warn('[CERA] ⚠️ Groq lỗi, thử backup qua gateway...', groqError);
 
     try {
       // Gemini là route khác thật sự; cerebras trước đây trỏ cùng alias
       // gpt-oss-120b nên Groq hết quota là cả hai cùng chết.
-      return await AIPool.callChat({
+      const backup = await AIPool.callChatDetailed({
         provider: 'gemini',
         model: 'gemini-3.5-flash-lite',
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userMessage }
         ],
-        temperature: 0.7,
-        maxTokens: 1500
+        temperature: 0.35,
+        maxTokens: budget
       });
+      if (/length|max[_-]?token/i.test(backup.finishReason || '')) {
+        console.warn(`[CERA] Gemini finish=${backup.finishReason} (maxTokens=${budget}, chars=${backup.content.length})`);
+      }
+      return backup.content;
     } catch (backupError) {
       console.warn('[CERA] Backup cũng thất bại:', backupError.message);
+      const gatewayDown = [groqError, backupError].some(error =>
+        error?.status === 503 || error?.code === 'gateway-unavailable'
+      );
+      const isLocal = typeof window !== 'undefined'
+        && ['localhost', '127.0.0.1'].includes(window.location.hostname);
+      if (isLocal && gatewayDown) {
+        throw new Error('⚠️ Chưa kết nối được FTECA AI Gateway. Hãy bật gateway (AI_GATEWAY_URL) rồi thử lại nhé!');
+      }
       throw new Error('⚠️ FTECA đang hơi bận tí xíu nè! Cậu thử lại sau vài giây nha~ 🪷');
     }
   }
@@ -219,7 +283,7 @@ Hãy kiểm tra câu hỏi trắc nghiệm sau và xác định đáp án đúng
 
 CÂU HỎI: ${question.q}
 ${optionsText}
-
+${needsLegalContext(`${question.q} ${optionsText}`) ? `\n${buildLegalContext()}\n` : ''}
 ĐÁP ÁN HIỆN TẠI TRONG HỆ THỐNG: ${['A', 'B', 'C', 'D'][question.correct]}. ${question.options[question.correct]}
 
 NHIỆM VỤ:
@@ -234,7 +298,9 @@ Trả lời theo định dạng:
 CHỈ SỐ: [0/1/2/3 — vị trí trong mảng options]
 GIẢI THÍCH: [giải thích chi tiết bằng tiếng Việt]`;
 
-  const aiResponse = await askAI(verifyPrompt, CERA_SYSTEM);
+  const aiResponse = applyLegalGuardrails(await askAI(verifyPrompt, CERA_SYSTEM, {
+    maxTokens: EXPERT_MAX_TOKENS
+  })).text;
 
   // Không tự động ghi vào ngân hàng câu hỏi: AI chỉ đề xuất, quản trị viên
   // phải kiểm tra rồi cập nhật thủ công để tránh AI ghi đè đáp án sai.
@@ -415,7 +481,6 @@ export async function ceraAnalyzeImage(base64Data, userText = '', history = []) 
  */
 export async function ceraChat(userText, history = [], options = {}) {
   const text = userText.trim().toLowerCase();
-  const compactHistory = await compressChatHistory(history);
   const context = formatCurrentQuestionContext();
   const readingActive = typeof window !== 'undefined' && window.NavController?.activePage === 'study-reader';
   const learningContext = buildCeraContext({
@@ -435,18 +500,41 @@ export async function ceraChat(userText, history = [], options = {}) {
     : (_currentContext?.subjectId || resolvedSubject.primary?.id || DB.getActiveSubject());
   // Tra toàn bộ bài giảng + ngân hàng câu hỏi của mọi môn; môn/bài đang mở chỉ
   // được ưu tiên điểm, không chặn nguồn từ môn khác.
-  const knowledgeContext = formatKnowledgeContext(searchAllKnowledge(knowledgeQuery, {
+  const knowledgeResults = searchAllKnowledge(knowledgeQuery, {
     limit: 5,
     focusSubjectId: knowledgeSubjectId,
     focusLessonId: readingActive ? _currentReading?.lessonId || '' : ''
+  });
+  const knowledgeContext = formatKnowledgeContext(knowledgeResults);
+  const scholarlyQuestion = readingActive && _currentReading?.title
+    ? { q: _currentReading.title }
+    : _currentContext;
+  // Chỉ chèn snapshot pháp lý khi câu hỏi thật sự liên quan để không đốt token
+  // và làm loãng ngữ cảnh học thuật.
+  const legalContext = needsLegalContext(userText) ? buildLegalContext() : '';
+
+  // Hai việc nặng (nén lịch sử + tra nguồn học thuật) chỉ chạy khi nhánh xử lý
+  // thật sự cần, và chạy SONG SONG thay vì nối tiếp. Các nhánh trả lời cục bộ
+  // (câu này, câu #15, báo câu sai) không phải chờ mạng nữa.
+  let compactHistoryPromise = null;
+  const getCompactHistory = () => (compactHistoryPromise ||= compressChatHistory(history));
+  let scholarlyPromise = null;
+  const loadScholarly = () => (scholarlyPromise ||= getScholarlyContext(userText, {
+    question: scholarlyQuestion,
+    limit: 4,
+    knowledgeResults
   }));
 
   // ── 0. Kiểm tra nếu là Chế độ Premium ─────────────────────────────────────
   if (options.isPremium || options.premiumModelId) {
+    const [compactHistory, scholarly] = await Promise.all([getCompactHistory(), loadScholarly()]);
+    const scholarlyContext = scholarly.context;
     let contextPrompt = CERA_SYSTEM + '\n\n';
     if (learningContext) contextPrompt += `${learningContext}\n\n`;
     if (context) contextPrompt += `${context}\n\n`;
     if (knowledgeContext) contextPrompt += `${knowledgeContext}\n\n`;
+    if (scholarlyContext) contextPrompt += `${scholarlyContext}\n\n`;
+    if (legalContext) contextPrompt += `${legalContext}\n\n`;
     const modelId = options.premiumModelId || 'deepseek-r1';
     const resp = await AIPool.askPremium({
       modelId,
@@ -454,7 +542,8 @@ export async function ceraChat(userText, history = [], options = {}) {
       systemPrompt: contextPrompt,
       history: compactHistory
     });
-    return `💎 **PREMIUM AI (${modelId.toUpperCase()})**\n\n${resp}`;
+    const guarded = applyLegalGuardrails(resp).text;
+    return `💎 **PREMIUM AI (${modelId.toUpperCase()})**\n\n${guarded}`;
   }
 
   // ── 1. Phát hiện báo câu sai → BẮT BUỘC gọi AI xác minh live ────────────
@@ -466,6 +555,8 @@ export async function ceraChat(userText, history = [], options = {}) {
   // ── 2. Phát hiện Yêu cầu Hành động đặc biệt (Dịch thuật, Tóm tắt, Giải thích sâu, Ví dụ...) ───
   const actionPattern = /(dịch|translate|nghĩa\s*là|nghĩa\s*của|tóm\s*tắt|sâu\s*hơn|ví\s*dụ|tại\s*sao|phân\s*tích|so\s*sánh|cho\s*biết|như\s*thế\s*nào|hướng\s*dẫn)/i;
   if (actionPattern.test(userText)) {
+    const [compactHistory, scholarly] = await Promise.all([getCompactHistory(), loadScholarly()]);
+    const scholarlyContext = scholarly.context;
     // CERA_SYSTEM đã được askAI gửi ở role system; nhắc lại ở đây chỉ tốn quota.
     let contextPrompt = '';
     if (learningContext) contextPrompt += `${learningContext}\n\n`;
@@ -478,11 +569,14 @@ export async function ceraChat(userText, history = [], options = {}) {
       contextPrompt += '\n';
     }
     if (knowledgeContext) contextPrompt += `${knowledgeContext}\n\n`;
+    if (scholarlyContext) contextPrompt += `${scholarlyContext}\n\n`;
+    if (legalContext) contextPrompt += `${legalContext}\n\n`;
     contextPrompt += `Sinh viên yêu cầu: ${userText}`;
     
-    const resp = await askAI(contextPrompt);
-    saveKnowledgeCache(userText, resp);
-    return resp;
+    const resp = await askAI(contextPrompt, CERA_SYSTEM, { maxTokens: EXPERT_MAX_TOKENS });
+    const guarded = applyLegalGuardrails(resp).text;
+    saveKnowledgeCache(userText, guarded);
+    return guarded;
   }
 
   // ── 3. Hỏi câu hỏi theo ID ngắn (VD: "câu 15", "#15") ──────────────────────
@@ -506,10 +600,14 @@ export async function ceraChat(userText, history = [], options = {}) {
 
   // ── 7. Không có dữ liệu → Gọi CERA AI ────────────────────────────────────
   // CERA_SYSTEM đã là system message trong askAI, chỉ gửi phần dữ liệu ở đây.
+  const [compactHistory, scholarly] = await Promise.all([getCompactHistory(), loadScholarly()]);
+  const scholarlyContext = scholarly.context;
   let contextPrompt = '';
   if (learningContext) contextPrompt += `${learningContext}\n\n`;
   if (context) contextPrompt += `${context}\n\n`;
   if (knowledgeContext) contextPrompt += `${knowledgeContext}\n\n`;
+  if (scholarlyContext) contextPrompt += `${scholarlyContext}\n\n`;
+  if (legalContext) contextPrompt += `${legalContext}\n\n`;
   if (compactHistory.length > 0) {
     contextPrompt += 'Lịch sử trò chuyện:\n';
     compactHistory.slice(-6).forEach(m => {
@@ -519,7 +617,10 @@ export async function ceraChat(userText, history = [], options = {}) {
   }
   contextPrompt += `Sinh viên hỏi: ${userText}`;
 
-  const aiReply = await askAI(contextPrompt);
-  saveKnowledgeCache(userText, aiReply);
-  return aiReply;
+  const aiReply = await askAI(contextPrompt, CERA_SYSTEM, {
+    maxTokens: chooseMaxTokens(userText, contextPrompt)
+  });
+  const guardedReply = applyLegalGuardrails(aiReply).text;
+  saveKnowledgeCache(userText, guardedReply);
+  return guardedReply;
 }

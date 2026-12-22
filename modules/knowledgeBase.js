@@ -8,6 +8,7 @@
 
 import { DB } from './db.js';
 import { getAllSubjects } from './subjects.js?v=20261110-ft4498';
+import { foldWords, rankKnowledgeSources } from './retrievalRanker.js?v=20261206-rag2';
 
 function plainText(value) {
   return String(value ?? '')
@@ -140,36 +141,6 @@ export function searchSubjectKnowledge(query, subjectId = DB.getActiveSubject(),
 
 // ─── Chỉ mục toàn bộ môn học + ngân hàng câu hỏi ──────────────────────────────
 
-// Từ chức năng/giới thiệu không giúp phân biệt nội dung; bỏ để tránh khớp mọi nguồn.
-const QUERY_STOPWORDS = new Set([
-  'cua', 'va', 'la', 'cho', 'voi', 'cac', 'nhung', 'khi', 'de', 'khong', 'mot', 'nay', 'thi', 'ma',
-  'nhu', 'hay', 'hoac', 'boi', 'vi', 'nen', 'se', 'dang', 'duoc', 'cung', 'rat', 'hon', 'nhat',
-  'minh', 'gi', 'ai', 'sao', 'the', 'vay', 'nhe', 'nha', 'nhi', 'roi', 'vua', 'moi', 'giup', 'dum',
-  'cau', 'hoi', 'bai', 'mon', 'phan', 'chuong', 'noi', 'dung', 'trinh', 'giang', 'tai', 'lieu',
-  'trac', 'nghiem', 'dap', 'an', 'giai', 'thich', 'thong', 'tin', 'kien', 'thuc', 'hoc', 'on',
-  'tap', 'thi', 'thu', 'ban', 'muon', 'can', 'tim', 'xem', 'biet', 'ra', 'nao', 'do', 'day'
-]);
-
-function meaningfulTokens(value) {
-  return [...tokenize(value)].filter(token => !QUERY_STOPWORDS.has(token));
-}
-
-// Chuẩn hóa cả chuỗi một lần để tìm bằng regex biên từ, tránh dựng Set cho
-// từng bài giảng (chậm trên dữ liệu giáo trình lớn).
-function searchableText(value) {
-  return String(value ?? '')
-    .toLocaleLowerCase('vi-VN')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd');
-}
-
-function tokenWeight(token) {
-  if (token.length >= 6) return 3;
-  if (token.length >= 4) return 2;
-  return 1;
-}
-
 const INDEX_TTL_MS = 30_000;
 let allKnowledgeCache = null;
 
@@ -230,11 +201,15 @@ function buildAllSources() {
     }));
   });
   sources.push(...buildBankSources(subjectById));
-  return sources.map(source => ({
-    ...source,
-    haystack: searchableText(source.text),
-    titleHaystack: searchableText(source.title)
-  }));
+  return sources.map(source => {
+    const haystack = ` ${foldWords(source.text)} `;
+    return {
+      ...source,
+      haystack,
+      titleHaystack: ` ${foldWords(source.title)} `,
+      tokenCount: Math.max(1, (haystack.match(/[a-z0-9]+/g) || []).length)
+    };
+  });
 }
 
 function getAllSourcesIndex() {
@@ -259,74 +234,16 @@ export function searchAllKnowledge(query, {
   restrictSubjectId = '',
   excerptChars = 520
 } = {}) {
-  const queryTokens = meaningfulTokens(query);
-  if (!queryTokens.length) return [];
   const sources = getAllSourcesIndex();
-  const tokenMatchers = queryTokens.map(token => new RegExp(`\\b${token}\\b`));
-  const phrase = searchableText(plainText(query)).replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  const phraseMatcher = queryTokens.length >= 2 && phrase.length >= 6
-    ? new RegExp(`\\b${phrase.split(' ').join('[^a-z0-9]+')}\\b`)
-    : null;
-  const totalWeight = queryTokens.reduce((sum, token) => sum + tokenWeight(token), 0);
-
-  const candidates = [];
-  sources.forEach(source => {
-    if (restrictSubjectId && source.subjectId !== restrictSubjectId) return;
-    const matched = [];
-    queryTokens.forEach((token, index) => {
-      if (tokenMatchers[index].test(source.haystack)) matched.push(index);
-    });
-    if (!matched.length) return;
-    let titleHits = 0;
-    queryTokens.forEach((token, index) => {
-      if (tokenMatchers[index].test(source.titleHaystack)) titleHits += 1;
-    });
-    candidates.push({
-      source,
-      matched,
-      titleHits,
-      phraseHit: Boolean(phraseMatcher && phraseMatcher.test(source.haystack))
-    });
-  });
-  if (!candidates.length) return [];
-
-  // Từ phổ biến ("chất", "lượng", "thực phẩm") có mặt ở gần như mọi bài nên
-  // trọng số giảm mạnh; từ hiếm mới quyết định nguồn nào thật sự liên quan.
-  const docFreq = new Array(queryTokens.length).fill(0);
-  candidates.forEach(candidate => candidate.matched.forEach(index => { docFreq[index] += 1; }));
-  const total = candidates.length;
-  const logTotal = Math.log(total + 1) || 1;
-  const adjustedWeights = queryTokens.map((token, index) => {
-    const idf = Math.max(0, Math.log((total + 1) / (docFreq[index] + 1)) / logTotal);
-    return tokenWeight(token) * (0.35 + 0.65 * idf);
-  });
-  const totalAdjusted = adjustedWeights.reduce((sum, weight) => sum + weight, 0) || 1;
-  // Truy vấn 1-2 từ ngắn hợp lệ (pH, nhựa, bao bì) có tổng trọng số thấp;
-  // hạ ngưỡng để không bỏ sót nguồn thật.
-  const minScore = queryTokens.length <= 2 ? 1.5 : 2.5;
-
-  return candidates
-    .map(candidate => {
-      const { source, matched, titleHits, phraseHit } = candidate;
-      let score = matched.reduce((sum, index) => sum + adjustedWeights[index], 0);
-      if (source.subjectId === focusSubjectId) score += 2.5;
-      if (focusLessonId && source.readerContext?.lessonId === focusLessonId) score += 2.5;
-      score += titleHits * 0.75;
-      if (phraseHit) score += 4;
-      score += (matched.reduce((sum, index) => sum + tokenWeight(queryTokens[index]), 0) / totalWeight) * 1.5;
-      return { source, score };
-    })
-    .filter(({ score }) => score >= minScore)
-    .sort((a, b) => b.score - a.score || a.source.title.localeCompare(b.source.title, 'vi'))
-    .slice(0, Math.max(1, limit))
-    .map(({ source, score }) => {
-      const { haystack, titleHaystack, text, ...rest } = source;
-      return {
-        ...rest,
-        score: Number(score.toFixed(2)),
-        excerpt: relevantExcerpt(text, query, excerptChars)
-      };
-    });
+  return rankKnowledgeSources(query, sources, {
+    limit,
+    focusSubjectId,
+    focusLessonId,
+    restrictSubjectId
+  }).map(source => ({
+    ...source,
+    excerpt: relevantExcerpt(source.text, query, excerptChars)
+  }));
 }
 
 const SOURCE_KIND_LABELS = {

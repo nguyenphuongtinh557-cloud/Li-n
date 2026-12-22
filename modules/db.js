@@ -779,10 +779,37 @@ export const DB = {
       stored.push(q);
     });
 
-    if (overridesChanged) {
-      try { localStorage.setItem(KEYS.STATIC_QUESTION_OVERRIDES, JSON.stringify(overrides)); } catch {}
+    // Chỉ báo thành công khi mọi phần cần lưu đã được ghi.
+    const writes = [
+      ...(overridesChanged ? [[KEYS.STATIC_QUESTION_OVERRIDES, JSON.stringify(overrides)]] : []),
+      [KEYS.BANK, JSON.stringify(stored)]
+    ];
+    const completed = [];
+    try {
+      for (const [key, value] of writes) {
+        const previous = localStorage.getItem(key);
+        if (previous === value) continue;
+        localStorage.setItem(key, value);
+        completed.push([key, previous]);
+      }
+    } catch (cause) {
+      // Khôi phục các mục đã ghi nếu lần ghi kế tiếp thất bại.
+      for (const [key, previous] of completed.reverse()) {
+        try {
+          if (previous === null) localStorage.removeItem(key);
+          else localStorage.setItem(key, previous);
+        } catch (rollbackError) {
+          console.error('[DB] Không thể khôi phục dữ liệu lưu cục bộ', rollbackError);
+        }
+      }
+      const quota = cause?.name === 'QuotaExceededError' || cause?.code === 22 || cause?.code === 1014;
+      throw Object.assign(new Error(quota
+        ? 'Bộ nhớ trình duyệt đã đầy. Câu hỏi chưa được lưu; hãy giải phóng dung lượng rồi thử lại.'
+        : 'Không lưu được ngân hàng câu hỏi vào trình duyệt. Vui lòng thử lại.'), {
+        code: quota ? 'QUESTION_BANK_STORAGE_FULL' : 'QUESTION_BANK_STORAGE_ERROR',
+        cause
+      });
     }
-    localStorage.setItem(KEYS.BANK, JSON.stringify(stored));
   },
 
   /**

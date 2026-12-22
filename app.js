@@ -4,15 +4,15 @@
  */
 
 import { DB } from './modules/db.js';
-import { AIPool } from './modules/aiPool.js?v=20261203-guestai1';
+import { AIPool } from './modules/aiPool.js?v=20261206-fastchat2';
 import { QuestionGenerator, resolveQuestionGenerationStatus } from './modules/questionGeneratorCore.js?v=20261203-guestai1';
 import { DocumentExtractor } from './modules/documentExtractor.js';
 import { AIQuestionHistory } from './modules/aiQuestionHistory.js';
 import { ExamEngine, ExamTimer } from './modules/exam.js';
-import { ceraChat, ceraAnalyzeImage, verifyAndFixQuestion, setCurrentQuestion, setCurrentReading } from './modules/cera.js?v=20261113-allkb3';
+import { ceraChat, ceraAnalyzeImage, verifyAndFixQuestion, setCurrentQuestion, setCurrentReading } from './modules/cera.js?v=20261206-fastchat2';
 import { planCeraNavigation, runCeraNavigation, rememberSubjectMentions } from './modules/ceraNav.js?v=20261113-allkb3';
 import { rememberCeraSubject } from './modules/ceraContext.js?v=20261113-allkb3';
-import { searchSubjectKnowledge } from './modules/knowledgeBase.js?v=20261113-allkb3';
+import { searchSubjectKnowledge } from './modules/knowledgeBase.js?v=20261206-rag2';
 import { renderMathIn, containsMath } from './modules/mathRender.js?v=20261109-adminmath1';
 import { pullFromGitHub, pullAdminEdits, fetchWebContent, pullResourcesFromServer, pullArticlesFromServer, pullAnnouncementsFromServer, pullUserRolesFromServer, pullFeedbacksFromServer, pullSubjectDetailsFromServer } from './modules/sync.js';
 import { initAdminAuth } from './modules/admin.js?v=20261112-chapter-review3';
@@ -95,11 +95,15 @@ function ensureTinyMCE() {
 window.ensureAdminDashboard = window.ensureAdminDashboard || (() => import('./modules/adminDashboard.js?v=20261109-role2'));
 let _seedQuestionsPromise = null;
 async function ensureStudySeed() {
+  if (DB.isSeedLoaded()) return 0;
   if (!_seedQuestionsPromise) {
     _seedQuestionsPromise = import('./data/seed_questions.js').then(({ SEED_QUESTIONS }) => {
-      DB.addQuestions(SEED_QUESTIONS.map(q => ({ ...q, subjectId: 'FT4468' })), { skipSync: true });
+      const added = DB.addQuestions(SEED_QUESTIONS.map(q => ({ ...q, subjectId: 'FT4468' })), { skipSync: true });
       DB.markSeedLoaded();
-      return SEED_QUESTIONS.length;
+      return added;
+    }).catch(error => {
+      _seedQuestionsPromise = null; // cho phép thử lại lần tải sau
+      throw error;
     });
   }
   return _seedQuestionsPromise;
@@ -511,13 +515,6 @@ function initiateExam() {
   hide('exam-result-card');
   show('exam-active-card');
 
-  const ceraPanel = document.getElementById('cera-panel');
-  if (ceraPanel?.classList.contains('is-open')) {
-    ceraPanel.classList.remove('is-open');
-    ceraPanel.setAttribute('aria-hidden', 'true');
-    document.getElementById('cera-fab')?.classList.remove('is-open');
-  }
-
   renderExamQuestion();
   renderPalette();
 
@@ -729,13 +726,6 @@ function initiateChapterReview() {
   hide('exam-start-card');
   hide('exam-result-card');
   show('exam-active-card');
-
-  const ceraPanel = document.getElementById('cera-panel');
-  if (ceraPanel?.classList.contains('is-open')) {
-    ceraPanel.classList.remove('is-open');
-    ceraPanel.setAttribute('aria-hidden', 'true');
-    document.getElementById('cera-fab')?.classList.remove('is-open');
-  }
 
   renderExamQuestion();
   renderPalette();
@@ -3789,7 +3779,13 @@ async function saveReviewedQuestions() {
 
   // 4. Lưu vào DB với subjectId đã chọn (chỉ lưu máy này, không đẩy lên kho chung)
   DB.setActiveSubject(targetSubjectId);
-  const addedCount = DB.addQuestions(finalQuestions, { skipSync: true });
+  let addedCount;
+  try {
+    addedCount = DB.addQuestions(finalQuestions, { skipSync: true });
+  } catch (error) {
+    showToast(error.message || 'Không lưu được câu hỏi.', 'error');
+    return;
+  }
 
   // Lưu nguồn nếu có
   if (State.source.pendingMeta) {
@@ -5057,12 +5053,6 @@ function toggleCeraChat() {
   const badge = document.getElementById('cera-badge');
   if (!panel || !fab) return false;
 
-  const examCard = document.getElementById('exam-active-card');
-  if (examCard && !examCard.classList.contains('hidden') && State.exam.mode !== 'wrong-practice') {
-    showToast('Cera sẽ khả dụng sau khi bạn nộp bài thi thử.', 'info');
-    return false;
-  }
-
   // Nếu người dùng vừa thực hiện hành động Kéo-Thả (Drag) FAB thì không toggle mở panel
   if (fab.dataset.dragged === 'true') return false;
 
@@ -5282,6 +5272,27 @@ function getUserAvatarUrl() {
   return 'https://api.dicebear.com/7.x/avataaars/svg?seed=User';
 }
 
+function appendCeraCopyButton(container, text) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'cera-copy-btn';
+  button.title = 'Sao chép câu trả lời';
+  button.setAttribute('aria-label', 'Sao chép câu trả lời');
+  button.innerHTML = '<i class="fa-solid fa-copy"></i>';
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(String(text || ''));
+      showToast('Đã sao chép câu trả lời', 'success');
+    } catch (err) {
+      showToast('Không sao chép được, bạn thử Ctrl+C nhé', 'error');
+    }
+  });
+  const bubble = container.querySelector('.cera-msg-bubble');
+  if (bubble) bubble.appendChild(button);
+  else container.appendChild(button);
+  return button;
+}
+
 async function ceraSend() {
   const input = document.getElementById('cera-input');
   const sendBtn = document.getElementById('cera-send-btn');
@@ -5294,11 +5305,6 @@ async function ceraSend() {
     || (AuthModule.user || NavController.currentUser || {}).email
     || 'guest';
 
-  const examCard = document.getElementById('exam-active-card');
-  if (examCard && !examCard.classList.contains('hidden') && State.exam.mode !== 'wrong-practice') {
-    showToast('Cera sẽ khả dụng sau khi bạn nộp bài thi thử.', 'info');
-    return;
-  }
   if (sendBtn.disabled) return;
 
   const text = input.value.trim();
@@ -5341,6 +5347,7 @@ async function ceraSend() {
       <div class="cera-msg-avatar"><img src="chatbot.webp" alt="FTECA 24" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
       <div class="cera-msg-bubble">${formatCeraReply(navReply)}</div>`;
     messages.appendChild(navMsg);
+    appendCeraCopyButton(navMsg, navReply);
     messages.scrollTop = messages.scrollHeight;
     sendBtn.disabled = false;
     return;
@@ -5356,7 +5363,21 @@ async function ceraSend() {
   messages.appendChild(typingMsg);
   messages.scrollTop = messages.scrollHeight;
 
-  if (statusText) statusText.innerHTML = '<span class="cera-dot thinking"></span>FTECA 24 đang phân tích...';
+  if (statusText) statusText.innerHTML = '<span class="cera-dot thinking"></span>FTECA 24 đang soạn câu trả lời...';
+  // Cập nhật trạng thái theo mốc thời gian để người học biết hệ thống vẫn đang
+  // chạy (tra nguồn học thuật có thể mất 1-3 giây trước khi gọi AI).
+  const statusTimers = [
+    setTimeout(() => {
+      if (statusText) statusText.innerHTML = '<span class="cera-dot thinking"></span>Đang tra cứu nguồn học thuật...';
+    }, 1400),
+    setTimeout(() => {
+      if (statusText) statusText.innerHTML = '<span class="cera-dot thinking"></span>Đang tổng hợp và soạn câu trả lời...';
+    }, 4200),
+    setTimeout(() => {
+      if (statusText) statusText.innerHTML = '<span class="cera-dot thinking"></span>Câu trả lời sắp xong, chờ mình xíu nhé...';
+    }, 9000)
+  ];
+  const clearStatusTimers = () => statusTimers.forEach(clearTimeout);
 
   try {
     let reply = '';
@@ -5384,6 +5405,7 @@ async function ceraSend() {
       <div class="cera-msg-avatar"><img src="chatbot.webp" alt="FTECA 24" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
       <div class="cera-msg-bubble">${formatCeraReply(reply)}</div>`;
     messages.appendChild(botMsg);
+    appendCeraCopyButton(botMsg, reply);
   } catch (err) {
     typingMsg.remove();
     const errMsg = document.createElement('div');
@@ -5393,6 +5415,7 @@ async function ceraSend() {
       <div class="cera-msg-bubble" style="background:#fee2e2;color:#991b1b;"><p>❌ Rất tiếc, đã có lỗi: ${escapeHtml(err.message)}</p></div>`;
     messages.appendChild(errMsg);
   } finally {
+    clearStatusTimers();
     sendBtn.disabled = false;
     if (statusText) statusText.innerHTML = '<span class="cera-dot"></span>Sẵn sàng hỗ trợ bạn';
     messages.scrollTop = messages.scrollHeight;
@@ -5407,17 +5430,129 @@ function ceraKeyDown(e) {
 }
 
 function formatCeraReply(text) {
-  let h = escapeHtml(text);
-  h = h.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-  h = h.replace(/\*(.*?)\*/g, '<em>$1</em>');
-  h = h.replace(/^-\s+(.*)$/gm, '<li>$1</li>');
-  h = h.replace(/(<li>[\s\S]*?<\/li>)/g, '<ul>$1</ul>');
-  h = h.replace(/<\/ul>\s*<ul>/g, '');
-  h = h.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => {
-    if (p.startsWith('<ul>') || p.startsWith('<ol>')) return p;
-    return `<p>${p.replace(/\n/g, '<br>')}</p>`;
+  const escaped = escapeHtml(String(text || '')).replace(/\r\n/g, '\n');
+  const lines = escaped.split('\n');
+  const out = [];
+  let paragraph = [];
+  let listItems = [];
+  let listTag = '';
+
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    out.push(`<p>${paragraph.join('<br>')}</p>`);
+    paragraph = [];
+  };
+  const flushList = () => {
+    if (!listItems.length) return;
+    out.push(`<${listTag}>${listItems.join('')}</${listTag}>`);
+    listItems = [];
+    listTag = '';
+  };
+  const flushAll = () => { flushParagraph(); flushList(); };
+
+  const isTableRow = line => line.includes('|') && line.trim() !== '';
+  const isTableSeparator = line => /^[\s|:-]+$/.test(line) && line.includes('-');
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const rawLine = lines[i];
+    const line = rawLine.trim();
+
+    if (!line) {
+      flushAll();
+      continue;
+    }
+
+    // Bảng Markdown: | cột | cột | + dòng phân cách |---|---|
+    if (isTableRow(line) && i + 1 < lines.length && isTableSeparator(lines[i + 1].trim())) {
+      flushAll();
+      const header = splitCeraTableRow(line);
+      const aligns = splitCeraTableRow(lines[i + 1].trim()).map(cell => {
+        const left = cell.startsWith(':');
+        const right = cell.endsWith(':');
+        return left && right ? 'center' : right ? 'right' : left ? 'left' : '';
+      });
+      const rows = [];
+      i += 2;
+      while (i < lines.length && isTableRow(lines[i])) {
+        rows.push(splitCeraTableRow(lines[i].trim()));
+        i += 1;
+      }
+      i -= 1;
+      out.push(renderCeraTable(header, aligns, rows));
+      continue;
+    }
+
+    // Tiêu đề Markdown (### 1. Cơ chế...)
+    const heading = line.match(/^#{1,6}\s+(.*)$/);
+    if (heading) {
+      flushAll();
+      out.push(`<h4>${inlineCera(heading[1])}</h4>`);
+      continue;
+    }
+
+    // Đường kẻ ngang --- / *** / ___
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) {
+      flushAll();
+      out.push('<hr>');
+      continue;
+    }
+
+    const bullet = line.match(/^[-*+]\s+(.*)$/);
+    if (bullet) {
+      flushParagraph();
+      if (listTag && listTag !== 'ul') flushList();
+      listTag = 'ul';
+      listItems.push(`<li>${inlineCera(bullet[1])}</li>`);
+      continue;
+    }
+
+    const numbered = line.match(/^\d+[.)]\s+(.*)$/);
+    if (numbered) {
+      flushParagraph();
+      if (listTag && listTag !== 'ol') flushList();
+      listTag = 'ol';
+      listItems.push(`<li>${inlineCera(numbered[1])}</li>`);
+      continue;
+    }
+
+    flushList();
+    paragraph.push(inlineCera(line));
+  }
+
+  flushAll();
+  return out.join('');
+}
+
+function inlineCera(text) {
+  return String(text)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+function splitCeraTableRow(line) {
+  let value = String(line).trim();
+  if (value.startsWith('|')) value = value.slice(1);
+  if (value.endsWith('|')) value = value.slice(0, -1);
+  return value.split('|').map(cell => cell.trim());
+}
+
+function renderCeraTable(header, aligns, rows) {
+  const columnCount = Math.max(header.length, ...rows.map(row => row.length), 1);
+  const paddedHeader = [...header];
+  while (paddedHeader.length < columnCount) paddedHeader.push('');
+  const alignStyle = index => (aligns[index] ? ` style="text-align:${aligns[index]}"` : '');
+  const head = paddedHeader
+    .map((cell, index) => `<th${alignStyle(index)}>${inlineCera(cell)}</th>`)
+    .join('');
+  const body = rows.map(row => {
+    const cells = [];
+    for (let index = 0; index < columnCount; index += 1) {
+      cells.push(`<td${alignStyle(index)}>${inlineCera(row[index] ?? '')}</td>`);
+    }
+    return `<tr>${cells.join('')}</tr>`;
   }).join('');
-  return h;
+  return `<div class="cera-table-wrap"><table class="cera-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 function escapeHtml(str) {

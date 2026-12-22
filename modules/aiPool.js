@@ -10,22 +10,45 @@ import { AuthModule } from './auth.js?v=20261111-authotp1';
 
 const PROXY_URL = '/api/ai-proxy';
 
-async function callProxy(payload) {
+async function callProxyDetailed(payload) {
   // AI features are open to signed-out users too; attach token only when available.
   const token = await AuthModule.getIdToken();
+  const body = JSON.stringify(payload);
   const headers = { 'Content-Type': 'application/json' };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(PROXY_URL, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(payload)
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok || !data.ok) {
-    throw new Error(data.message || `AI proxy error ${response.status}`);
+  let response = await fetch(PROXY_URL, { method: 'POST', headers, body });
+  let data = await response.json().catch(() => ({}));
+
+  // Token cũ/hết hạn hoặc thuộc project khác khiến proxy trả 401 dù endpoint
+  // cho phép khách. Thử lại một lần không kèm token thay vì chặn người học.
+  if (token && response.status === 401) {
+    console.warn('[AIPool] Firebase token bị từ chối (401); thử lại ở chế độ khách.');
+    response = await fetch(PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body
+    });
+    data = await response.json().catch(() => ({}));
   }
-  return data.content || '';
+
+  if (!response.ok || !data.ok) {
+    const error = new Error(data.message || `AI proxy error ${response.status}`);
+    error.status = response.status;
+    error.code = data.error || '';
+    throw error;
+  }
+  return {
+    content: data.content || '',
+    finishReason: data.finishReason || '',
+    usage: data.usage || null,
+    model: data.model || '',
+    provider: data.provider || ''
+  };
+}
+
+async function callProxy(payload) {
+  return (await callProxyDetailed(payload)).content;
 }
 
 function parseJsonLoose(text) {
@@ -131,6 +154,14 @@ function collectDuckDuckGoResults(payload) {
 export const AIPool = {
   async callChat({ provider, model, messages, temperature = 0.7, maxTokens }) {
     return callProxy({ provider, model, messages, temperature, max_tokens: maxTokens });
+  },
+
+  /**
+   * Như callChat nhưng trả metadata (finishReason/usage) để tầng gọi phát hiện
+   * câu trả lời bị cắt vì hết token thay vì âm thầm hiển thị nửa chừng.
+   */
+  async callChatDetailed({ provider, model, messages, temperature = 0.7, maxTokens }) {
+    return callProxyDetailed({ provider, model, messages, temperature, max_tokens: maxTokens });
   },
 
   async answerSummaryStudyQuestion({ question, documentTitle = '', summary = '', history = [], selectedText = '' }) {
@@ -305,6 +336,7 @@ Không bịa số liệu cụ thể. Nếu thuật ngữ không đủ rõ, hãy 
   async analyzeImage({ base64Data, mimeType = 'image/jpeg', userPrompt, systemPrompt = '' }) {
     return callProxy({
       mode: 'vision',
+      provider: 'openrouter',
       model: 'qwen/qwen-2.5-vl-72b-instruct',
       prompt: (systemPrompt ? systemPrompt + '\n\n' : '') + userPrompt,
       images: [{

@@ -26,6 +26,7 @@ import subjectDetailsHandler from './api/subject-details.js';
 import lessonSummaryHandler from './api/lesson-summary.js';
 import documentSummaryHandler from './api/document-summary.js';
 import authOtpHandler from './api/auth-otp.js';
+import scholarSearchHandler from './api/scholar-search.js';
 import { isLocalSubjectDetailsWriteRequest, writeLocalSubjectDetails } from './modules/localSubjectDetailsStore.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -360,6 +361,10 @@ const server = http.createServer(async (req, res) => {
   }
   if (cleanUrl === '/api/ai-question-history') {
     await handleAIQuestionHistory(req, res);
+    return;
+  }
+  if (cleanUrl === '/api/scholar-search') {
+    await runServerlessHandler(scholarSearchHandler, 'scholar-search', req, res, { bodyLimit: 5_000 });
     return;
   }
   if (cleanUrl === '/api/quiz-share') {
