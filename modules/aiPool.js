@@ -7,6 +7,7 @@
  */
 
 import { AuthModule } from './auth.js?v=20261111-authotp1';
+import { normalizeConversationMessages } from './ceraMessages.js';
 
 const PROXY_URL = '/api/ai-proxy';
 
@@ -357,14 +358,9 @@ Không bịa số liệu cụ thể. Nếu thuật ngữ không đủ rõ, hãy 
       messages.push({ role: 'system', content: systemPrompt });
     }
 
-    if (history.length > 0) {
-      history.slice(-6).forEach(m => {
-        messages.push({
-          role: m.role === 'user' ? 'user' : 'assistant',
-          content: m.content
-        });
-      });
-    }
+    normalizeConversationMessages(history, { limit: 6 }).forEach(m => {
+      messages.push({ role: m.role, content: m.content });
+    });
 
     messages.push({ role: 'user', content: userPrompt });
 

@@ -8,6 +8,7 @@ import { FT4488_SEED_QUESTIONS } from '../data/seed_questions_ft4488.js';
 import { FT4498_SEED_QUESTIONS } from '../data/seed_questions_ft4498.js';
 import { FT4457_QUESTIONS } from '../data/seed_questions_ft4457.js';
 import { FT4460_SEED_QUESTIONS } from '../data/seed_questions_ft4460.js';
+import { FT4494_SEED_QUESTIONS } from '../data/seed_questions_ft4494.js';
 
 const KEYS = {
   BANK: 'qlcl_question_bank',
@@ -44,7 +45,8 @@ const STATIC_BANK = [
   ...FT4488_SEED_QUESTIONS,
   ...FT4498_SEED_QUESTIONS,
   ...FT4457_SEED_QUESTIONS,
-  ...FT4460_SEED_QUESTIONS
+  ...FT4460_SEED_QUESTIONS,
+  ...FT4494_SEED_QUESTIONS
 ].map(q => ({ ...q, _seed: true, _static: true }));
 const STATIC_BANK_BY_ID = new Map(STATIC_BANK.map(q => [q.id, q]));
 let subjectDetailsSessionCache = null;
