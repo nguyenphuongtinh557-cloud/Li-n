@@ -9,10 +9,9 @@ import { QuestionGenerator, resolveQuestionGenerationStatus } from './modules/qu
 import { DocumentExtractor } from './modules/documentExtractor.js';
 import { AIQuestionHistory } from './modules/aiQuestionHistory.js';
 import { ExamEngine, ExamTimer } from './modules/exam.js';
-import { ceraChat, ceraAnalyzeImage, verifyAndFixQuestion, setCurrentQuestion, setCurrentReading } from './modules/cera.js?v=20261223-learn2';
+import { ceraChat, ceraAnalyzeImage, verifyAndFixQuestion, setCurrentQuestion, setCurrentReading } from './modules/cera.js?v=20261206-fastchat2';
 import { planCeraNavigation, runCeraNavigation, rememberSubjectMentions } from './modules/ceraNav.js?v=20261113-allkb3';
-import { rememberCeraSubject, resolveLearningLinkTarget } from './modules/ceraContext.js?v=20261223-learn2';
-import { attachExamOwner, captureExamOwner, restoreExamSessionOwner, resolveExamResultOwnership, resolveExamSessionRestore, getPersonalExamHistory, getCeraLearnerIdentity, getSessionOwnerUid } from './modules/ceraOwnership.js';
+import { rememberCeraSubject } from './modules/ceraContext.js?v=20261113-allkb3';
 import { searchSubjectKnowledge } from './modules/knowledgeBase.js?v=20261206-rag2';
 import { renderMathIn, containsMath } from './modules/mathRender.js?v=20261109-adminmath1';
 import { pullFromGitHub, pullAdminEdits, fetchWebContent, pullResourcesFromServer, pullArticlesFromServer, pullAnnouncementsFromServer, pullUserRolesFromServer, pullFeedbacksFromServer, pullSubjectDetailsFromServer } from './modules/sync.js';
@@ -141,7 +140,6 @@ const State = {
     timer: null,
     result: null,
     meta: null,
-    ownerUid: '',
   },
   practice: {
     selectedDifficulty: 0,
@@ -361,7 +359,6 @@ async function init() {
   await NavController.restoreSharedRoute();
   void syncPublicSubjectDetails();
   void syncPublicResources();
-  initAuthOwnershipWatch();
   restoreExamSession();
   window.setTimeout(() => {
     void syncNonCriticalData().catch(error => {
@@ -498,7 +495,6 @@ function initiateExam() {
   }
 
   const duration = result.questions.length * 60; // 1 phút/câu
-  clearExamSessionNotice();
   State.exam.mode = 'exam';
   State.exam.questions = result.questions;
   State.exam.userAnswers = {};
@@ -506,7 +502,6 @@ function initiateExam() {
   State.exam.currentIndex = 0;
   State.exam.meta = result.meta;
   State.exam.result = null;
-  State.exam.ownerUid = captureExamOwner();
   resetResultViewState();
 
   // Update duration display
@@ -710,13 +705,11 @@ function initiateChapterReview() {
   questions.forEach(q => { diffCounts[q.difficulty || 1] += 1; });
   const pctOf = value => Math.round(value / questions.length * 100);
 
-  clearExamSessionNotice();
   State.exam.mode = 'chapter-review';
   State.exam.questions = questions;
   State.exam.userAnswers = {};
   State.exam.flagged = {};
   State.exam.currentIndex = 0;
-  State.exam.ownerUid = captureExamOwner();
   State.exam.meta = {
     total: questions.length,
     easy: diffCounts[1],
@@ -756,12 +749,11 @@ let _examPersistTick = 0;
 
 function saveExamSession() {
   if (State.exam.mode === 'wrong-practice') return;
-  const { mode, questions, userAnswers, flagged, currentIndex, meta, timer, result, ownerUid } = State.exam;
+  const { mode, questions, userAnswers, flagged, currentIndex, meta, timer, result } = State.exam;
   if (!questions.length || result) { clearExamSession(); return; }
   try {
     localStorage.setItem(EXAM_SESSION_KEY, JSON.stringify({
       mode, questions, userAnswers, flagged, currentIndex, meta,
-      ownerUid: ownerUid || '',
       total: timer?.total || questions.length * 60,
       left: timer ? timer.left : questions.length * 60,
       paused: !!timer?.paused,
@@ -792,84 +784,15 @@ function startExamTimer(total, initialLeft = total) {
   document.getElementById('exam-timer-text').textContent = State.exam.timer.format();
 }
 
-function examSessionBlockedMessage(access) {
-  if (access.reason === 'legacy-unowned') {
-    return 'Bài thi cũ đang lưu không rõ chủ sở hữu nên không được tự động mở. Bản lưu vẫn được giữ nguyên trên thiết bị.';
-  }
-  if (access.reason === 'guest-session-signed-in') {
-    return 'Bài thi đang lưu được bắt đầu ở chế độ khách nên không thể mở khi đang đăng nhập. Bản lưu vẫn được giữ trên thiết bị; hãy đăng xuất để tiếp tục hoặc bắt đầu phiên mới.';
-  }
-  return 'Có bài thi đang lưu thuộc tài khoản khác. Bài thi vẫn được giữ trên thiết bị; hãy đăng nhập đúng tài khoản đã bắt đầu bài thi để tiếp tục.';
-}
-
-const EXAM_SESSION_NOTICE_CLASS = 'exam-session-notice';
-
-function clearExamSessionNotice() {
-  document.querySelectorAll(`.${EXAM_SESSION_NOTICE_CLASS}`).forEach(el => el.remove());
-}
-
-// Thông báo ngắn, bền trong thẻ bắt đầu thi/ôn tập kèm nút bắt đầu phiên mới.
-// Chỉ gọi cho phiên cũ không rõ chủ; bản lưu cũ không bị xóa cho tới khi người
-// dùng chủ động bắt đầu phiên mới.
-function showExamSessionNotice(message) {
-  clearExamSessionNotice();
-  if (!message) return;
-  const entries = [
-    { cardId: 'exam-start-card', label: 'Bắt đầu phiên thi mới', start: initiateExam },
-    { cardId: 'review-start-card', label: 'Bắt đầu phiên ôn mới', start: initiateChapterReview }
-  ];
-  entries.forEach(({ cardId, label, start }) => {
-    const card = document.getElementById(cardId);
-    if (!card) return;
-    const box = document.createElement('div');
-    box.className = EXAM_SESSION_NOTICE_CLASS;
-    box.setAttribute('role', 'status');
-    box.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 16px;padding:12px 14px;border-radius:12px;border:1px solid #f0c36d;background:#fff8e8;color:#6b4700;font-size:0.92rem;line-height:1.45;';
-    const text = document.createElement('span');
-    text.textContent = message;
-    text.style.cssText = 'flex:1 1 260px;';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'btn btn-primary';
-    button.textContent = label;
-    button.style.cssText = 'flex:0 0 auto;white-space:nowrap;';
-    button.addEventListener('click', () => start());
-    box.append(text, button);
-    card.prepend(box);
-  });
-}
-
 function restoreExamSession() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(EXAM_SESSION_KEY) || 'null'); } catch { saved = null; }
-  if (!saved || !Array.isArray(saved.questions) || !saved.questions.length) {
-    clearExamSessionNotice();
-    clearExamSession();
-    return 'none';
-  }
-  if (!saved.savedAt || Date.now() - saved.savedAt > EXAM_SESSION_MAX_AGE_MS) {
-    clearExamSessionNotice();
-    clearExamSession();
-    return 'none';
-  }
-
-  // Chỉ khôi phục khi chủ phiên đã lưu trùng đúng tài khoản hiện tại, hoặc
-  // phiên khách mới (ownerUid: '' tường minh) với khách. Phiên cũ không rõ chủ
-  // không tự mở cho bất kỳ ai; bản lưu được giữ nguyên trong localStorage.
-  const access = resolveExamSessionRestore(saved);
-  if (!access.allowed) {
-    const message = examSessionBlockedMessage(access);
-    showToast(message, 'warning', 6500);
-    if (access.reason === 'legacy-unowned') showExamSessionNotice(message);
-    else clearExamSessionNotice();
-    return 'blocked';
-  }
-  clearExamSessionNotice();
-
+  if (!saved || !Array.isArray(saved.questions) || !saved.questions.length) { clearExamSession(); return; }
+  if (!saved.savedAt || Date.now() - saved.savedAt > EXAM_SESSION_MAX_AGE_MS) { clearExamSession(); return; }
   const total = Math.max(1, Number(saved.total) || saved.questions.length * 60);
   const elapsed = saved.paused ? 0 : Math.max(0, Math.floor((Date.now() - saved.savedAt) / 1000));
   const left = Math.min(total, Math.max(0, (Number(saved.left) || total) - elapsed));
-  if (left <= 0) { clearExamSessionNotice(); clearExamSession(); return 'none'; }
+  if (left <= 0) { clearExamSession(); return; }
 
   State.exam.mode = saved.mode === 'chapter-review' ? 'chapter-review' : 'exam';
   State.exam.questions = saved.questions;
@@ -878,8 +801,6 @@ function restoreExamSession() {
   State.exam.currentIndex = Math.min(Math.max(0, Number(saved.currentIndex) || 0), saved.questions.length - 1);
   State.exam.meta = saved.meta || null;
   State.exam.result = null;
-  // Giữ đúng chủ đã ghi trong phiên (phiên khách/phiên cũ: rỗng, không tự gán).
-  State.exam.ownerUid = access.ownerUid;
 
   hide('exam-start-card');
   hide('review-start-card');
@@ -898,82 +819,6 @@ function restoreExamSession() {
     }
   }
   renderExamQuestion();
-  return 'restored';
-}
-
-/* ─── Đổi tài khoản khi đang mở bài thi/kết quả ───
-   Không để tài khoản mới nhìn thấy nội dung bài thi hoặc kết quả của tài khoản
-   trước. Bài đang làm (nếu có) được lưu lại kèm chủ cũ trước khi đóng giao diện;
-   sau đó chỉ khôi phục nếu bản lưu khớp danh tính mới. */
-function saveAndResetExamForActorChange() {
-  const { questions, result, mode, ownerUid } = State.exam;
-  const hasActiveExam = Array.isArray(questions) && questions.length > 0 && !result && mode !== 'wrong-practice';
-  const hadView = hasActiveExam || Boolean(result) || mode === 'wrong-practice' || Boolean(State.practice.examChapterSession);
-  if (hasActiveExam) saveExamSession();
-
-  State.exam.timer?.stop();
-  State.exam.timer = null;
-  State.exam.mode = 'exam';
-  State.exam.questions = [];
-  State.exam.userAnswers = {};
-  State.exam.flagged = {};
-  State.exam.currentIndex = 0;
-  State.exam.result = null;
-  State.exam.meta = null;
-  State.exam.ownerUid = '';
-  State.practice.wrongSession = null;
-  State.practice.examChapterSession = null;
-
-  document.getElementById('exam-active-card')?.classList.remove('is-practice');
-  hide('exam-active-card');
-  hide('exam-result-card');
-  hide('exam-chapter-practice-container');
-  if (State.currentTab === 'review-tab') {
-    hide('exam-start-card');
-    show('review-start-card');
-  } else {
-    hide('review-start-card');
-    show('exam-start-card');
-  }
-  resetResultViewState();
-  setCurrentQuestion(null);
-  return hadView;
-}
-
-function refreshPersonalDataViews() {
-  if (document.getElementById('history-list')) renderHistoryTab();
-  if (document.getElementById('ai-study-tasks')) renderStudyTasks();
-  void renderSpacedReviewOverview();
-  const profileModal = document.getElementById('profile-center-modal');
-  if (profileModal) {
-    if (AuthModule.user || NavController.currentUser) {
-      const activeSection = document.querySelector('.profile-nav-item.active')?.dataset.profileSection || 'profile';
-      NavController.renderProfileCenterContent?.(activeSection);
-    } else {
-      NavController.closeProfileCenter?.();
-    }
-  }
-}
-
-let _lastKnownExamActorUid = null;
-function initAuthOwnershipWatch() {
-  _lastKnownExamActorUid = getSessionOwnerUid();
-  AuthModule.onAuthStateChanged(() => {
-    const nextUid = getSessionOwnerUid();
-    if (nextUid === _lastKnownExamActorUid) return;
-    _lastKnownExamActorUid = nextUid;
-
-    // Đổi danh tính (đăng nhập/đăng xuất/chuyển tài khoản): dọn sạch hội thoại,
-    // lịch sử trong bộ nhớ, thẻ gợi ý và phản hồi đang chờ của phiên trước.
-    resetCeraConversationForIdentityChange();
-
-    const hadVisibleView = saveAndResetExamForActorChange();
-    refreshPersonalDataViews();
-    const outcome = restoreExamSession();
-    if (hadVisibleView && outcome === 'none') {
-      showToast('Tài khoản đã thay đổi. Nội dung bài thi hoặc kết quả đang xem đã được đóng để bảo vệ dữ liệu cá nhân.', 'warning', 6000);
-    }
-  });
 }
 
 function renderExamQuestion() {
@@ -1530,21 +1375,6 @@ function examFxResultBurst(state) {
   }, 900);
 }
 
-// Ghi môn của đề vào meta kết quả để CERA sau này gắn được chương/bài học thật.
-// Chỉ ghi khi mọi câu trong đề thuộc đúng một môn; đề gộp nhiều môn ('ALL')
-// hoặc thiếu dữ liệu môn thì để trống, không suy đoán theo môn đang chọn.
-function buildExamResultMeta() {
-  const base = State.exam.meta && typeof State.exam.meta === 'object' && !Array.isArray(State.exam.meta)
-    ? { ...State.exam.meta }
-    : {};
-  if (base.subjectId || base.subjectCode) return base;
-  const subjectIds = [...new Set((State.exam.questions || [])
-    .map(question => String(question?.subjectId || '').trim())
-    .filter(Boolean))];
-  if (subjectIds.length !== 1 || subjectIds[0].toUpperCase() === 'ALL') return base;
-  return { ...base, subjectId: subjectIds[0], subjectCode: subjectIds[0] };
-}
-
 function finishExam() {
   State.exam.timer?.stop();
   closeModal('modal-confirm-submit');
@@ -1557,11 +1387,8 @@ function finishExam() {
 
   State.exam.result = result;
 
-  // Chủ sở hữu lấy từ chủ phiên đã ghi nhận lúc bắt đầu/khôi phục phiên thi
-  // và chỉ được gắn khi trùng tài khoản đang đăng nhập lúc nộp. Đổi tài khoản,
-  // đăng xuất giữa chừng hoặc phiên khách đều lưu kết quả không gắn chủ.
-  const ownership = resolveExamResultOwnership(State.exam.ownerUid);
-  DB.saveResult(attachExamOwner({
+  // Lưu kết quả vào lịch sử
+  DB.saveResult({
     score: result.score10,
     correct: result.correctCount,
     total: result.total,
@@ -1570,15 +1397,8 @@ function finishExam() {
     isPassed: result.isPassed,
     chapterStats: result.chapterStats,
     diffStats: result.diffStats,
-    meta: buildExamResultMeta(),
-  }, State.exam.ownerUid));
-  if (ownership.status === 'account-changed') {
-    showToast('Kết quả đã được lưu nhưng không gắn với tài khoản hiện tại vì phiên thi bắt đầu dưới tài khoản khác. Đăng nhập đúng tài khoản đã bắt đầu bài thi để CERA dùng kết quả này.', 'warning', 6500);
-  } else if (ownership.status === 'guest-session-signed-in') {
-    showToast('Kết quả đã được lưu nhưng không gắn với tài khoản vừa đăng nhập vì phiên thi bắt đầu ở chế độ khách hoặc thiếu thông tin chủ phiên. CERA sẽ không dùng kết quả này cho tài khoản hiện tại.', 'warning', 6500);
-  } else if (ownership.status === 'signed-out') {
-    showToast('Kết quả đã được lưu trên thiết bị nhưng không gắn với tài khoản nào vì bạn đã đăng xuất trong lúc làm bài. Đăng nhập lại đúng tài khoản đã bắt đầu bài thi nếu muốn CERA dùng kết quả này.', 'warning', 6500);
-  }
+    meta: State.exam.meta,
+  });
   clearExamSession();
 
   const reviewQueue = queueExamReviewQuestions(result);
@@ -2227,7 +2047,6 @@ function startWrongQuestionPractice() {
       currentIndex: State.exam.currentIndex,
       meta: State.exam.meta,
       result,
-      ownerUid: State.exam.ownerUid || '',
     },
   };
 
@@ -2238,7 +2057,6 @@ function startWrongQuestionPractice() {
   State.exam.currentIndex = 0;
   State.exam.timer = null;
   State.exam.result = null;
-  State.exam.ownerUid = captureExamOwner();
 
   paletteExpanded = false;
   hide('exam-result-card');
@@ -2261,7 +2079,6 @@ function exitWrongPractice() {
   State.exam.meta = savedExam.meta;
   State.exam.result = savedExam.result;
   State.exam.timer = null;
-  State.exam.ownerUid = savedExam.ownerUid || '';
 
   document.getElementById('exam-active-card')?.classList.remove('is-practice');
   hide('exam-active-card');
@@ -3557,7 +3374,7 @@ function getStudyTasks() {
   const subjectId = DB.getActiveSubject();
   const subjectName = getAllSubjects().find(subject => subject.id === subjectId)?.name || subjectId;
   const bankCount = DB.getBankBySubject(subjectId)?.length || 0;
-  const examCount = getPersonalHistory().length;
+  const examCount = (DB.getHistory() || []).length;
 
   return [
     {
@@ -4226,12 +4043,6 @@ function _historySince(days) {
   return cut;
 }
 
-// Lịch sử dùng cho mọi màn/thống kê cá nhân: lọc theo đúng chủ sở hữu của
-// phiên hiện tại (khách không nhận lịch sử của tài khoản nào).
-function getPersonalHistory() {
-  return getPersonalExamHistory(DB.getHistory() || []);
-}
-
 function getHistoryStats(history) {
   const inWindow = (from, to) => history.filter(r => {
     const t = new Date(r.date).getTime();
@@ -4264,23 +4075,15 @@ function getHistoryStats(history) {
 }
 
 function renderHistoryTab() {
-  const history = getPersonalHistory();
+  const history = DB.getHistory();
   const listEl = document.getElementById('history-list');
   if (!listEl) return;
 
   if (!history.length) {
-    const identity = getCeraLearnerIdentity();
-    const isGuest = !identity?.uid;
     document.getElementById('hs-stats').innerHTML = '';
     document.getElementById('hs-chart').innerHTML = '';
     document.getElementById('hs-topics').innerHTML = '';
-    listEl.innerHTML = isGuest
-      ? `<div class="empty-state">
-      <div class="empty-state-icon">📊</div>
-      <div class="empty-state-title">Đăng nhập để xem lịch sử thi</div>
-      <div class="empty-state-desc">Lịch sử làm bài cá nhân được tách riêng theo tài khoản trên thiết bị này.</div>
-    </div>`
-      : `<div class="empty-state">
+    listEl.innerHTML = `<div class="empty-state">
       <div class="empty-state-icon">📊</div>
       <div class="empty-state-title">Chưa có lịch sử thi</div>
       <div class="empty-state-desc">Hoàn thành bài thi để xem lịch sử</div>
@@ -4581,18 +4384,18 @@ function renderHistoryList(history) {
 
 function showMoreHistory() {
   _historyListLimit += 8;
-  renderHistoryList(getPersonalHistory());
+  renderHistoryList(DB.getHistory());
 }
 
 function toggleHistoryDetail(id) {
   if (_historyOpenRows.has(id)) _historyOpenRows.delete(id);
   else _historyOpenRows.add(id);
-  renderHistoryList(getPersonalHistory());
+  renderHistoryList(DB.getHistory());
 }
 
 function setHistoryRange(value) {
   _historyRange = Number(value) || 7;
-  const history = getPersonalHistory();
+  const history = DB.getHistory();
   if (!history.length) return;
   renderHistoryChart(history);
   renderHistoryStats(history);
@@ -4600,12 +4403,12 @@ function setHistoryRange(value) {
 
 function setHistorySort(value) {
   _historySort = value || 'newest';
-  renderHistoryList(getPersonalHistory());
+  renderHistoryList(DB.getHistory());
 }
 
 function toggleHistoryTopics() {
   _historyTopicsOpen = !_historyTopicsOpen;
-  renderHistoryTopics(getPersonalHistory());
+  renderHistoryTopics(DB.getHistory());
 }
 
 
@@ -5243,44 +5046,6 @@ function _generateMistakeHints(wrongQuestions) {
 ════════════════════════════════════════════════════ */
 let _ceraHistory = [];
 let _ceraReviewContext = null;
-let _ceraChatSession = 0;
-let _ceraActiveChat = null;
-
-function isCeraChatSessionActive(session) {
-  return session === _ceraChatSession;
-}
-
-function invalidateCeraActiveChat() {
-  _ceraChatSession += 1;
-  const active = _ceraActiveChat;
-  _ceraActiveChat = null;
-  if (!active) return _ceraChatSession;
-  try { active.clearStatusTimers?.(); } catch { /* noop */ }
-  try {
-    if (active.controller && !active.controller.signal.aborted) active.controller.abort();
-  } catch { /* noop */ }
-  try { active.typingMsg?.remove?.(); } catch { /* noop */ }
-  const sendBtn = active.sendBtn || document.getElementById('cera-send-btn');
-  if (sendBtn) sendBtn.disabled = false;
-  const statusText = active.statusText || document.getElementById('cera-status-text');
-  if (statusText) statusText.innerHTML = '<span class="cera-dot"></span>Sẵn sàng hỗ trợ bạn';
-  return _ceraChatSession;
-}
-
-function resetCeraChatView({ notice = '' } = {}) {
-  _ceraHistory = [];
-  const msgContainer = document.getElementById('cera-messages');
-  if (msgContainer) {
-    const message = notice || 'Hế lô cậu! Tớ là <strong>FTECA</strong> — bạn đồng hành Ngành Công nghệ Thực phẩm đây! ✨ Cần tám chuyện hay hỏi bài gì cứ nhắn tớ nha~ 🪷';
-    msgContainer.innerHTML = `
-      <div class="cera-msg cera-msg-bot">
-        <div class="cera-msg-avatar"><img src="chatbot.webp" alt="FTECA" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
-        <div class="cera-msg-bubble">
-          <p>${message}</p>
-        </div>
-      </div>`;
-  }
-}
 
 function toggleCeraChat() {
   const panel = document.getElementById('cera-panel');
@@ -5431,14 +5196,17 @@ function makeDraggable(el, handle, onEndCallback) {
 }
 
 function clearCeraChat() {
-  invalidateCeraActiveChat();
-  resetCeraChatView({ notice: 'Đã dọn dẹp xong lịch sử chat cũ rồi nè! ✨ Cần tám chuyện hay hỏi bài gì cậu cứ nhắn tớ tiếp nha~ 🪷' });
-}
-
-function resetCeraConversationForIdentityChange() {
-  invalidateCeraActiveChat();
-  removeCeraLearningSuggestions();
-  resetCeraChatView();
+  _ceraHistory = [];
+  const msgContainer = document.getElementById('cera-messages');
+  if (msgContainer) {
+    msgContainer.innerHTML = `
+      <div class="cera-msg cera-msg-bot">
+        <div class="cera-msg-avatar"><img src="chatbot.webp" alt="FTECA" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+        <div class="cera-msg-bubble">
+          <p>Đã dọn dẹp xong lịch sử chat cũ rồi nè! ✨ Cần tám chuyện hay hỏi bài gì cậu cứ nhắn tớ tiếp nha~ 🪷</p>
+        </div>
+      </div>`;
+  }
 }
 
 function updateCeraContextUI(q = null) {
@@ -5525,155 +5293,6 @@ function appendCeraCopyButton(container, text) {
   return button;
 }
 
-// ─── Thẻ gợi ý ôn tập có cấu trúc trong bong bóng chat CERA ──────────────────
-// Nội dung thẻ lấy từ buildLearningSuggestions() (analyzer cục bộ), không lấy
-// từ văn bản AI và không dùng HTML do AI sinh. Nút mở chỉ gọi cơ chế điều
-// hướng sẵn có của ứng dụng sau khi kiểm tra lại học liệu còn hợp lệ.
-function removeCeraLearningSuggestions() {
-  document.querySelectorAll('.cera-learning-cards').forEach(el => el.remove());
-}
-
-function openCeraLearningSuggestion(item, button, statusEl) {
-  const target = resolveLearningLinkTarget(item?.link);
-  if (!target.ok) {
-    if (button) button.disabled = true;
-    if (statusEl) statusEl.textContent = 'Học liệu này hiện không còn khả dụng (bài có thể đã bị gỡ hoặc chuyển thành bản nháp).';
-    showToast('Học liệu này hiện không còn khả dụng.', 'warning');
-    return;
-  }
-  const panel = document.getElementById('cera-panel');
-  const fab = document.getElementById('cera-fab');
-  if (panel) {
-    panel.classList.remove('is-open');
-    panel.setAttribute('aria-hidden', 'true');
-  }
-  if (fab) fab.classList.remove('is-open');
-  if (target.kind === 'lesson') {
-    try {
-      NavController.openStudyReader(target.readerContext);
-      showToast(`Đang mở bài: ${item.link.title || item.label}`, 'success');
-    } catch (error) {
-      if (statusEl) statusEl.textContent = 'Không mở được bài học. Bạn thử lại hoặc mở qua Không gian học tập nhé.';
-      showToast('Không mở được bài học, bạn thử lại nhé.', 'error');
-    }
-    return;
-  }
-  try {
-    NavController.openSubjectDetail(target.subjectId, 'study-space');
-    showToast(`Đang mở môn: ${item.link.subjectCode || item.link.subjectName || target.subjectId}`, 'success');
-  } catch (error) {
-    if (statusEl) statusEl.textContent = 'Không mở được trang môn. Bạn thử lại hoặc mở qua Không gian học tập nhé.';
-    showToast('Không mở được trang môn, bạn thử lại nhé.', 'error');
-  }
-}
-
-function createCeraLearningCard(item) {
-  const card = document.createElement('div');
-  card.className = 'cera-learning-card';
-  card.dataset.rank = String(item.rank || '');
-
-  const top = document.createElement('div');
-  top.className = 'cera-learning-card-top';
-  const rank = document.createElement('span');
-  rank.className = 'cera-learning-rank';
-  rank.setAttribute('aria-hidden', 'true');
-  rank.textContent = String(item.rank || '');
-  const title = document.createElement('div');
-  title.className = 'cera-learning-title';
-  title.textContent = item.label || item.chapterTitle || 'Chương cần ôn';
-  top.append(rank, title);
-  card.appendChild(top);
-
-  const stats = document.createElement('div');
-  stats.className = 'cera-learning-stats';
-  stats.textContent = `Đúng ${item.correct}/${item.attempts} câu · Sai ${item.wrong} · ${item.accuracyPct}% đúng · ${item.exams} bài`;
-  card.appendChild(stats);
-
-  const tags = document.createElement('div');
-  tags.className = 'cera-learning-tags';
-  const statusTag = document.createElement('span');
-  statusTag.className = `cera-learning-tag ${item.status === 'weak' ? 'is-weak' : 'is-watch'}`;
-  statusTag.textContent = item.statusLabel || (item.status === 'weak' ? 'Yếu' : 'Cần lưu ý');
-  const dataTag = document.createElement('span');
-  dataTag.className = `cera-learning-tag ${item.tentative || item.confidence === 'low' ? 'is-low' : 'is-ok'}`;
-  dataTag.textContent = item.dataNote || '';
-  tags.append(statusTag, dataTag);
-  card.appendChild(tags);
-
-  const reason = document.createElement('div');
-  reason.className = 'cera-learning-reason';
-  reason.textContent = `Lý do: ${item.reason || 'chưa đủ căn cứ'}`;
-  card.appendChild(reason);
-
-  const material = document.createElement('div');
-  material.className = 'cera-learning-material';
-  if (item.link && item.link.kind === 'lesson') {
-    material.textContent = `Học liệu cùng chương: “${item.link.chapterTitle} — ${item.link.title}”`;
-  } else if (item.link && item.link.kind === 'subject') {
-    material.textContent = `Học liệu cùng chương: “${item.link.chapterTitle}” (chưa có bài giảng đã phát hành)`;
-  } else {
-    material.textContent = 'Trạng thái: chưa có liên kết học liệu trong hệ thống';
-  }
-  card.appendChild(material);
-
-  if (item.materialNote) {
-    const note = document.createElement('div');
-    note.className = 'cera-learning-reason';
-    note.textContent = item.materialNote;
-    card.appendChild(note);
-  }
-
-  if (item.link) {
-    const actions = document.createElement('div');
-    actions.className = 'cera-learning-actions';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'cera-learning-open-btn';
-    const icon = document.createElement('i');
-    icon.className = `fa-solid ${item.link.kind === 'lesson' ? 'fa-book-open' : 'fa-graduation-cap'}`;
-    icon.setAttribute('aria-hidden', 'true');
-    const label = document.createElement('span');
-    label.textContent = item.link.kind === 'lesson' ? 'Mở bài học' : 'Mở môn học';
-    button.append(icon, label);
-    const statusEl = document.createElement('span');
-    statusEl.className = 'cera-learning-action-status';
-    statusEl.setAttribute('role', 'status');
-    button.addEventListener('click', () => openCeraLearningSuggestion(item, button, statusEl));
-    actions.append(button, statusEl);
-    card.appendChild(actions);
-  }
-  return card;
-}
-
-function renderCeraLearningCards(bubble, payload) {
-  if (!bubble || !payload || !Array.isArray(payload.recommendations) || !payload.recommendations.length) return null;
-  const wrap = document.createElement('div');
-  wrap.className = 'cera-learning-cards';
-  wrap.dataset.analysisStatus = String(payload.status || '');
-
-  const head = document.createElement('div');
-  head.className = 'cera-learning-head';
-  head.textContent = 'Gợi ý ôn tập từ lịch sử của bạn (tối đa 3 nhóm ưu tiên)';
-  wrap.appendChild(head);
-
-  if (payload.lowDataNote) {
-    const low = document.createElement('div');
-    low.className = 'cera-learning-lowdata';
-    low.textContent = payload.lowDataNote;
-    wrap.appendChild(low);
-  }
-
-  payload.recommendations.slice(0, 3).forEach(item => wrap.appendChild(createCeraLearningCard(item)));
-
-  const foot = document.createElement('div');
-  foot.className = 'cera-learning-foot';
-  foot.textContent = [payload.sourceNote, payload.chapterOnlyNote].filter(Boolean).join(' ');
-  if (foot.textContent) wrap.appendChild(foot);
-
-  bubble.appendChild(wrap);
-  return wrap;
-}
-
 async function ceraSend() {
   const input = document.getElementById('cera-input');
   const sendBtn = document.getElementById('cera-send-btn');
@@ -5682,10 +5301,6 @@ async function ceraSend() {
   const modelSelect = document.getElementById('cera-model-select');
   if (!input || !sendBtn || !messages) return;
   syncCeraReadingContext();
-  const requestActorUid = getSessionOwnerUid();
-  const requestSession = _ceraChatSession;
-  const requestController = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  let pendingLearningPayload = null;
   const ceraUserId = (AuthModule.user || NavController.currentUser || {}).uid
     || (AuthModule.user || NavController.currentUser || {}).email
     || 'guest';
@@ -5724,11 +5339,6 @@ async function ceraSend() {
     if (navPlan.kind !== 'download' && window.matchMedia('(max-width: 760px)').matches) {
       navReply += '\n\nĐóng khung chat để xem trang vừa mở nhé.';
     }
-    // Không ghi vào phiên chat đã bị đổi/xóa trong lúc xử lý.
-    if (!isCeraChatSessionActive(requestSession) || getSessionOwnerUid() !== requestActorUid) {
-      sendBtn.disabled = false;
-      return;
-    }
     _ceraHistory.push({ role: 'user', content: text });
     _ceraHistory.push({ role: 'bot', content: navReply });
     const navMsg = document.createElement('div');
@@ -5758,20 +5368,16 @@ async function ceraSend() {
   // chạy (tra nguồn học thuật có thể mất 1-3 giây trước khi gọi AI).
   const statusTimers = [
     setTimeout(() => {
-      if (isCeraChatSessionActive(requestSession) && statusText) statusText.innerHTML = '<span class="cera-dot thinking"></span>Đang tra cứu nguồn học thuật...';
+      if (statusText) statusText.innerHTML = '<span class="cera-dot thinking"></span>Đang tra cứu nguồn học thuật...';
     }, 1400),
     setTimeout(() => {
-      if (isCeraChatSessionActive(requestSession) && statusText) statusText.innerHTML = '<span class="cera-dot thinking"></span>Đang tổng hợp và soạn câu trả lời...';
+      if (statusText) statusText.innerHTML = '<span class="cera-dot thinking"></span>Đang tổng hợp và soạn câu trả lời...';
     }, 4200),
     setTimeout(() => {
-      if (isCeraChatSessionActive(requestSession) && statusText) statusText.innerHTML = '<span class="cera-dot thinking"></span>Câu trả lời sắp xong, chờ mình xíu nhé...';
+      if (statusText) statusText.innerHTML = '<span class="cera-dot thinking"></span>Câu trả lời sắp xong, chờ mình xíu nhé...';
     }, 9000)
   ];
   const clearStatusTimers = () => statusTimers.forEach(clearTimeout);
-  _ceraActiveChat = { session: requestSession, actorUid: requestActorUid, controller: requestController, clearStatusTimers, typingMsg, sendBtn, statusText };
-  const isCurrentRequest = () => isCeraChatSessionActive(requestSession)
-    && _ceraActiveChat?.session === requestSession
-    && getSessionOwnerUid() === requestActorUid;
 
   try {
     let reply = '';
@@ -5782,20 +5388,11 @@ async function ceraSend() {
       reply = await ceraAnalyzeImage(attachedImage, text, _ceraHistory);
     } else if (selectedModel !== 'standard') {
       // Gọi Premium AI Zone
-      reply = await ceraChat(text, _ceraHistory, { isPremium: true, premiumModelId: selectedModel, userId: ceraUserId, signal: requestController?.signal || null });
+      reply = await ceraChat(text, _ceraHistory, { isPremium: true, premiumModelId: selectedModel, userId: ceraUserId });
     } else {
-      // Gọi Standard Cera; kênh nội bộ onLearningSuggestions nhận gợi ý có cấu
-      // trúc từ analyzer cục bộ (không thay đổi hợp đồng trả chuỗi của ceraChat).
-      reply = await ceraChat(text, _ceraHistory, {
-        userId: ceraUserId,
-        signal: requestController?.signal || null,
-        onLearningSuggestions: (payload) => {
-          if (isCurrentRequest()) pendingLearningPayload = payload;
-        }
-      });
+      // Gọi Standard Cera
+      reply = await ceraChat(text, _ceraHistory, { userId: ceraUserId });
     }
-
-    if (!isCurrentRequest()) return;
 
     typingMsg.remove();
 
@@ -5808,13 +5405,8 @@ async function ceraSend() {
       <div class="cera-msg-avatar"><img src="chatbot.webp" alt="FTECA 24" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
       <div class="cera-msg-bubble">${formatCeraReply(reply)}</div>`;
     messages.appendChild(botMsg);
-    // Chỉ gắn gợi ý nếu phiên/tài khoản chưa đổi trong lúc chờ phản hồi.
-    if (pendingLearningPayload && isCurrentRequest()) {
-      renderCeraLearningCards(botMsg.querySelector('.cera-msg-bubble'), pendingLearningPayload);
-    }
     appendCeraCopyButton(botMsg, reply);
   } catch (err) {
-    if (!isCurrentRequest()) return;
     typingMsg.remove();
     const errMsg = document.createElement('div');
     errMsg.className = 'cera-msg cera-msg-bot';
@@ -5824,12 +5416,9 @@ async function ceraSend() {
     messages.appendChild(errMsg);
   } finally {
     clearStatusTimers();
-    if (_ceraActiveChat?.session === requestSession) _ceraActiveChat = null;
-    if (isCeraChatSessionActive(requestSession)) {
-      sendBtn.disabled = false;
-      if (statusText) statusText.innerHTML = '<span class="cera-dot"></span>Sẵn sàng hỗ trợ bạn';
-      messages.scrollTop = messages.scrollHeight;
-    }
+    sendBtn.disabled = false;
+    if (statusText) statusText.innerHTML = '<span class="cera-dot"></span>Sẵn sàng hỗ trợ bạn';
+    messages.scrollTop = messages.scrollHeight;
   }
 }
 

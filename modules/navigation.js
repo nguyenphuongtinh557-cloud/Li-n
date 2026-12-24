@@ -5,7 +5,6 @@
 
 import { SUBJECTS_REGISTRY, getAllSubjects, getSubjectById, KNOWLEDGE_BLOCKS } from './subjects.js?v=20261110-ft4498';
 import { DB } from './db.js';
-import { getPersonalExamHistory } from './ceraOwnership.js';
 import { AuthModule, getActiveAdminEmails, getUserRole, hasPendingRedirect } from './auth.js?v=20261111-authotp1';
 import { ArticlesModule } from './articles.js?v=20261031-news1';
 import { getSecuritySettings, updateSecuritySetting, openPasscodeDialog, stopActiveMedia } from './security.js?v=20261104-security';
@@ -1317,9 +1316,7 @@ export const NavController = {
     let examCount = 0;
     let studySeconds = 0;
     try {
-      // Thống kê cá nhân dùng đúng tập lịch sử đã lọc theo chủ sở hữu của phiên
-      // hiện tại (khách nhận mảng rỗng, không thấy lịch sử tài khoản khác).
-      const history = getPersonalExamHistory(DB.getHistory() || []);
+      const history = DB.getHistory() || [];
       examCount = history.length;
       studySeconds = history.reduce((sum, item) => sum + (Number(item?.timeSpent) || 0), 0);
     } catch { /* ignore corrupt history */ }
