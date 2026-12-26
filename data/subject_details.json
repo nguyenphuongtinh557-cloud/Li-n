@@ -9623,11 +9623,17 @@
           }
         ],
         "order": 3
+      },
+      {
+        "id": "chap_1798253737192",
+        "title": "Chương 5: LIPID, TINH THỂ CHẤT BÉO VÀ NHŨ TƯƠNG",
+        "lessons": [],
+        "order": 4
       }
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-24T06:53:19.966Z"
+    "updatedAt": "2026-12-26T02:55:38.721Z"
   },
   "FT4498": {
     "subjectId": "FT4498",
