@@ -4,9 +4,7 @@
  * Mã môn: FT4483
  * Tổng: 78 câu
  * Nguồn: AVCN-ĐHCNTP24A (bài thuyết trình sinh viên)
- * 
- * LƯU Ý: Đáp án đang để mặc định "correct: 0" (A)
- * Cần kiểm tra và cập nhật đáp án đúng!
+ * ĐÃ CẬP NHẬT ĐÁP ÁN ĐÚNG từ bảng đáp án
  */
 
 export const FT4483_QUESTIONS = [
@@ -21,7 +19,7 @@ export const FT4483_QUESTIONS = [
     "Two glycerol molecules and three fatty acid molecules.",
     "Three glycerol molecules and one fatty acid molecule."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -37,7 +35,7 @@ export const FT4483_QUESTIONS = [
     "Trans fatty acids are mainly found in natural vegetable oils.",
     "Cis fatty acids have a bent chain, while trans fatty acids have a straighter chain."
   ],
-  "correct": 0,
+  "correct": 3,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -53,7 +51,7 @@ export const FT4483_QUESTIONS = [
     "Lactic acid bacteria stop consuming glucose when the pH decreases.",
     "Increasing acidity prevents carbohydrate breakdown."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -69,7 +67,7 @@ export const FT4483_QUESTIONS = [
     "Both temperature and fermentation duration change, making it difficult to determine the independent effect of temperature.",
     "Lactic acid bacteria can only produce organic acids at room temperature."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -85,7 +83,7 @@ export const FT4483_QUESTIONS = [
     "Dr. Sarah E. Tracy",
     "Dr. Albert Einstein"
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -101,7 +99,7 @@ export const FT4483_QUESTIONS = [
     "It seems safe for most people.",
     "It should never be used in food."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -117,7 +115,7 @@ export const FT4483_QUESTIONS = [
     "Because the need to eliminate gluten depends on a person's health condition and the cause of their symptoms.",
     "Because gluten only affects food structure and has no effect on the body."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -133,7 +131,7 @@ export const FT4483_QUESTIONS = [
     "Casein and gliadin",
     "Glutenin and albumin"
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -149,7 +147,7 @@ export const FT4483_QUESTIONS = [
     "Food loss is caused by consumers, while food waste is caused only by businesses.",
     "Food loss and food waste both happen only during transportation."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -165,7 +163,7 @@ export const FT4483_QUESTIONS = [
     "Because recycling increases the amount of food produced.",
     "Because recycling only works for food that has expired."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -181,7 +179,7 @@ export const FT4483_QUESTIONS = [
     "Mixed with milk and sugar.",
     "Ground into powder and mixed with hot water."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -197,7 +195,7 @@ export const FT4483_QUESTIONS = [
     "In the early 1600s.",
     "In the 19th century."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -213,7 +211,7 @@ export const FT4483_QUESTIONS = [
     "Acetic acid and oxygen.",
     "Glucose and protein."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -245,7 +243,7 @@ export const FT4483_QUESTIONS = [
     "Milk protein.",
     "Seaweed protein."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -261,7 +259,7 @@ export const FT4483_QUESTIONS = [
     "Precision fermentation.",
     "Stem cell cultivation."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -277,7 +275,7 @@ export const FT4483_QUESTIONS = [
     "Because sugar is always listed at the end of the ingredient list.",
     "Because added sugars are not shown on food labels."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -293,7 +291,7 @@ export const FT4483_QUESTIONS = [
     "Glucose and fructose have the same molecular formula but different structures; glucose can be used by many cells, while fructose is mainly metabolized in the liver.",
     "Both glucose and fructose are metabolized only in the liver."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -309,7 +307,7 @@ export const FT4483_QUESTIONS = [
     "Mesoamerica",
     "West Africa"
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -325,7 +323,7 @@ export const FT4483_QUESTIONS = [
     "Moctezuma",
     "Coenraad van Houten"
   ],
-  "correct": 0,
+  "correct": 3,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -341,7 +339,7 @@ export const FT4483_QUESTIONS = [
     "Only vitamins and minerals.",
     "Only carbohydrates and water."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -357,7 +355,7 @@ export const FT4483_QUESTIONS = [
     "72°C for 15 seconds.",
     "100°C for 30 seconds."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -373,7 +371,7 @@ export const FT4483_QUESTIONS = [
     "90%",
     "48%"
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -389,7 +387,7 @@ export const FT4483_QUESTIONS = [
     "They are guaranteed to cause type 2 diabetes within a month of consumption.",
     "They require more animal testing than lab-grown meat."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -453,7 +451,7 @@ export const FT4483_QUESTIONS = [
     "Because methane is converted directly into rice grains.",
     "Because methanogens need flooded conditions to produce methane."
   ],
-  "correct": 0,
+  "correct": 3,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -469,7 +467,7 @@ export const FT4483_QUESTIONS = [
     "It was only available during winter.",
     "It was mainly used for religious ceremonies."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -485,7 +483,7 @@ export const FT4483_QUESTIONS = [
     "To produce cheese for maritime trade.",
     "To help milk coagulate faster and control the cheesemaking process."
   ],
-  "correct": 0,
+  "correct": 3,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -501,7 +499,7 @@ export const FT4483_QUESTIONS = [
     "Yes, they contain harmful bacteria.",
     "No, all spots are harmless."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -517,7 +515,7 @@ export const FT4483_QUESTIONS = [
     "Wash them thoroughly and store them properly.",
     "Eat them without checking."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -533,7 +531,7 @@ export const FT4483_QUESTIONS = [
     "Carbohydrates and water.",
     "Fiber and sugar."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -549,7 +547,7 @@ export const FT4483_QUESTIONS = [
     "Decreasing cholesterol levels.",
     "Causing severe allergies in everyone."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -565,7 +563,7 @@ export const FT4483_QUESTIONS = [
     "It stimulates the brain to release Ghrelin.",
     "It increases the activity of hunger-related neurons."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -581,7 +579,7 @@ export const FT4483_QUESTIONS = [
     "As food is digested and the stomach becomes empty, Ghrelin is released and activates hunger-related neurons in the hypothalamus.",
     "Protein and fiber immediately trigger Ghrelin release after every meal."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -597,7 +595,7 @@ export const FT4483_QUESTIONS = [
     "Japan.",
     "Thailand."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -613,7 +611,7 @@ export const FT4483_QUESTIONS = [
     "It does not require research.",
     "More time is needed for research and technological development."
   ],
-  "correct": 0,
+  "correct": 3,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -629,7 +627,7 @@ export const FT4483_QUESTIONS = [
     "Trans fats and saturated fats.",
     "Unsaturated fatty acids and cholesterol."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -645,7 +643,7 @@ export const FT4483_QUESTIONS = [
     "Vitamins and minerals.",
     "Glucose (blood sugar)."
   ],
-  "correct": 0,
+  "correct": 3,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -661,7 +659,7 @@ export const FT4483_QUESTIONS = [
     "They improve digestion and reduce hunger.",
     "They provide more natural nutrients."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -677,7 +675,7 @@ export const FT4483_QUESTIONS = [
     "Cook fresh meals at home and choose natural foods.",
     "Replace vegetables with packaged foods."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -693,7 +691,7 @@ export const FT4483_QUESTIONS = [
     "Dopamine is immediately released in the brain.",
     "The brain stops receiving taste signals."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -709,7 +707,7 @@ export const FT4483_QUESTIONS = [
     "It is released when we eat sugar, making us feel good.",
     "It completely removes our appetite."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -741,7 +739,7 @@ export const FT4483_QUESTIONS = [
     "Regular spicy-food lovers still rate the burn at a similar pain level to non-fans, even if they enjoy it more.",
     "Ancient mustard artifacts prove humans first used spices strictly to cool down their bodies."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -757,7 +755,7 @@ export const FT4483_QUESTIONS = [
     "Food prevents the liver from absorbing alcohol.",
     "Food converts alcohol into water."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -773,7 +771,7 @@ export const FT4483_QUESTIONS = [
     "It reduces GABA, dopamine, and endorphin transmission while increasing glutamate activity.",
     "It completely stops neurotransmitter production."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -789,7 +787,7 @@ export const FT4483_QUESTIONS = [
     "At a factory.",
     "At a supermarket."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -805,7 +803,7 @@ export const FT4483_QUESTIONS = [
     "Coffee beans develop flavor.",
     "Coffee beans turn white."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -821,7 +819,7 @@ export const FT4483_QUESTIONS = [
     "Food can be stored indefinitely.",
     "The date when food was produced."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -837,7 +835,7 @@ export const FT4483_QUESTIONS = [
     "Protein content.",
     "Packaging thickness."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -869,7 +867,7 @@ export const FT4483_QUESTIONS = [
     "It has no effect on blood glucose.",
     "It always contains more dietary fiber."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -901,7 +899,7 @@ export const FT4483_QUESTIONS = [
     "Because economic benefits are unevenly distributed across the chain.",
     "Because consumers prefer lower-priced products."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -933,7 +931,7 @@ export const FT4483_QUESTIONS = [
     "Fermentation stops when all the sugar is consumed or the alcohol level becomes too high for the yeasts to survive.",
     "Yeasts consume the sugars in grape juice, producing alcohol and carbon dioxide."
   ],
-  "correct": 0,
+  "correct": 3,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -981,7 +979,7 @@ export const FT4483_QUESTIONS = [
     "It increases inflammation in the colon.",
     "It destroys all harmful bacteria."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -997,7 +995,7 @@ export const FT4483_QUESTIONS = [
     "Kimchi",
     "Sugary soda"
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1013,7 +1011,7 @@ export const FT4483_QUESTIONS = [
     "They do different physical activities.",
     "They eat different amounts of water."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1029,7 +1027,7 @@ export const FT4483_QUESTIONS = [
     "Celery contains fiber, which requires more energy to digest.",
     "The body cannot absorb energy from vegetables."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1045,7 +1043,7 @@ export const FT4483_QUESTIONS = [
     "It makes fats rancid and fruits turn brown.",
     "It improves food flavor."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1061,7 +1059,7 @@ export const FT4483_QUESTIONS = [
     "BHT and tocopherol (vitamin E).",
     "Benzoic acid and propionic acid."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1077,7 +1075,7 @@ export const FT4483_QUESTIONS = [
     "By neutralizing all stomach acid.",
     "By remaining only on the surface of the intestine."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1093,7 +1091,7 @@ export const FT4483_QUESTIONS = [
     "Because it may contain harmful bacteria that can cause foodborne illness.",
     "Because its high fat content causes food poisoning."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1109,7 +1107,7 @@ export const FT4483_QUESTIONS = [
     "Because they are only used as animal feed.",
     "Because they are difficult to farm."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1141,7 +1139,7 @@ export const FT4483_QUESTIONS = [
     "CO2 gene",
     "Cyanobacteria gene"
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1157,7 +1155,7 @@ export const FT4483_QUESTIONS = [
     "It is released as heat.",
     "It is used to produce more water."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1173,7 +1171,7 @@ export const FT4483_QUESTIONS = [
     "Crocin creates bitterness, picrocrocin provides aroma, and safranal produces the golden-yellow color.",
     "All three compounds contribute equally to saffron's color, taste, and aroma."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1189,7 +1187,7 @@ export const FT4483_QUESTIONS = [
     "To preserve saffron quality and prevent unfavorable changes during storage.",
     "To improve the reproductive ability of saffron stigmas."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1205,7 +1203,7 @@ export const FT4483_QUESTIONS = [
     "It destroys adenosine molecules, preventing them from entering the bloodstream.",
     "It directly activates dopamine receptors, forcing neurons to produce more dopamine."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1221,7 +1219,7 @@ export const FT4483_QUESTIONS = [
     "Their brains produce additional adenosine receptors, allowing adenosine to have a stronger effect when caffeine is removed.",
     "Their bodies completely lose the ability to regulate sleep naturally."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1237,7 +1235,7 @@ export const FT4483_QUESTIONS = [
     "It makes bread production faster.",
     "It eliminates the need for yeast and microorganisms."
   ],
-  "correct": 0,
+  "correct": 1,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
@@ -1253,7 +1251,7 @@ export const FT4483_QUESTIONS = [
     "Choosing quality bread and supporting local and sustainable food systems.",
     "Controlling fermentation temperature."
   ],
-  "correct": 0,
+  "correct": 2,
   "exp": "",
   "difficulty": 1,
   "bloom": "remember"
