@@ -9,6 +9,7 @@ import { FT4498_SEED_QUESTIONS } from '../data/seed_questions_ft4498.js';
 import { FT4457_QUESTIONS } from '../data/seed_questions_ft4457.js';
 import { FT4460_SEED_QUESTIONS } from '../data/seed_questions_ft4460.js';
 import { FT4494_SEED_QUESTIONS } from '../data/seed_questions_ft4494.js';
+import { FT4483_QUESTIONS } from '../data/seed_questions_ft4483.js';
 
 const KEYS = {
   BANK: 'qlcl_question_bank',
@@ -41,12 +42,23 @@ const FT4457_SEED_QUESTIONS = FT4457_QUESTIONS.map((q, index) => ({
   _static: true
 }));
 
+// FT4483 - An toàn vệ sinh công nghiệp thực phẩm (78 câu từ AVCN-ĐHCNTP24A)
+const FT4483_SEED_QUESTIONS = FT4483_QUESTIONS.map((q, index) => ({
+  ...q,
+  id: Number.isFinite(Number(q.id)) ? Number(q.id) : 930001 + index,
+  subjectId: q.subjectId || 'FT4483',
+  chapter: q.chapter ?? 0,
+  _seed: true,
+  _static: true
+}));
+
 const STATIC_BANK = [
   ...FT4488_SEED_QUESTIONS,
   ...FT4498_SEED_QUESTIONS,
   ...FT4457_SEED_QUESTIONS,
   ...FT4460_SEED_QUESTIONS,
-  ...FT4494_SEED_QUESTIONS
+  ...FT4494_SEED_QUESTIONS,
+  ...FT4483_SEED_QUESTIONS
 ].map(q => ({ ...q, _seed: true, _static: true }));
 const STATIC_BANK_BY_ID = new Map(STATIC_BANK.map(q => [q.id, q]));
 let subjectDetailsSessionCache = null;
