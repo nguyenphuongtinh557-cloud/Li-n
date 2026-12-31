@@ -3057,33 +3057,6 @@
             }
           },
           {
-            "id": "les_1793600508002",
-            "title": "8.2. Công nghệ sản xuất bánh phồng tôm",
-            "duration": "10:00",
-            "status": "published",
-            "type": "editor",
-            "blocks": [
-              {
-                "id": "les_1793600508002_block",
-                "type": "lessonDocument",
-                "content": "<table><tbody><tr><th></th><th><strong>Bột mì tinh</strong></th><th></th></tr><tr><td></td><td>↓</td><td></td></tr><tr><td></td><td><strong>Phối trộn</strong></td><td>←</td></tr><tr><td></td><td>↓</td><td></td></tr><tr><td></td><td><strong>Tạo hình</strong></td><td></td></tr><tr><td></td><td>↓</td><td></td></tr><tr><td></td><td><strong>Hấp</strong></td><td></td></tr><tr><td></td><td>↓</td><td></td></tr><tr><td></td><td><strong>Làm nguội, làm lạnh</strong></td><td></td></tr><tr><td></td><td>↓</td><td></td></tr><tr><td></td><td><strong>Cắt bánh</strong></td><td></td></tr><tr><td></td><td>↓</td><td></td></tr><tr><td></td><td><strong>Sấy</strong></td><td></td></tr><tr><td></td><td>↓</td><td></td></tr><tr><td></td><td><strong>Làm nguội</strong></td><td></td></tr><tr><td></td><td>↓</td><td></td></tr><tr><td></td><td><strong>Kiểm tra, phân loại</strong></td><td></td></tr></tbody></table><p style=\"text-align:justify\"><em><strong>Sơ đồ quy trình sản xuất bánh phồng tôm</strong></em></p><table><tbody><tr><th><strong>Gạo</strong></th><th></th><th></th></tr><tr><td><strong>Ngâm</strong></td><td></td><td></td></tr><tr><td><strong>Nghiền ướt</strong></td><td></td><td></td></tr><tr><td><strong>Tách bột và nước</strong></td><td></td><td></td></tr><tr><td>↙</td><td></td><td>↘</td></tr><tr><td><strong>Hồ hóa</strong></td><td></td><td><strong>Bột sống</strong></td></tr><tr><td>↘</td><td></td><td>↙</td></tr><tr><td><strong>Nhào</strong></td><td></td><td></td></tr><tr><td>↓</td><td></td><td></td></tr><tr><td><strong>Tạo hình</strong></td><td></td><td></td></tr><tr><td>↓</td><td></td><td></td></tr><tr><td><strong>Hấp chín</strong></td><td></td><td></td></tr><tr><td>↓</td><td></td><td></td></tr><tr><td><strong>Sấy khô</strong></td><td></td><td></td></tr><tr><td>↓</td><td></td><td></td></tr><tr><td><strong>Đóng gói</strong></td><td></td><td></td></tr></tbody></table>",
-                "settings": {},
-                "order": 0
-              }
-            ],
-            "content": "",
-            "description": "",
-            "order": 1,
-            "updatedAt": "2026-12-01T16:20:39.011Z",
-            "aiSummary": {
-              "enabled": false,
-              "contentHash": "",
-              "status": "none",
-              "cache": {},
-              "updatedAt": null
-            }
-          },
-          {
             "id": "les_1793600508003",
             "title": "8.3. Công nghệ sản xuất bún khô",
             "duration": "10:00",
@@ -3116,7 +3089,7 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-31T06:32:49.782Z"
+    "updatedAt": "2026-12-31T06:33:03.420Z"
   },
   "FT4485": {
     "subjectId": "FT4485",
