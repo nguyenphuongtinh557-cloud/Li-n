@@ -42,10 +42,10 @@ const FT4457_SEED_QUESTIONS = FT4457_QUESTIONS.map((q, index) => ({
   _static: true
 }));
 
-// FT4483 - An toàn vệ sinh công nghiệp thực phẩm (78 câu từ AVCN-ĐHCNTP24A)
+// FT4483 — bộ câu hỏi đã đối chiếu 39 PDF. Dùng dải ID mới để các bản chỉnh cũ không ghi đè.
 const FT4483_SEED_QUESTIONS = FT4483_QUESTIONS.map((q, index) => ({
   ...q,
-  id: Number.isFinite(Number(q.id)) ? Number(q.id) : 930001 + index,
+  id: 940001 + index,
   subjectId: q.subjectId || 'FT4483',
   chapter: q.chapter ?? 0,
   _seed: true,
@@ -80,6 +80,25 @@ function readStaticOverrides() {
   try {
     return JSON.parse(localStorage.getItem(KEYS.STATIC_QUESTION_OVERRIDES) || '{}');
   } catch { return {}; }
+}
+
+// Thay kho FT4483 cũ một lần. Giữ nguyên lịch sử và ngân hàng các môn khác.
+function migrateFt4483Bank() {
+  const revision = 'qlcl_ft4483_reviewed_78_v1';
+  try {
+    if (localStorage.getItem(revision) === 'true') return true;
+    const raw = localStorage.getItem(KEYS.BANK);
+    const bank = JSON.parse(raw || '[]');
+    if (!Array.isArray(bank)) return false;
+    const remaining = bank.filter(q => q?.subjectId !== 'FT4483');
+    if (remaining.length !== bank.length) {
+      localStorage.setItem(KEYS.BANK, JSON.stringify(remaining));
+    }
+    localStorage.setItem(revision, 'true');
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function staticQuestionFieldsChanged(base, candidate) {
@@ -713,13 +732,16 @@ export const DB = {
 
   /** Lấy ngân hàng câu hỏi (Tự động gán subjectId mặc định FT4468 nếu chưa có) */
   getBank() {
+    const ft4483Migrated = migrateFt4483Bank();
     let stored = [];
     try {
       const bank = JSON.parse(localStorage.getItem(KEYS.BANK) || '[]');
-      stored = bank.map(q => ({
-        ...q,
-        subjectId: q.subjectId || 'FT4468'
-      }));
+      stored = bank
+        .filter(q => ft4483Migrated || q?.subjectId !== 'FT4483')
+        .map(q => ({
+          ...q,
+          subjectId: q.subjectId || 'FT4468'
+        }));
     } catch { stored = []; }
 
     const overrides = readStaticOverrides();
