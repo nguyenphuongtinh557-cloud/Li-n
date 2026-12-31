@@ -2936,7 +2936,7 @@
         "lessons": [
           {
             "id": "les_1793600506001",
-            "title": "6.1. Cấu tạo, thành phần hóa học và giá trị dinh dưỡng của lúa gạo",
+            "title": "Chương 6: Công nghệ sản xuất và bảo quản lúa gạo",
             "duration": "10:00",
             "status": "published",
             "type": "editor",
@@ -3035,7 +3035,7 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-31T06:33:57.279Z"
+    "updatedAt": "2026-12-31T06:34:06.208Z"
   },
   "FT4485": {
     "subjectId": "FT4485",
