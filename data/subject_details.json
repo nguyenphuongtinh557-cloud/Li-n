@@ -2928,33 +2928,6 @@
             }
           },
           {
-            "id": "les_1793600505002",
-            "title": "5.2. Xu hướng sản xuất lương thực hiện nay",
-            "duration": "10:00",
-            "status": "published",
-            "type": "editor",
-            "blocks": [
-              {
-                "id": "les_1793600505002_block",
-                "type": "lessonDocument",
-                "content": "<p style=\"text-align:justify\">Giảm phát thải khí nhà kính</p><p style=\"text-align:justify\">Sử dụng nước tiết kiệm</p><p style=\"text-align:justify\">Áp dụng phương thức canh tác thông minh, thích ứng với biến đổi khí hậu</p><p style=\"text-align:justify\">Tận dụng phụ phẩm</p><p style=\"text-align:justify\">Phát triển kinh tế tuần hoàn</p>",
-                "settings": {},
-                "order": 0
-              }
-            ],
-            "content": "",
-            "description": "",
-            "order": 1,
-            "updatedAt": "2026-12-01T16:20:39.011Z",
-            "aiSummary": {
-              "enabled": false,
-              "contentHash": "",
-              "status": "none",
-              "cache": {},
-              "updatedAt": null
-            }
-          },
-          {
             "id": "les_1793600505003",
             "title": "5.3. An ninh thực phẩm",
             "duration": "10:00",
@@ -3332,7 +3305,7 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-01T16:20:39.011Z"
+    "updatedAt": "2026-12-31T06:24:53.674Z"
   },
   "FT4485": {
     "subjectId": "FT4485",
