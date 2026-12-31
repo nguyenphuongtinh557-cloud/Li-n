@@ -3055,33 +3055,6 @@
               "cache": {},
               "updatedAt": null
             }
-          },
-          {
-            "id": "les_1793600508003",
-            "title": "8.3. Công nghệ sản xuất bún khô",
-            "duration": "10:00",
-            "status": "published",
-            "type": "editor",
-            "blocks": [
-              {
-                "id": "les_1793600508003_block",
-                "type": "lessonDocument",
-                "content": "<p style=\"text-align:justify\"><em>Sơ đồ quy trình sản xuất bún khô</em></p>",
-                "settings": {},
-                "order": 0
-              }
-            ],
-            "content": "",
-            "description": "",
-            "order": 2,
-            "updatedAt": "2026-12-01T16:20:39.011Z",
-            "aiSummary": {
-              "enabled": false,
-              "contentHash": "",
-              "status": "none",
-              "cache": {},
-              "updatedAt": null
-            }
           }
         ],
         "order": 7
@@ -3089,7 +3062,7 @@
     ],
     "introCanvas": [],
     "introCanvasHeight": 620,
-    "updatedAt": "2026-12-31T06:33:03.420Z"
+    "updatedAt": "2026-12-31T06:33:09.944Z"
   },
   "FT4485": {
     "subjectId": "FT4485",
