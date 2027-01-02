@@ -42,42 +42,104 @@ export function openAuthModal(mode = 'login') {
   authModalEl.setAttribute('aria-modal', 'true');
   authModalEl.innerHTML = `
     <div class="auth-card">
-      <button class="auth-close" type="button" aria-label="Đóng">&times;</button>
-      <div class="auth-brand">FTECA 24</div>
-      <div class="auth-tabs" role="tablist">
-        <button class="auth-tab" type="button" data-tab="login" role="tab">Đăng nhập</button>
-        <button class="auth-tab" type="button" data-tab="register" role="tab">Đăng ký</button>
-      </div>
-      <div class="auth-error" id="auth-error" role="alert" hidden></div>
-      <form class="auth-form" id="auth-form" novalidate>
-        <div class="auth-field" data-register-only hidden>
-          <label for="auth-name">Tên hiển thị</label>
-          <input class="auth-input" id="auth-name" type="text" autocomplete="name" placeholder="VD: Nguyễn Văn A" maxlength="60">
+      <aside class="auth-visual">
+        <div class="auth-brandrow">
+          <span class="auth-logo-tile"><img src="fteca.webp" alt="FTECA 24"></span>
+          <span class="auth-brandtext"><strong>FTECA 24</strong><span>Nền tảng học tập thông minh</span></span>
         </div>
-        <div class="auth-field">
-          <label for="auth-email">Email</label>
-          <input class="auth-input" id="auth-email" type="email" autocomplete="email" placeholder="ban@gmail.com" required>
+        <div class="auth-hero">
+          <span class="auth-hero-kicker"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Học thông minh hơn mỗi ngày</span>
+          <h2>Chinh phục tri thức<span>cùng CERA đồng hành</span></h2>
+          <p>Ôn thi, luyện đề và nắm chắc kiến thức ngành với ngân hàng câu hỏi, tài liệu chọn lọc và trợ lý AI CERA luôn sẵn sàng.</p>
         </div>
-        <div class="auth-field">
-          <label for="auth-password">Mật khẩu</label>
-          <input class="auth-input" id="auth-password" type="password" autocomplete="current-password" placeholder="Tối thiểu 6 ký tự" required>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="auth-feature-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+            <span><strong>CERA AI đồng hành</strong><small>Giải thích kiến thức, gợi ý lộ trình ôn tập theo môn</small></span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <span><strong>Ngân hàng câu hỏi &amp; luyện đề</strong><small>Ôn tập theo chương, bám sát cấu trúc đề thi</small></span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i></span>
+            <span><strong>Không gian học tập</strong><small>Bài giảng, tài liệu và tiến độ học tập của bạn</small></span>
+          </div>
         </div>
-        <div class="auth-field" data-register-only hidden>
-          <label for="auth-confirm">Xác nhận mật khẩu</label>
-          <input class="auth-input" id="auth-confirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+        <div class="auth-visual-foot">
+          <span><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> FTECA 24 · Học tập thông minh mỗi ngày</span>
         </div>
-        <button class="auth-submit" id="auth-submit" type="submit">Đăng nhập</button>
-        <button class="auth-link" id="auth-forgot" type="button" data-login-only>Quên mật khẩu?</button>
-        <p class="auth-note" data-register-only hidden>Bạn sẽ nhận mã xác minh 6 số qua email để kích hoạt tài khoản.</p>
-      </form>
-      <div class="auth-divider"><span>hoặc</span></div>
-      <button class="auth-google-btn" id="auth-google" type="button">${GOOGLE_ICON}<span>Tiếp tục với Google</span></button>
+      </aside>
+      <section class="auth-panel">
+        <button class="auth-close" type="button" aria-label="Đóng">&times;</button>
+        <button class="auth-back" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Về trang chủ</button>
+        <div class="auth-heading">
+          <h1 id="auth-title">Đăng nhập</h1>
+          <p id="auth-subtitle">Dùng email và mật khẩu đã đăng ký để tiếp tục hành trình học tập.</p>
+        </div>
+        <div class="auth-error" id="auth-error" role="alert" hidden></div>
+        <form class="auth-form" id="auth-form" novalidate>
+          <div class="auth-field" data-register-only hidden>
+            <label for="auth-name">Tên hiển thị</label>
+            <div class="auth-input-wrap">
+              <i class="fa-regular fa-user auth-input-icon" aria-hidden="true"></i>
+              <input class="auth-input" id="auth-name" type="text" autocomplete="name" placeholder="VD: Nguyễn Văn A" maxlength="60">
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="auth-email">Email <span class="auth-req">*</span></label>
+            <div class="auth-input-wrap">
+              <i class="fa-regular fa-envelope auth-input-icon" aria-hidden="true"></i>
+              <input class="auth-input" id="auth-email" type="email" autocomplete="email" placeholder="ban@gmail.com" required>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="auth-password">Mật khẩu <span class="auth-req">*</span></label>
+            <div class="auth-input-wrap has-eye">
+              <i class="fa-solid fa-lock auth-input-icon" aria-hidden="true"></i>
+              <input class="auth-input" id="auth-password" type="password" autocomplete="current-password" placeholder="Tối thiểu 6 ký tự" required>
+              <button class="auth-eye" type="button" aria-label="Hiện mật khẩu" aria-pressed="false" data-eye="auth-password"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="auth-field" data-register-only hidden>
+            <label for="auth-confirm">Xác nhận mật khẩu</label>
+            <div class="auth-input-wrap has-eye">
+              <i class="fa-solid fa-lock auth-input-icon" aria-hidden="true"></i>
+              <input class="auth-input" id="auth-confirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+              <button class="auth-eye" type="button" aria-label="Hiện mật khẩu" aria-pressed="false" data-eye="auth-confirm"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <button class="auth-link" id="auth-forgot" type="button" data-login-only>Quên mật khẩu?</button>
+          <p class="auth-note" data-register-only hidden>Bạn sẽ nhận mã xác minh 6 số qua email để kích hoạt tài khoản.</p>
+          <button class="auth-submit" id="auth-submit" type="submit">Đăng nhập</button>
+          <p class="auth-switch" data-login-only>Chưa có tài khoản? <button class="auth-tab auth-switch-link" type="button" data-tab="register">Đăng ký ngay</button></p>
+          <p class="auth-switch" data-register-only hidden>Đã có tài khoản? <button class="auth-tab auth-switch-link" type="button" data-tab="login">Đăng nhập</button></p>
+        </form>
+        <div class="auth-divider"><span>hoặc</span></div>
+        <button class="auth-google-btn" id="auth-google" type="button">${GOOGLE_ICON}<span>Tiếp tục với Google</span></button>
+      </section>
     </div>
   `;
   document.body.appendChild(authModalEl);
 
   authModalEl.addEventListener('click', (e) => { if (e.target === authModalEl) closeAuthModal(); });
   authModalEl.querySelector('.auth-close').addEventListener('click', closeAuthModal);
+  authModalEl.querySelector('.auth-back').addEventListener('click', () => {
+    closeAuthModal();
+    try { window.NavController?.navigateToPage?.('home'); } catch (_error) { /* ignore */ }
+  });
+  authModalEl.querySelectorAll('.auth-eye').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = authModalEl?.querySelector('#' + btn.dataset.eye);
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', String(show));
+      btn.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+      const icon = btn.querySelector('i');
+      if (icon) icon.className = `fa-solid ${show ? 'fa-eye-slash' : 'fa-eye'}`;
+    });
+  });
   authModalEl.querySelectorAll('.auth-tab').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
@@ -111,10 +173,24 @@ function switchTab(mode) {
   });
   authModalEl.querySelectorAll('[data-register-only]').forEach(el => { el.hidden = !isRegister; });
   authModalEl.querySelectorAll('[data-login-only]').forEach(el => { el.hidden = isRegister; });
+  const title = authModalEl.querySelector('#auth-title');
+  const subtitle = authModalEl.querySelector('#auth-subtitle');
+  if (title) title.textContent = isRegister ? 'Tạo tài khoản' : 'Đăng nhập';
+  if (subtitle) subtitle.textContent = isRegister
+    ? 'Đăng ký miễn phí để lưu tiến độ học tập và đồng hành cùng CERA.'
+    : 'Dùng email và mật khẩu đã đăng ký để tiếp tục hành trình học tập.';
   const submit = authModalEl.querySelector('#auth-submit');
   if (submit) submit.textContent = isRegister ? 'Tạo tài khoản' : 'Đăng nhập';
   const pw = authModalEl.querySelector('#auth-password');
   if (pw) pw.setAttribute('autocomplete', isRegister ? 'new-password' : 'current-password');
+  authModalEl.querySelectorAll('.auth-eye').forEach(btn => {
+    const input = authModalEl.querySelector('#' + btn.dataset.eye);
+    if (input) input.type = 'password';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Hiện mật khẩu');
+    const icon = btn.querySelector('i');
+    if (icon) icon.className = 'fa-solid fa-eye';
+  });
   clearLinkPrompt();
   showAuthError('');
 }

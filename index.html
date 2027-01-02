@@ -13,17 +13,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222-examchat">
-  <link rel="stylesheet" href="subject-page.css?v=20261202-ftecawatch8">
+  <link rel="stylesheet" href="style.css?v=20270104-desktop-cera">
+  <link rel="stylesheet" href="subject-page.css?v=20270103-blue-theme">
   <link rel="stylesheet" href="mobile-home.css?v=mh18">
   <link rel="stylesheet" href="study-space-mobile.css?v=ss4">
   <link rel="stylesheet" href="articles-mobile.css?v=news3">
   <link rel="stylesheet" href="profile-mobile.css?v=pm15">
   <link rel="stylesheet" href="reader-mobile.css?v=rm7">
+  <link rel="stylesheet" href="reader-layout-fteca.css?v=6">
+  <link rel="stylesheet" href="fteca-search-theme.css?v=1">
   <link rel="stylesheet" href="summary-mobile.css?v=sm5">
   <link rel="stylesheet" href="security.css?v=20261104-security">
-  <link rel="stylesheet" href="auth.css?v=20261111-authotp1">
-  <link rel="stylesheet" href="highlights.css?v=20261105-highlights3">
+  <link rel="stylesheet" href="auth.css?v=20261228-authui3">
   <script>
     // Ẩn nội dung ngay từ đầu nếu tài khoản đang bật mật khẩu mở ứng dụng,
     // tránh lộ nội dung trước khi màn khóa kịp dựng.
@@ -149,9 +150,6 @@
           <button id="snav-study-space" class="sidebar-nav-item" onclick="NavController.navigateToPage('study-space')">
             <i class="fa-solid fa-graduation-cap"></i> <span>Không gian học tập</span>
           </button>
-          <button id="snav-highlights" class="sidebar-nav-item" onclick="NavController.navigateToPage('highlights')">
-            <i class="fa-solid fa-bolt"></i> <span>Tâm điểm &amp; bản cập nhật</span>
-          </button>
         </div>
 
         <div class="sidebar-divider"><span>TÍNH NĂNG AI NÂNG CAO</span></div>
@@ -171,8 +169,7 @@
             <i class="fa-solid fa-file-circle-plus"></i> <span>Tạo đề thi AI</span>
           </button>
           <button id="snav-upgrade" class="sidebar-nav-item upgrade-item" onclick="NavController.navigateToPage('upgrade')">
-            <i class="fa-solid fa-crown"></i> <span>Nâng cấp tài khoản</span>
-            <span class="badge-pro">PRO</span>
+            <i class="fa-solid fa-headset"></i> <span>Liên hệ hỗ trợ</span>
           </button>
           <button id="snav-admin" class="sidebar-nav-item admin-nav-item hidden" onclick="NavController.navigateToPage('admin')">
             <i class="fa-solid fa-shield-halved" style="color: #ef4444;"></i> <span style="font-weight: 700; color: #ef4444;">Quản trị Admin</span>
@@ -196,15 +193,11 @@
           <!-- Live Subject Search Bar -->
           <div class="search-bar-container">
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
-            <input type="text" id="subject-search-input" class="subject-search-input" placeholder="Tìm môn học theo tên hoặc mã môn (vd: FT4468, GE4091)..." autocomplete="off" oninput="NavController.searchSubjects(this.value)" onfocus="NavController.searchSubjects(this.value)">
+            <input type="text" id="subject-search-input" class="subject-search-input" placeholder="Tìm môn học hoặc mã môn học..." aria-label="Tìm môn học hoặc mã môn học" autocomplete="off" oninput="NavController.searchSubjects(this.value)" onfocus="NavController.searchSubjects(this.value)">
             <kbd class="search-shortcut">⌘ K</kbd>
 
             <!-- Search Results Dropdown -->
             <div id="search-results-dropdown" class="search-results-dropdown hidden">
-              <div class="search-dropdown-header">
-                <span>MÔN HỌC TRONG CHƯƠNG TRÌNH</span>
-                <span id="search-count-badge" class="search-count-badge">35 môn</span>
-              </div>
               <div id="search-results-list" class="search-results-list custom-scroll">
                 <!-- Rendered dynamically -->
               </div>
@@ -220,7 +213,6 @@
               <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
               <select id="study-mode-select" class="study-toolbar-select" aria-label="Chế độ ôn tập" onchange="onStudyModeChange(this.value)">
                 <option value="exam-tab">Thi thử</option>
-                <option value="review-tab">Ôn tập chương</option>
                 <option value="bank-tab">Ngân hàng</option>
                 <option value="source-tab">AI sinh câu</option>
                 <option value="history-tab">Lịch sử</option>
@@ -248,7 +240,7 @@
             <i class="fa-solid fa-moon" aria-hidden="true"></i>
           </button>
           <button id="btn-notifications-top" class="btn-icon notification-top-btn" onclick="NavController.navigateToPage('notifications')" title="Thông báo" aria-label="Mở thông báo">
-            <i class="fa-solid fa-bell"></i><span class="badge-dot"></span>
+            <i class="fa-solid fa-bell"></i><span class="badge-dot"></span><span class="badge-count" hidden aria-hidden="true"></span>
           </button>
 
           <!-- User Auth Zone -->
@@ -269,17 +261,17 @@
           <div class="home-hero-section">
             <!-- Left: Text + CTA -->
             <div class="home-hero-left">
-              <div class="home-hero-badge">
-                <span class="hero-badge-dot"></span>
+              <div class="home-hero-badge" data-home-reveal="0">
+                <span class="hero-badge-dot" aria-hidden="true"><span class="hero-badge-ring"></span></span>
                 <span>🎓 Ngành Công Nghệ Thực Phẩm · FTECA 24</span>
               </div>
-              <h1 class="home-hero-title">
+              <h1 class="home-hero-title" data-home-reveal="1">
                 Xin chào! Chúng tôi là <span class="home-hero-accent">FTECA 24</span>
               </h1>
-              <p class="home-hero-desc">
+              <p class="home-hero-desc" data-home-reveal="2">
                 Đây là nơi mà tụi mình chia sẻ, đăng tải và lưu trữ những thông tin, tài liệu, đề thi, trải nghiệm và phương pháp tiếp cận theo góc nhìn cá nhân. <strong>Một lần nữa, chào mừng các bạn đến với đại gia đình này!</strong>
               </p>
-              <div class="home-hero-actions">
+              <div class="home-hero-actions" data-home-reveal="3">
                 <button class="btn btn-primary btn-lg home-cta-primary" onclick="NavController.navigateToPage('ontap')">
                   <i class="fa-solid fa-play"></i> Vào Khu Vực Ôn Tập
                 </button>
@@ -290,11 +282,16 @@
             </div>
 
             <!-- Right: Hero Image + Floating Cards -->
-            <div class="home-hero-right">
-              <div class="home-hero-circle-bg"></div>
+            <div class="home-hero-right" data-home-parallax data-home-reveal="2">
+              <div class="home-hero-circle-bg" aria-hidden="true"></div>
+              <div class="home-orbit home-orbit-a" aria-hidden="true"><span class="home-orbit-dot"></span></div>
+              <div class="home-orbit home-orbit-b" aria-hidden="true"><span class="home-orbit-dot"></span><span class="home-orbit-dot is-sm"></span></div>
+              <span class="home-spark home-spark-1" aria-hidden="true"></span>
+              <span class="home-spark home-spark-2" aria-hidden="true"></span>
+              <span class="home-spark home-spark-3" aria-hidden="true"></span>
               <img src="hero_student.webp" alt="Sinh viên CNTP học tập" class="home-hero-img" onerror="this.style.display='none'">
               <!-- Floating card: Stat -->
-              <div class="home-float-card home-float-card-top">
+              <div class="home-float-card home-float-card-top" data-home-bob="a">
                 <div class="float-card-icon">📚</div>
                 <div>
                   <div class="float-card-num" id="stat-subjects-float">35+</div>
@@ -302,8 +299,8 @@
                 </div>
               </div>
               <!-- Floating card: Live session -->
-              <div class="home-float-card home-float-card-bottom">
-                <div class="float-card-avatar" style="background:linear-gradient(135deg,#10b981,#3b82f6);">AI</div>
+              <div class="home-float-card home-float-card-bottom" data-home-bob="b">
+                <div class="float-card-avatar" style="background:linear-gradient(135deg,#124ea3,#0b3a79);">AI</div>
                 <div style="flex:1;">
                   <div class="float-card-session">Thi Thử Môn QLCL</div>
                   <div class="float-card-time">Ngay bây giờ · Miễn phí</div>
@@ -322,9 +319,9 @@
           </div>
 
           <!-- ── Stats Row ── -->
-          <div class="home-stats-row">
-            <div class="home-stat-item">
-              <div class="home-stat-icon" style="background: #ecfdf5; color: #10b981;">
+          <div class="home-stats-row" data-home-reveal-group>
+            <div class="home-stat-item" data-home-reveal-item>
+              <div class="home-stat-icon hs-cyan">
                 <i class="fa-solid fa-book"></i>
               </div>
               <div>
@@ -333,8 +330,8 @@
               </div>
             </div>
             <div class="home-stat-divider"></div>
-            <div class="home-stat-item">
-              <div class="home-stat-icon" style="background: #eff6ff; color: #3b82f6;">
+            <div class="home-stat-item" data-home-reveal-item>
+              <div class="home-stat-icon hs-blue">
                 <i class="fa-solid fa-circle-question"></i>
               </div>
               <div>
@@ -343,8 +340,8 @@
               </div>
             </div>
             <div class="home-stat-divider"></div>
-            <div class="home-stat-item">
-              <div class="home-stat-icon" style="background: #fdf4ff; color: #a855f7;">
+            <div class="home-stat-item" data-home-reveal-item>
+              <div class="home-stat-icon hs-violet">
                 <i class="fa-solid fa-wand-magic-sparkles"></i>
               </div>
               <div>
@@ -353,8 +350,8 @@
               </div>
             </div>
             <div class="home-stat-divider"></div>
-            <div class="home-stat-item">
-              <div class="home-stat-icon" style="background: #fff7ed; color: #f59e0b;">
+            <div class="home-stat-item" data-home-reveal-item>
+              <div class="home-stat-icon hs-fuchsia">
                 <i class="fa-solid fa-trophy"></i>
               </div>
               <div>
@@ -365,33 +362,33 @@
           </div>
 
           <!-- ── Feature Cards Row ── -->
-          <div class="home-features-grid">
-            <div class="home-feature-card" onclick="NavController.navigateToPage('ontap')">
-              <div class="home-feature-icon" style="background: linear-gradient(135deg,#10b981,#059669);">
+          <div class="home-features-grid" data-home-reveal-group>
+            <div class="home-feature-card" data-home-reveal-item onclick="NavController.navigateToPage('ontap')">
+              <div class="home-feature-icon hf-1">
                 <i class="fa-solid fa-stopwatch"></i>
               </div>
               <h3>Thi Thử Trực Tuyến</h3>
               <p>Đề thi tương tự bài kiểm tra chính thức, có đồng hồ đếm ngược và chấm điểm tự động.</p>
               <div class="home-feature-arrow"><i class="fa-solid fa-arrow-right"></i></div>
             </div>
-            <div class="home-feature-card" onclick="NavController.navigateToPage('ontap', 'history-tab')">
-              <div class="home-feature-icon" style="background: linear-gradient(135deg,#3b82f6,#1d4ed8);">
+            <div class="home-feature-card" data-home-reveal-item onclick="NavController.navigateToPage('ontap', 'history-tab')">
+              <div class="home-feature-icon hf-2">
                 <i class="fa-solid fa-book-open"></i>
               </div>
               <h3>Câu Cần Ôn Hôm Nay</h3>
               <p>Lịch ôn 1 – 3 – 7 ngày tự gom câu sai và câu bỏ trống sau mỗi lần thi.</p>
               <div class="home-feature-arrow"><i class="fa-solid fa-arrow-right"></i></div>
             </div>
-            <div class="home-feature-card" onclick="NavController.navigateToPage('aigen')">
-              <div class="home-feature-icon" style="background: linear-gradient(135deg,#8b5cf6,#6d28d9);">
+            <div class="home-feature-card" data-home-reveal-item onclick="NavController.navigateToPage('aigen')">
+              <div class="home-feature-icon hf-3">
                 <i class="fa-solid fa-wand-magic-sparkles"></i>
               </div>
               <h3>AI Tạo Câu Hỏi</h3>
               <p>Upload tài liệu, AI tự động phân tích và tạo bộ câu hỏi ôn tập cá nhân hóa cho bạn.</p>
               <div class="home-feature-arrow"><i class="fa-solid fa-arrow-right"></i></div>
             </div>
-            <div class="home-feature-card" onclick="NavController.navigateToPage('ontap', 'bank-tab')">
-              <div class="home-feature-icon" style="background: linear-gradient(135deg,#f59e0b,#d97706);">
+            <div class="home-feature-card" data-home-reveal-item onclick="NavController.navigateToPage('ontap', 'bank-tab')">
+              <div class="home-feature-icon hf-4">
                 <i class="fa-solid fa-database"></i>
               </div>
               <h3>Ngân Hàng Đề Thi</h3>
@@ -472,17 +469,10 @@
                   <span class="mh-tile-icon"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></span>
                   <span class="mh-tile-label">Không gian học tập</span>
                 </button>
-                <button class="mh-tile" onclick="NavController.navigateToPage('highlights')">
-                  <span class="mh-tile-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
-                  <span class="mh-tile-label">Tâm điểm &amp; cập nhật</span>
-                </button>
               </div>
             </section>
           </div><!-- /home-mobile -->
         </section>
-
-        <!-- ══════ PAGE: TÂM ĐIỂM & BẢN CẬP NHẬT ══════ -->
-        <section id="page-highlights" class="page-container hidden" aria-label="Tâm điểm và bản cập nhật"></section>
 
         <!-- ══════ PAGE 2: GIỚI THIỆU VỀ NGÀNH ══════ -->
         <section id="page-about" class="page-container hidden">
@@ -513,9 +503,37 @@
             <!-- Start Screen -->
             <div id="exam-start-card" class="card exam-start-screen">
               <section class="exam-start-hero">
+                <div class="ontap-hero-scene ontap-d-only" aria-hidden="true">
+                  <span class="ontap-dusk-sky"></span>
+                  <span class="ontap-dusk-twilight"></span>
+                  <span class="ontap-sky-glow"></span>
+                  <img class="ontap-clouds-photo" src="assets/ontap/clouds.webp" alt="" loading="eager" decoding="async" onerror="this.remove()">
+                  <img class="ontap-clouds-photo ontap-dusk-clouds" src="assets/ontap/clouds-night.webp" alt="" loading="eager" decoding="async" onerror="this.remove()">
+                  <span class="ontap-cloud ontap-cloud-1"></span>
+                  <span class="ontap-cloud ontap-cloud-2"></span>
+                  <span class="ontap-cloud ontap-cloud-3"></span>
+                  <span class="ontap-cloud ontap-cloud-4"></span>
+                  <span class="ontap-sun"></span>
+                  <span class="ontap-dawn-halo"></span>
+                  <span class="ontap-dusk-moon"></span>
+                  <img class="ontap-building" src="assets/ontap/building.webp" alt="" loading="eager" decoding="async">
+                  <img class="ontap-building ontap-building-night" src="assets/ontap/building-night-unlit.webp?v=2" alt="" loading="eager" decoding="async">
+                  <img class="ontap-window-lights" src="assets/ontap/building-window-lights.webp" alt="" loading="eager" decoding="async">
+                  <img class="ontap-letter-lights" src="assets/ontap/building-sign-lights.webp" alt="" loading="eager" decoding="async">
+                  <span class="ontap-sign-spill"></span>
+                  <span class="ontap-sign-glow"></span>
+                  <span class="ontap-haze"></span>
+                  <img class="ontap-tree ontap-tree-left" src="assets/ontap/tree.webp" alt="" loading="eager" decoding="async">
+                  <img class="ontap-tree ontap-tree-front" src="assets/ontap/tree.webp" alt="" loading="eager" decoding="async">
+                  <span class="ontap-lamp ontap-lamp-1"></span>
+                  <span class="ontap-lamp ontap-lamp-2"></span>
+                  <span class="ontap-lamp ontap-lamp-3"></span>
+                  <span class="ontap-lamp ontap-lamp-4"></span>
+                </div>
                 <div class="exam-start-hero-copy">
-                  <span class="exam-start-kicker"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> MÔ PHỎNG KỲ THI HỌC PHẦN</span>
-                  <h1 class="exam-start-title">Đề thi thử kết thúc học phần</h1>
+                  <span class="exam-start-kicker"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> FTECA 24</span>
+                  <h1 class="exam-start-title">Đề thi thử <br class="ontap-d-only"><em>kết thúc học phần</em></h1>
+                  <p class="ontap-tagline ontap-d-only">Ôn luyện hiệu quả – Nắm vững kiến thức</p>
                   <p class="exam-start-description">Hệ thống tự động tạo đề cân bằng từ ngân hàng câu hỏi đã chuẩn hóa, giúp bạn làm quen cấu trúc đề và tự tin đánh giá kiến thức.</p>
                 </div>
                 <div class="exam-start-art" aria-hidden="true">
@@ -540,6 +558,13 @@
                     <select id="exam-subject-select-mobile" data-custom-select aria-label="Chọn môn thi"></select>
                     <i class="fa-solid fa-chevron-down exam-mobile-subject-chevron" aria-hidden="true"></i>
                   </div>
+                </div>
+
+                <div class="ontap-exam-pick ontap-d-only">
+                  <div class="ontap-pick-head"><i class="fa-solid fa-list-check" aria-hidden="true"></i><h2 id="ontap-exam-pick-title">Lựa chọn bài thi</h2></div>
+                  <div id="ontap-exam-chapters" class="ontap-pick-list" role="radiogroup" aria-labelledby="ontap-exam-pick-title"></div>
+<input type="hidden" id="exam-chapter-filter" value="0">
+                  <p class="ontap-pick-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Chọn một chương để luyện tập trọng tâm, hoặc thi tổng hợp toàn bộ học phần.</p>
                 </div>
 
                 <div class="exam-config-heading">
@@ -568,7 +593,7 @@
                   </div>
                 </div>
 
-                <div class="exam-start-difficulty">
+<div class="exam-start-difficulty">
                   <div class="exam-difficulty-heading">
                     <div><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><span><span class="exam-diff-title-desktop">Phân bố độ khó bộ đề</span><span class="exam-diff-title-mobile">Độ khó</span></span></div>
                     <div class="exam-difficulty-legend">
@@ -589,11 +614,14 @@
                   </div>
                 </div>
 
-                <button class="btn btn-primary btn-lg btn-full exam-start-submit" onclick="initiateExam()" id="btn-start-exam">
-                  <i class="fa-solid fa-play" aria-hidden="true"></i>
-                  <span class="exam-start-submit-label"><span class="esl-desktop">Bắt đầu làm bài thi</span><span class="esl-mobile">Bắt đầu làm bài</span></span>
-                  <i class="fa-solid fa-arrow-right exam-start-submit-arrow" aria-hidden="true"></i>
-                </button>
+                <div class="ontap-cta">
+                  <span class="ontap-orbit ontap-d-only" aria-hidden="true"><i></i></span>
+                  <button class="btn btn-primary btn-lg btn-full exam-start-submit" onclick="initiateExam()" id="btn-start-exam">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                    <span class="exam-start-submit-label"><span class="esl-desktop">Bắt đầu làm bài thi</span><span class="esl-mobile">Bắt đầu làm bài</span></span>
+                    <i class="fa-solid fa-arrow-right exam-start-submit-arrow" aria-hidden="true"></i>
+                  </button>
+                </div>
 
                 <div class="exam-start-footer">
                   <span><i class="fa-regular fa-clock" aria-hidden="true"></i><strong id="exam-duration-footer">50 phút làm bài</strong></span>
@@ -827,9 +855,9 @@
                   <div class="ai-gen-tab-content active" data-tab-content="upload">
                     <div class="ai-upload-zone" id="file-upload-dropzone">
                       <input type="file" id="source-file-upload" accept=".pdf,.docx" class="file-upload-input" onchange="handleFileUpload(event)">
-                      <img class="ai-upload-leaves" src="assets/ai-upload-leaves.png" alt="" aria-hidden="true">
+                      <img class="ai-upload-leaves" src="assets/ai-upload-leaves-blue.png" alt="" aria-hidden="true">
                       <div class="ai-upload-content">
-                        <img class="ai-upload-illustration" src="assets/ai-upload-illustration.png" alt="" aria-hidden="true">
+                        <img class="ai-upload-illustration" src="assets/ai-upload-illustration-blue.png" alt="" aria-hidden="true">
                         <div class="ai-upload-icon">
                           <i class="fa-solid fa-cloud-arrow-up"></i>
                         </div>
@@ -1216,6 +1244,9 @@
                     </div>
                   </div>
                 </div>
+
+                <!-- So sánh với lần làm trước của bài luyện chương bắt đầu từ gợi ý CERA (dựng bằng DOM trong app.js) -->
+                <div id="cera-practice-comparison" class="cera-practice-compare hidden" role="status" aria-live="polite"></div>
 
                 <details class="er-analysis">
                   <summary>
@@ -1697,22 +1728,89 @@
           <!-- Rendered dynamically via navigation.js -->
         </section>
 
-        <!-- ══════ STUDY READER: immersive resource / lesson workspace ══════ -->
+        <!-- ══════ STUDY READER: trình đọc bài giảng (v2 — tông xanh FTECA) ══════ -->
         <section id="page-study-reader" class="study-reader-page hidden" aria-label="Trình đọc bài giảng">
           <div class="study-reader-frame">
             <header class="study-reader-header">
-              <div class="study-reader-brand"><button id="study-reader-back" class="study-reader-back" type="button" aria-label="Quay lại"><i class="fa-solid fa-arrow-left"></i><span>Quay lại</span></button><span class="study-reader-logo"><img src="fteca.webp" alt="FTECA"></span><div id="study-reader-crumb" class="study-reader-crumb">Tài liệu học tập</div></div>
-              <a id="study-reader-resource-link" class="study-reader-resource-link" href="#" target="_blank" rel="noopener noreferrer" hidden><i class="fa-solid fa-download"></i><span>Tải Tài liệu</span></a>
-              <div class="study-reader-header-actions"><button id="study-reader-focus-toggle" type="button" class="btn-focus-mode" onclick="toggleStudyReaderFocusMode()" title="Chế độ đọc tập trung"><i class="fa-solid fa-expand"></i> <span>Tập trung</span></button><button id="study-reader-toc-toggle" type="button" aria-controls="study-reader-toc" aria-expanded="false"><i class="fa-solid fa-list"></i><span>Mục lục</span></button><button id="study-reader-panel-toggle" type="button" aria-controls="study-reader-right-panel" aria-expanded="false"><i class="fa-solid fa-note-sticky"></i><span>Ghi chú</span></button></div>
+              <div class="study-reader-brand">
+                <button id="study-reader-back" class="study-reader-back" type="button" aria-label="Quay lại"><i class="fa-solid fa-arrow-left"></i><span>Quay lại</span></button>
+                <span class="study-reader-logo"><img src="fteca.webp" alt="FTECA"></span>
+                <span class="sr-brand-text study-reader-desktop-only" aria-hidden="true"><b>FTECA</b><small>Học tập thông minh</small></span>
+                <div id="study-reader-crumb" class="study-reader-crumb">Tài liệu học tập</div>
+              </div>
+              <label class="sr-top-search study-reader-desktop-only" for="study-reader-top-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="study-reader-top-search" type="search" placeholder="Tìm bài giảng, mục lục trong học phần…" autocomplete="off" aria-label="Tìm trong mục lục bài giảng">
+                <kbd>⌘ K</kbd>
+              </label>
+              <div class="study-reader-header-actions">
+                <a id="study-reader-resource-link" class="study-reader-resource-link" href="#" target="_blank" rel="noopener noreferrer" hidden><i class="fa-solid fa-download" aria-hidden="true"></i><span>Tải xuống</span></a>
+                <button id="study-reader-bell" type="button" class="sr-head-icon study-reader-desktop-only" title="Thông báo" aria-label="Mở thông báo" onclick="NavController.navigateToPage('notifications')"><i class="fa-regular fa-bell" aria-hidden="true"></i><i class="sr-bell-dot" aria-hidden="true"></i></button>
+                <div class="sr-head-user study-reader-desktop-only" title="Tài khoản sinh viên"><span class="sr-avatar" id="study-reader-avatar" aria-hidden="true">SV</span><span class="sr-user-name"><b id="study-reader-user-name">Sinh viên</b><small>FTECA 24</small></span></div>
+                <button id="study-reader-focus-toggle" type="button" class="btn-focus-mode" onclick="toggleStudyReaderFocusMode()" title="Chế độ đọc tập trung"><i class="fa-solid fa-expand"></i> <span>Tập trung</span></button>
+                <button id="study-reader-toc-toggle" type="button" aria-controls="study-reader-toc" aria-expanded="false"><i class="fa-solid fa-list"></i><span>Mục lục</span></button>
+                <button id="study-reader-panel-toggle" type="button" aria-controls="study-reader-right-panel" aria-expanded="false"><i class="fa-solid fa-note-sticky"></i><span>Ghi chú</span></button>
+              </div>
             </header>
             <div class="study-reader-grid">
-              <aside id="study-reader-toc" class="study-reader-toc" aria-label="Mục lục bài giảng"><button id="study-reader-back-toc" class="study-reader-toc-back" type="button"><i class="fa-solid fa-arrow-left"></i><span>Quay lại</span></button><div class="study-reader-course-card"><div class="study-reader-course-icon"><i class="fa-solid fa-graduation-cap"></i></div><div><span id="study-reader-course-code">FTECA</span><strong id="study-reader-course-title">Tài liệu học tập &amp; Bài giảng ôn tập</strong></div></div><div class="study-reader-toc-head"><span>Tiến độ học tập</span><b id="study-reader-progress">0%</b></div><div class="study-reader-progress-track" aria-label="Tiến độ học"><i id="study-reader-progress-bar" style="width:0%"></i></div><label class="study-reader-find-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="study-reader-find" class="study-reader-find" type="search" placeholder="Tìm trong bài giảng…" autocomplete="off"></label><nav id="study-reader-toc-list" class="study-reader-toc-list"></nav></aside>
-              <main class="study-reader-main"><div class="study-reader-main-top"><span id="study-reader-location"><i class="fa-solid fa-book-open"></i> Không gian học tập</span><span class="study-reader-page-count">Reader <b id="study-reader-page-indicator">1 / 1</b></span><button type="button" class="study-reader-mobile-only study-reader-expand" onclick="toggleStudyReaderFocusMode()" aria-label="Toàn màn hình"><i class="fa-solid fa-expand"></i></button></div><div id="study-reader-toolbar" class="study-reader-toolbar" aria-label="Công cụ học"><button type="button" class="study-reader-tool-btn study-reader-mobile-only" data-reader-mobile="toc"><i class="fa-solid fa-book-open"></i> Mục lục</button><button type="button" class="study-reader-tool-btn" data-reader-action="note"><i class="fa-solid fa-note-sticky"></i> Tạo ghi chú</button><button type="button" class="study-reader-tool-btn" data-reader-action="highlight"><i class="fa-solid fa-highlighter"></i> Highlight</button><button type="button" class="study-reader-tool-btn" data-reader-action="annotate"><i class="fa-solid fa-pen-ruler"></i> Vẽ</button><button type="button" class="study-reader-tool-btn" data-reader-action="undo"><i class="fa-solid fa-rotate-left"></i> Hoàn tác</button><button type="button" class="study-reader-tool-btn" data-reader-action="clear"><i class="fa-solid fa-eraser"></i> Xóa nét vẽ</button><button type="button" class="study-reader-tool-btn study-reader-mobile-only" data-reader-mobile="colors"><i class="fa-solid fa-palette"></i> Màu</button><div id="study-reader-color-palette" class="study-reader-color-palette hidden" role="group" aria-label="Chọn màu bút"><button type="button" class="swatch-btn active" data-annotation-color="#10b981" aria-label="Màu xanh lá" title="Xanh lá" style="background:#10b981!important;"></button><button type="button" class="swatch-btn" data-annotation-color="#06b6d4" aria-label="Màu xanh ngọc" title="Xanh ngọc" style="background:#06b6d4!important;"></button><button type="button" class="swatch-btn" data-annotation-color="#2563eb" aria-label="Màu xanh dương" title="Xanh dương" style="background:#2563eb!important;"></button><button type="button" class="swatch-btn" data-annotation-color="#6366f1" aria-label="Màu chàm" title="Xanh chàm" style="background:#6366f1!important;"></button><button type="button" class="swatch-btn" data-annotation-color="#8b5cf6" aria-label="Màu tím" title="Tím" style="background:#8b5cf6!important;"></button><button type="button" class="swatch-btn" data-annotation-color="#ec4899" aria-label="Màu hồng" title="Hồng" style="background:#ec4899!important;"></button><button type="button" class="swatch-btn" data-annotation-color="#ef4444" aria-label="Màu đỏ" title="Đỏ" style="background:#ef4444!important;"></button><button type="button" class="swatch-btn" data-annotation-color="#f97316" aria-label="Màu cam" title="Cam" style="background:#f97316!important;"></button><button type="button" class="swatch-btn" data-annotation-color="#eab308" aria-label="Màu vàng" title="Vàng" style="background:#eab308!important;"></button><button type="button" class="swatch-btn" data-annotation-color="#1e293b" aria-label="Màu đen" title="Đen" style="background:#1e293b!important;"></button></div></div><article id="study-reader-content" class="study-reader-content" tabindex="-1"></article><footer class="study-reader-document-footer" aria-label="Trạng thái tài liệu"><span><i class="fa-solid fa-circle-check"></i> Học cùng tiến độ · Cố gắng lên nhé!</span><div class="study-reader-footer-progress"><i></i></div></footer><nav class="study-reader-lesson-nav" aria-label="Điều hướng bài học"><button type="button" class="study-reader-lesson-nav-btn is-prev" id="study-reader-prev-lesson"><i class="fa-solid fa-arrow-left"></i> Bài trước</button><span class="study-reader-lesson-nav-count" id="study-reader-lesson-counter">1 / 1</span><button type="button" class="study-reader-lesson-nav-btn is-next" id="study-reader-next-lesson">Bài tiếp <i class="fa-solid fa-arrow-right"></i></button></nav></main>
-              <aside id="study-reader-right-panel" class="study-reader-right-panel"><div class="study-reader-panel-orb" aria-hidden="true"></div><section id="study-reader-note" class="study-reader-note-paper"><div class="study-reader-panel-title"><span><i class="fa-solid fa-note-sticky"></i> Ghi chú của bạn</span><small id="study-reader-note-status">Chưa lưu</small></div><textarea id="study-reader-note-input" placeholder="Viết ghi chú để tiện ghi nhớ…"></textarea></section><section id="study-reader-ai" class="study-reader-ai"><div class="study-reader-panel-title"><span><i class="fa-solid fa-star"></i> Tóm tắt bài học</span></div><p class="study-reader-ai-copy">Tóm tắt tiêu chuẩn do hệ thống phát hành.</p><div class="study-reader-ai-modes" role="group" aria-label="Chế độ tóm tắt"><button type="button" data-summary-mode="quick">⚡ 1 phút</button><button type="button" data-summary-mode="study" class="active">📚 Chi tiết</button><button type="button" data-summary-mode="exam" disabled title="Tính năng đang bảo trì">👀 Ôn thi</button></div><input id="study-reader-ai-instruction" type="text" maxlength="300" placeholder="Bạn chưa hiểu phần nào? (không bắt buộc)" style="display:none;"><button id="study-reader-ai-summary" type="button" class="study-reader-ai-action" style="display:none;"><i class="fa-solid fa-wand-magic-sparkles"></i> Tóm tắt bài này</button><div id="study-reader-ai-status" class="study-reader-ai-status" aria-live="polite">Đang tải tóm tắt…</div><div id="study-reader-ai-result" class="study-reader-ai-result"></div><div class="study-reader-ai-actions"><button type="button" id="study-reader-ai-save" disabled>Lưu vào ghi chú</button><button type="button" id="study-reader-ai-regenerate" disabled><i class="fa-solid fa-rotate-right"></i> Tạo lại bằng AI</button><button type="button" id="study-reader-ai-explain" disabled>Giải thích phần đang bôi đen</button></div></section><section id="study-reader-share" class="study-reader-share"><div class="study-reader-panel-title"><span><i class="fa-solid fa-link"></i> Tài liệu &amp; Chia sẻ</span></div><div class="study-reader-key-row"><input id="study-reader-key-input" type="text" placeholder="Nhập key để truy cập ghi chú"><button id="study-reader-key-open" type="button">Xác nhận</button></div><div class="study-reader-share-actions"><button id="study-reader-save" type="button"><i class="fa-regular fa-bookmark"></i> Lưu lại</button><button id="study-reader-share-create" type="button"><i class="fa-solid fa-share-nodes"></i> Chia sẻ</button></div><small id="study-reader-share-status">Chia sẻ hoạt động cục bộ trên thiết bị này.</small></section></aside>
+              <aside id="study-reader-toc" class="study-reader-toc" aria-label="Mục lục bài giảng">
+                <button id="study-reader-back-toc" class="study-reader-toc-back" type="button"><i class="fa-solid fa-arrow-left"></i><span>Quay lại</span></button>
+                <div class="study-reader-course-card"><div class="study-reader-course-icon"><i class="fa-solid fa-graduation-cap"></i></div><div><span id="study-reader-course-code">FTECA</span><strong id="study-reader-course-title">Tài liệu học tập &amp; Bài giảng ôn tập</strong></div></div>
+                <div class="sr-toc-label study-reader-desktop-only"><span>Mục lục</span><b id="study-reader-toc-count">0 bài</b></div>
+                <div class="study-reader-toc-head"><span>Tiến độ học tập</span><b id="study-reader-progress">0%</b></div>
+                <div class="study-reader-progress-track" aria-label="Tiến độ học"><i id="study-reader-progress-bar" style="width:0%"></i></div>
+                <label class="study-reader-find-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="study-reader-find" class="study-reader-find" type="search" placeholder="Tìm bài trong mục lục…" autocomplete="off"></label>
+                <nav id="study-reader-toc-list" class="study-reader-toc-list"></nav>
+              </aside>
+              <main class="study-reader-main">
+                <div class="study-reader-main-top">
+                  <span id="study-reader-location"><i class="fa-solid fa-book-open"></i> Không gian học tập</span>
+                  <span class="study-reader-page-count">Reader <b id="study-reader-page-indicator">1 / 1</b></span>
+                  <button type="button" class="study-reader-mobile-only study-reader-expand" onclick="toggleStudyReaderFocusMode()" aria-label="Toàn màn hình"><i class="fa-solid fa-expand"></i></button>
+                </div>
+                <div id="study-reader-toolbar" class="study-reader-toolbar" aria-label="Công cụ học">
+                  <button type="button" class="study-reader-tool-btn study-reader-mobile-only" data-reader-mobile="toc"><i class="fa-solid fa-book-open"></i> Mục lục</button>
+                  <button type="button" class="study-reader-tool-btn" data-reader-action="note" data-tip="Ghi chú cho đoạn đang chọn"><i class="fa-solid fa-note-sticky"></i><span class="sr-tool-label">Tạo ghi chú</span></button>
+                  <button type="button" class="study-reader-tool-btn" data-reader-action="highlight" data-tip="Highlight đoạn đang chọn"><i class="fa-solid fa-highlighter"></i><span class="sr-tool-label">Highlight</span></button>
+                  <button type="button" class="study-reader-tool-btn" data-reader-action="undo-highlight" data-tip="Hoàn tác highlight gần nhất" aria-label="Hoàn tác highlight"><i class="fa-solid fa-arrow-rotate-left"></i><span class="sr-tool-label">Hoàn tác tô</span></button>
+                  <button type="button" class="study-reader-tool-btn" data-reader-action="erase-highlight" data-tip="Bật chế độ xóa highlight, sau đó bấm vào đoạn tô" aria-pressed="false" aria-label="Xóa highlight"><i class="fa-solid fa-eraser"></i><span class="sr-tool-label">Xóa tô</span></button>
+                  <button type="button" class="study-reader-tool-btn" data-reader-action="annotate" data-tip="Bật / tắt bút vẽ trên bài"><i class="fa-solid fa-pen-ruler"></i><span class="sr-tool-label">Vẽ</span></button>
+                  <button type="button" class="study-reader-tool-btn" data-reader-action="undo" data-tip="Hoàn tác nét vẽ gần nhất"><i class="fa-solid fa-rotate-left"></i><span class="sr-tool-label">Hoàn tác vẽ</span></button>
+                  <button type="button" class="study-reader-tool-btn" data-reader-action="clear" data-tip="Xóa toàn bộ nét vẽ"><i class="fa-solid fa-eraser"></i><span class="sr-tool-label">Xóa nét vẽ</span></button>
+                  <button type="button" class="study-reader-tool-btn sr-tool-palette-btn study-reader-desktop-only" data-reader-action="palette" data-tip="Bảng màu bút &amp; highlight" aria-expanded="false"><i class="fa-solid fa-palette"></i><span class="sr-tool-label">Màu</span></button>
+                  <button type="button" class="study-reader-tool-btn study-reader-mobile-only" data-reader-mobile="colors"><i class="fa-solid fa-palette"></i> Màu</button>
+                  <div id="study-reader-color-palette" class="study-reader-color-palette hidden sr-palette" role="group" aria-label="Chọn màu bút và highlight">
+                    <button type="button" class="swatch-btn active" data-annotation-color="#2563eb" aria-label="Xanh FTECA" title="Xanh FTECA" style="background:#2563eb"></button>
+                    <button type="button" class="swatch-btn" data-annotation-color="#0ea5e9" aria-label="Xanh trời" title="Xanh trời" style="background:#0ea5e9"></button>
+                    <button type="button" class="swatch-btn" data-annotation-color="#10b981" aria-label="Xanh lá" title="Xanh lá" style="background:#10b981"></button>
+                    <button type="button" class="swatch-btn" data-annotation-color="#eab308" aria-label="Vàng" title="Vàng" style="background:#eab308"></button>
+                    <button type="button" class="swatch-btn" data-annotation-color="#f97316" aria-label="Cam" title="Cam" style="background:#f97316"></button>
+                    <button type="button" class="swatch-btn" data-annotation-color="#ef4444" aria-label="Đỏ" title="Đỏ" style="background:#ef4444"></button>
+                  </div>
+                </div>
+                <article id="study-reader-content" class="study-reader-content" tabindex="-1"></article>
+                <footer class="study-reader-document-footer" aria-label="Trạng thái tài liệu"><span><i class="fa-solid fa-circle-check"></i> Học cùng tiến độ · Cố gắng lên nhé!</span><div class="study-reader-footer-progress"><i></i></div></footer>
+                <nav class="study-reader-lesson-nav" aria-label="Điều hướng bài học"><button type="button" class="study-reader-lesson-nav-btn is-prev" id="study-reader-prev-lesson"><i class="fa-solid fa-arrow-left"></i> Bài trước</button><span class="study-reader-lesson-nav-count" id="study-reader-lesson-counter">1 / 1</span><button type="button" class="study-reader-lesson-nav-btn is-next" id="study-reader-next-lesson">Bài tiếp <i class="fa-solid fa-arrow-right"></i></button></nav>
+              </main>
+              <aside id="study-reader-right-panel" class="study-reader-right-panel" aria-label="Ghi chú bài giảng">
+                <button type="button" class="sr-panel-close study-reader-desktop-only" id="study-reader-panel-close" aria-label="Đóng bảng ghi chú"><i class="fa-solid fa-xmark"></i></button>
+                <div class="sr-panel-head study-reader-desktop-only"><div><span>Ghi chú của bạn</span><b id="study-reader-note-count">0 ghi chú</b></div><small>Tự động lưu trên thiết bị này</small></div>
+                <section id="study-reader-note" class="study-reader-note-paper">
+                  <div class="study-reader-panel-title"><span><i class="fa-solid fa-note-sticky"></i> Ghi chú chung</span><small id="study-reader-note-status">Chưa lưu</small></div>
+                  <textarea id="study-reader-note-input" placeholder="Ghi chú nhanh cho cả bài…"></textarea>
+                </section>
+                <section class="sr-notes-anchored" aria-label="Ghi chú theo đoạn">
+                  <div class="sr-notes-anchored-head"><span><i class="fa-solid fa-highlighter"></i> Ghi chú theo đoạn</span><small>Bôi đen đoạn văn trong bài để thêm</small></div>
+                  <div id="study-reader-notes-list" class="sr-notes-list"></div>
+                </section>
+              </aside>
+            </div>
+            <div id="study-reader-selection-bar" class="sr-sel-bar study-reader-desktop-only" hidden role="toolbar" aria-label="Thao tác với đoạn đang chọn">
+              <button type="button" data-sel-action="note"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> Ghi chú</button>
+              <button type="button" data-sel-action="highlight"><i class="fa-solid fa-highlighter" aria-hidden="true"></i> Highlight</button>
             </div>
           </div>
         </section>
-
 
         <!-- ══════ PAGE: KHÔNG GIAN HỌC TẬP ══════ -->
         <section id="page-study-space" class="page-container hidden">
@@ -3635,22 +3733,66 @@
   <!-- ═══════════════ TOAST ═══════════════ -->
   <div id="toast-container" aria-live="polite" aria-label="Thông báo"></div>
 
-  <!-- ═══════════════ CERA CHATBOT ═══════════════ -->
-  <button id="cera-fab" class="cera-fab" title="Trợ lý FTECA 24" aria-label="Mở trợ lý FTECA 24">
-    <span class="cera-fab-icon"><img src="chatbot.webp" alt="FTECA 24" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></span>
+<!-- ═══════════════ CERA CHATBOT ═══════════════ -->
+  <button id="cera-fab" class="cera-fab" title="Trợ lý FTECA 24" aria-label="Mở trợ lý FTECA 24" aria-haspopup="dialog" aria-expanded="false">
+    <span class="cera-fab-icon cera-mascot" id="cera-mascot" aria-hidden="true">
+      <span class="cera-mascot-layer cera-mascot-dirs"></span>
+      <span class="cera-mascot-layer cera-mascot-react"></span>
+      <span class="cera-mascot-layer cera-mascot-typing" id="cera-fab-typing"></span>
+      <span class="cera-mascot-layer cera-mascot-nav" id="cera-fab-nav"></span>
+    </span>
     <span class="cera-fab-badge" id="cera-badge" style="display:none">1</span>
   </button>
+
+  <!-- Thẻ chào mừng CERA: card + mascot lớn -->
+  <div id="cera-welcome" class="cera-welcome" role="dialog" aria-label="AI Trợ Lý FTECA" aria-hidden="true">
+    <div class="cera-welcome-card">
+      <div class="cera-welcome-head">
+        <div class="cera-welcome-title">CERA AI</div>
+        <div class="cera-welcome-actions">
+          <button type="button" class="cera-welcome-icon-btn" onclick="openCeraChatWithMenu()" title="Tùy chọn" aria-label="Tùy chọn">
+            <i class="fa-solid fa-ellipsis"></i>
+          </button>
+          <button type="button" class="cera-welcome-icon-btn" onclick="dismissCeraWelcomeCard()" title="Đóng thông báo" aria-label="Đóng thông báo">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <h2 class="cera-welcome-greeting">Chào bạn! Mình có thể giúp gì hôm nay?</h2>
+      <button type="button" class="cera-welcome-cta" onclick="openCeraChatPanel()">
+        <span class="cera-welcome-cta-icon" aria-hidden="true"><i class="fa-solid fa-comment-dots"></i></span>
+        <span class="cera-welcome-cta-label">Tám liền nha!</span>
+        <i class="fa-solid fa-arrow-right cera-welcome-cta-arrow" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="cera-welcome-mascot" role="button" tabindex="0" aria-label="Mở hoặc đóng trò chuyện CERA">
+      <span class="cera-welcome-glow"></span>
+      <span class="cera-welcome-halo"></span>
+      <span class="cera-welcome-bars cera-welcome-bars-left"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="cera-welcome-bars cera-welcome-bars-right"><i></i><i></i><i></i><i></i><i></i></span>
+      <div class="cera-welcome-sprite cera-mascot" id="cera-welcome-sprite">
+        <span class="cera-mascot-layer cera-mascot-dirs"></span>
+        <span class="cera-mascot-layer cera-mascot-react"></span>
+        <span class="cera-mascot-layer cera-drag-layer"></span>
+        <span class="cera-mascot-layer cera-mascot-typing" id="cera-welcome-typing"></span>
+        <span class="cera-mascot-layer cera-mascot-nav" id="cera-welcome-nav"></span>
+      </div>
+      <span class="cera-drag-wind" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+  </div>
 
   <div id="cera-panel" class="cera-panel" role="dialog" aria-label="Trợ lý FTECA 24" aria-hidden="true">
 
     <!-- Header gọn gàng: Avatar | Tên + Status | Nút 3-Gạch & Đóng -->
     <div class="cera-header">
       <div class="cera-header-info">
-        <div class="cera-avatar">
-          <img src="chatbot.webp" alt="FTECA 24" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+        <div class="cera-avatar" id="cera-header-avatar">
+          <span class="cera-mascot-badge" role="img" aria-label="FTECA 24"></span>
+          <span class="cera-header-typing" id="cera-header-typing" aria-hidden="true"></span>
+          <span class="cera-header-nav" id="cera-header-nav" aria-hidden="true"></span>
         </div>
         <div>
-          <div class="cera-name">FTECA</div>
+          <div class="cera-name">CERA AI</div>
           <div class="cera-status" id="cera-status-text">
             <span class="cera-dot"></span>Sẵn sàng hỗ trợ
           </div>
@@ -3678,6 +3820,11 @@
               <i class="fa-solid fa-expand" id="cera-expand-icon"></i>
               <span id="cera-expand-text">Toàn màn hình</span>
             </button>
+            <div class="cera-menu-divider"></div>
+            <button class="cera-menu-item" id="cera-sound-toggle" type="button" onclick="toggleCeraSound(); hideCeraMenu();" aria-pressed="true">
+              <i class="fa-solid fa-volume-high" id="cera-sound-icon"></i>
+              <span id="cera-sound-text">Âm báo: Bật</span>
+            </button>
             <button class="cera-menu-item danger" onclick="clearCeraChat(); hideCeraMenu();">
               <i class="fa-solid fa-trash-can"></i>
               <span>Xóa lịch sử chat</span>
@@ -3695,9 +3842,7 @@
     <!-- Messages -->
     <div class="cera-messages" id="cera-messages">
       <div class="cera-msg cera-msg-bot">
-        <div class="cera-msg-avatar">
-          <img src="chatbot.webp" alt="FTECA" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
-        </div>
+        <div class="cera-msg-avatar"><span class="cera-mascot-badge" role="img" aria-label="FTECA"></span></div>
         <div class="cera-msg-bubble">
           <p>Hế lô cậu! Tớ là <strong>FTECA</strong> — bạn đồng hành Ngành Công nghệ Thực phẩm đây! ✨ Cần tám chuyện hay hỏi bài gì cứ nhắn tớ nha~ 🪷</p>
 
@@ -3719,10 +3864,17 @@
       </button>
     </div>
 
+    <div class="cera-chat-character" aria-hidden="true">
+      <span class="cera-chat-character-halo"></span>
+      <span class="cera-chat-character-wave cera-chat-character-wave-left"></span>
+      <span class="cera-chat-character-wave cera-chat-character-wave-right"></span>
+      <span class="cera-chat-character-image cera-mascot-badge"></span>
+    </div>
+
     <!-- Input area -->
     <div class="cera-input-wrap">
       <label for="cera-file-input" class="cera-img-btn" title="Đính kèm ảnh bài tập">
-        <i class="fa-solid fa-camera"></i>
+        <i class="fa-solid fa-plus"></i>
         <input type="file" id="cera-file-input" accept="image/png,image/jpeg,image/gif,image/webp,image/avif" style="display:none;" onchange="handleCeraImageUpload(event)">
       </label>
       <textarea
@@ -3735,7 +3887,7 @@
         aria-label="Nhập tin nhắn cho FTECA"
       ></textarea>
       <button id="cera-send-btn" class="cera-send-btn" onclick="ceraSend()" title="Gửi (Enter)" aria-label="Gửi">
-        <i class="fa-solid fa-paper-plane"></i>
+        <i class="fa-solid fa-arrow-up"></i>
       </button>
     </div>
 
@@ -4074,6 +4226,8 @@
 
   <script src="assets/lottie_light.min.js" defer></script>
   <script src="mobile-home.js?v=mh18" defer></script>
-  <script type="module" src="app.js?v=20261222-examchat"></script>
+  <script src="modules/ceraTypingMacro.js?v=20261225-typing1"></script>
+  <script type="module" src="app.js?v=20270104-desktop-cera"></script>
+  <script type="module" src="modules/ontapNightEffects.js?v=4"></script>
 </body>
 </html>

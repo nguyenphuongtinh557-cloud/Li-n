@@ -1,0 +1,185 @@
+/* Desktop reading layout */
+@media (min-width: 1081px) {
+  .app-layout.study-reader-active #page-study-reader .study-reader-frame {
+    display: flex !important; flex-direction: column; height: 100dvh !important;
+    min-height: 0 !important; overflow: hidden !important;
+  }
+  #page-study-reader .study-reader-header {
+    height: 64px !important; min-height: 64px; flex: 0 0 64px;
+    position: sticky !important; top: 0; z-index: 70;
+    padding: 0 24px !important;
+  }
+  #page-study-reader .study-reader-grid {
+    display: grid !important; grid-template-columns: 300px minmax(0, 1fr) !important;
+    flex: 1 1 0; min-height: 0 !important; align-items: stretch !important;
+    gap: 0 !important; padding: 12px 76px 12px 16px !important;
+    width: 100% !important; max-width: none !important; margin: 0 !important;
+    box-sizing: border-box; overflow: hidden;
+  }
+  #page-study-reader .study-reader-toc {
+    position: relative !important; inset: auto !important; width: auto !important;
+    height: 100% !important; max-height: none !important; min-height: 0;
+    padding: 20px 14px !important; overflow: hidden !important;
+    border: 1px solid #dce6f7 !important; border-right: 0 !important;
+    border-radius: 18px 0 0 18px !important; background: #f8faff !important;
+  }
+  #page-study-reader .sr-toc-label span {
+    font-size: 20px !important; text-transform: none !important; letter-spacing: 0 !important;
+  }
+  #page-study-reader .study-reader-toc-list { min-height: 0; overflow-y: auto !important; }
+  #page-study-reader .study-reader-toc-chapter {
+    text-transform: none !important; letter-spacing: 0 !important; font-size: 15px !important;
+    color: #173664 !important; padding: 10px 8px !important;
+  }
+  #page-study-reader .study-reader-toc-list button {
+    font-size: 14px !important; border-radius: 10px !important; box-shadow: none !important;
+  }
+  #page-study-reader .study-reader-toc-list button.is-outline { font-size: 13px !important; }
+  #page-study-reader .study-reader-toc-list button.active {
+    background: #e5eeff !important; color: #174cb7 !important;
+    box-shadow: inset 3px 0 #2563eb !important;
+  }
+  #page-study-reader .study-reader-main {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) auto !important;
+    height: 100% !important; min-height: 0 !important; min-width: 0;
+    position: relative; border: 1px solid #dce6f7 !important;
+    border-radius: 0 18px 18px 0 !important; background: #fff !important;
+    overflow: hidden !important;
+  }
+  #page-study-reader .study-reader-content {
+    grid-column: 1 !important; grid-row: 1 !important; min-height: 0 !important;
+    overflow: auto !important; overscroll-behavior: contain;
+    padding: 0 !important; border-radius: 0 !important;
+  }
+  #page-study-reader .study-reader-document-head,
+  #page-study-reader .study-reader-content .student-reader-body {
+    padding-left: clamp(24px, 3vw, 56px) !important;
+    padding-right: clamp(24px, 3vw, 56px) !important;
+  }
+  #page-study-reader .study-reader-content .review-lesson-document {
+    width: 100% !important; max-width: none !important; margin: 0 !important;
+    padding: 0 !important; box-sizing: border-box;
+  }
+  #page-study-reader .study-reader-content .review-lesson-document h1,
+  #page-study-reader .study-reader-content .review-lesson-document h2,
+  #page-study-reader .study-reader-content .review-lesson-document h3 {
+    text-align: left !important;
+  }
+  #page-study-reader .study-reader-document-head { padding-top: 20px !important; }
+  #page-study-reader .sr-doc-top { justify-content: flex-start !important; padding: 0 !important; gap: 12px; flex-wrap: wrap; }
+  #page-study-reader .sr-doc-pill { margin-left: auto !important; }
+  #page-study-reader .study-reader-lesson-complete {
+    position: static !important; margin: 0 !important; flex: 0 0 auto;
+  }
+  #page-study-reader h1.study-reader-doc-title {
+    font-size: clamp(26px, 2.5vw, 38px) !important; line-height: 1.22 !important;
+    overflow-wrap: anywhere;
+  }
+  #page-study-reader .study-reader-content .student-reader-body {
+    max-width: 1120px !important; width: 100% !important; margin: 0 !important;
+    box-sizing: border-box; font-size: 17px !important;
+  }
+  #page-study-reader h1.study-reader-doc-title {
+    max-width: 1000px !important; font-size: clamp(30px, 2.6vw, 44px) !important;
+  }
+  #page-study-reader .study-reader-lesson-nav {
+    grid-column: 1 !important; grid-row: 2 !important; position: static !important;
+    padding: 12px clamp(24px, 3vw, 56px) !important; background: #fff !important;
+    border-top: 1px solid #dce6f7 !important;
+  }
+  #page-study-reader .study-reader-toolbar {
+    position: fixed !important; top: 28vh !important; right: 14px !important;
+    margin: 0 !important; padding: 6px !important; z-index: 40;
+    border-radius: 18px !important; background: #f8faff !important;
+  }
+  #page-study-reader .study-reader-toolbar button.study-reader-tool-btn {
+    width: 44px; min-width: 44px; height: 44px; font-size: 0 !important;
+  }
+  #page-study-reader .study-reader-toolbar .sr-tool-label { display: none !important; }
+  #page-study-reader.focus-mode .study-reader-grid { grid-template-columns: minmax(0, 1fr) !important; max-width: 1000px !important; }
+  #page-study-reader.focus-mode .study-reader-main { border-radius: 18px !important; }
+  [data-theme="dark"] #page-study-reader .study-reader-main,
+  [data-theme="dark"] #page-study-reader .study-reader-toc,
+  [data-theme="dark"] #page-study-reader .study-reader-lesson-nav,
+  [data-theme="dark"] #page-study-reader .study-reader-toolbar {
+    background: #101c31 !important; border-color: #26385a !important;
+  }
+}
+
+/* Reader accents follow the FTECA blue palette. */
+#page-study-reader {
+  --reader-accent: #124ea3;
+  --reader-tint: #e7effb;
+  --reader-line: #c9dbf3;
+}
+#page-study-reader .study-reader-resource-link,
+#page-study-reader .study-reader-lesson-nav-btn.is-next,
+#page-study-reader .study-reader-complete-btn.is-done {
+  background: var(--reader-accent) !important; color: #fff !important;
+  border-color: var(--reader-accent) !important;
+}
+#page-study-reader .study-reader-resource-link:hover,
+#page-study-reader .study-reader-lesson-nav-btn.is-next:hover {
+  background: #0e4088 !important;
+}
+#page-study-reader .study-reader-toc-list button.active,
+#page-study-reader .study-reader-toc-list button.is-active {
+  color: var(--reader-accent) !important; background: var(--reader-tint) !important;
+  box-shadow: inset 3px 0 var(--reader-accent) !important;
+}
+#page-study-reader .study-reader-toc-chapter.has-active,
+#page-study-reader .sr-doc-pill,
+#page-study-reader .sr-doc-chip span,
+#page-study-reader .study-reader-toolbar .study-reader-tool-btn > i {
+  color: var(--reader-accent) !important;
+}
+#page-study-reader .sr-doc-pill,
+#page-study-reader .sr-doc-chip span {
+  background: var(--reader-tint) !important; box-shadow: none !important;
+}
+#page-study-reader .study-reader-toolbar .study-reader-tool-btn.active > i {
+  background: var(--reader-accent) !important; color: #fff !important;
+}
+#page-study-reader .sr-doc-meta i {
+  background: var(--reader-accent) !important; box-shadow: 0 0 0 3px var(--reader-tint) !important;
+}
+#page-study-reader .study-reader-lesson-nav-count,
+#page-study-reader .sr-toc-label b {
+  color: var(--reader-accent) !important; background: var(--reader-tint) !important;
+}
+#page-study-reader .study-reader-resource-link i {
+  color: #fff !important;
+}
+#page-study-reader .study-reader-toc,
+#page-study-reader .study-reader-toc-list,
+#page-study-reader #study-reader-content,
+#page-study-reader .study-reader-right-panel {
+  scrollbar-color: var(--reader-line) transparent !important;
+}
+#page-study-reader .study-reader-toc::-webkit-scrollbar-thumb,
+#page-study-reader .study-reader-toc-list::-webkit-scrollbar-thumb,
+#page-study-reader #study-reader-content::-webkit-scrollbar-thumb,
+#page-study-reader .study-reader-right-panel::-webkit-scrollbar-thumb {
+  background: var(--reader-line) !important;
+  border-radius: 99px;
+}
+#page-study-reader .study-reader-footer-progress i,
+#page-study-reader .study-reader-progress-track i {
+  background: var(--reader-accent) !important;
+}
+#page-study-reader .study-reader-share-actions button {
+  color: var(--reader-accent) !important; background: var(--reader-tint) !important; border-color: var(--reader-line) !important;
+}
+[data-theme="dark"] #page-study-reader .study-reader-toc,
+[data-theme="dark"] #page-study-reader .study-reader-toc-list,
+[data-theme="dark"] #page-study-reader #study-reader-content,
+[data-theme="dark"] #page-study-reader .study-reader-right-panel {
+  scrollbar-color: #355b91 transparent !important;
+}
+[data-theme="dark"] #page-study-reader .study-reader-toc::-webkit-scrollbar-thumb,
+[data-theme="dark"] #page-study-reader .study-reader-toc-list::-webkit-scrollbar-thumb,
+[data-theme="dark"] #page-study-reader #study-reader-content::-webkit-scrollbar-thumb,
+[data-theme="dark"] #page-study-reader .study-reader-right-panel::-webkit-scrollbar-thumb {
+  background: #355b91 !important;
+}

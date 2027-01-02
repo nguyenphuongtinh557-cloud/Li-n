@@ -1,0 +1,48 @@
+/* Shared subject search accents */
+.search-bar-container {
+  --primary: #124ea3;
+  --primary-hover: #0e4088;
+  --primary-light: #e7effb;
+  --primary-glow: rgba(18, 78, 163, .20);
+  --border-focus: #124ea3;
+}
+.search-bar-container .subject-search-input:focus,
+.search-bar-container:has(#search-results-dropdown:not(.hidden)) .subject-search-input {
+  border-color: #124ea3 !important;
+}
+.search-bar-container .search-results-dropdown { border-color: #124ea3 !important; }
+.search-bar-container .search-result-item:hover,
+.search-bar-container .search-result-item:focus-visible,
+.search-bar-container .search-result-item.active {
+  background: #edf3fc !important;
+  border-color: #c9dbf3 !important;
+}
+.search-bar-container .search-result-item:hover .search-recent-clock,
+.search-bar-container .search-result-item:focus-visible .search-recent-clock,
+.search-bar-container .search-recent-thumb,
+.search-bar-container .search-item-code,
+.search-bar-container .search-count-badge {
+  color: #124ea3 !important; background: #e7effb !important; border-color: #c9dbf3 !important;
+}
+.search-bar-container .search-result-item:hover .search-recent-chevron,
+.search-bar-container .search-result-item:hover .search-item-right i,
+.search-bar-container .search-icon,
+.search-bar-container .search-recent-all { color: #124ea3 !important; }
+.search-bar-container .search-recent-dot {
+  background: #124ea3 !important; box-shadow: 0 0 0 3px rgba(18, 78, 163, .16) !important;
+}
+[data-theme="dark"] .search-bar-container .search-result-item:hover,
+[data-theme="dark"] .search-bar-container .search-result-item:focus-visible,
+[data-theme="dark"] .search-bar-container .search-result-item.active {
+  background: #1b3454 !important; border-color: #375c89 !important;
+}
+[data-theme="dark"] .search-bar-container .search-recent-thumb,
+[data-theme="dark"] .search-bar-container .search-result-item:hover .search-recent-clock,
+[data-theme="dark"] .search-bar-container .search-item-code,
+[data-theme="dark"] .search-bar-container .search-count-badge {
+  color: #a7c9f6 !important; background: #203653 !important; border-color: #375476 !important;
+}
+[data-theme="dark"] .search-bar-container .search-icon,
+[data-theme="dark"] .search-bar-container .search-result-item:hover .search-recent-chevron,
+[data-theme="dark"] .search-bar-container .search-result-item:hover .search-item-right i,
+[data-theme="dark"] .search-bar-container .search-recent-all { color: #a7c9f6 !important; }

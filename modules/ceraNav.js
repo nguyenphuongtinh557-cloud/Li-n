@@ -7,8 +7,11 @@
  */
 
 import { DB } from './db.js';
+import { isValidPracticeQuestion } from './ceraChapterPractice.js';
+
+let lastArticleIds = [];
 import { getAllSubjects } from './subjects.js?v=20261110-ft4498';
-import { mentionedSubjects, recallCeraSubject, rememberCeraSubject, refersToPreviousSubject, getCeraUserProfile } from './ceraContext.js?v=20261113-allkb3';
+import { mentionedSubjects, recallCeraSubject, rememberCeraSubject, refersToPreviousSubject, getCeraUserProfile } from './ceraContext.js?v=20261225-learn4';
 
 const CUES = /(mở|xem|đưa (tôi|mình|em)|dẫn (tôi|mình|em)|đi đến|đi tới|đến trang|chuyển (sang|đến|qua)|vào trang|tới trang|tôi muốn|mình muốn|em muốn|cho (tôi|mình|em) (xem|đến|xin|hỏi)|xem trang|quay (lại|về)|thi thử|thi môn|làm bài thi|vào thi|đi thi|thông tin liên hệ|liên hệ (tác giả|admin|anh Phúc)|liên lạc|nâng cấp tài khoản|gói (vip|cao cấp|premium)|(?:tải|lấy|xin|download)\s+(?:tài liệu|file|drive|tài nguyên)|link drive|tải xuống)/i;
 
@@ -19,11 +22,17 @@ const FILLER = new Set([
 ]);
 
 function plain(value) {
-  return String(value ?? '')
+  const text = String(value ?? '')
     .replace(/<[^>]*>/g, ' ')
     .replace(/&nbsp;/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+  if (typeof document !== 'undefined' && text.includes('&')) {
+    const decoder = document.createElement('textarea');
+    decoder.innerHTML = text;
+    return decoder.value;
+  }
+  return text;
 }
 
 function norm(value) {
@@ -150,7 +159,83 @@ export function rememberSubjectMentions(query) {
 export function planCeraNavigation(query) {
   const raw = String(query || '').trim();
   if (!raw || raw.length > 220) return null;
-  if (!CUES.test(raw)) return null;
+  const normalizedRaw = norm(raw);
+  if (/\b(?:mo|vao|den|di den|chuyen den)\s+(?:trang\s+)?lien he ho tro\b/.test(normalizedRaw)) {
+    return { kind: 'page', page: 'upgrade', reply: 'Đã mở trang **Liên hệ hỗ trợ** nhé.' };
+  }
+  if (/\b(?:mo|vao)\s+mon\s+(?:ma\s+)?\d+\b/.test(normalizedRaw)) {
+    return { kind: 'reply', reply: 'Cậu gửi đầy đủ mã môn, ví dụ **FT4458**, để tớ mở đúng môn nhé.' };
+  }
+  if (/\b(?:mo|bat|chuyen|doi|sang|dung)\b/.test(normalizedRaw) && /\b(?:che do toi|giao dien toi|chu de toi|dark mode)\b/.test(normalizedRaw)) {
+    return { kind: 'theme', theme: 'dark', reply: 'Đã chuyển sang chế độ tối nhé.' };
+  }
+  if (/\b(?:mo|chuyen|bat|doi|sang|dung)\b/.test(normalizedRaw) && /\b(?:che do sang|giao dien sang|chu de sang|light mode)\b/.test(normalizedRaw)) {
+    return { kind: 'theme', theme: 'light', reply: 'Đã chuyển sang chế độ sáng nhé.' };
+  }
+  if (/\bfteca team\b/.test(normalizedRaw) && /\b(?:ra mat|ra mat chua|lich|khi nao|trang thai)\b/.test(normalizedRaw)) {
+    return { kind: 'reply', reply: '**FTECA Team** hiện được đánh dấu “Sắp ra” trên thanh bên. Tớ chưa có lịch ra mắt chính thức để xác nhận.' };
+  }
+  if (lastArticleIds.length && /\b(?:no noi ve gi|bai (?:nay|do) noi ve gi|noi dung (?:la gi|the nao)|tom tat (?:bai|no))\b/.test(normalizedRaw)) {
+    const articles = DB.getArticles().filter(item => lastArticleIds.includes(item.id));
+    if (articles.length === 1) {
+      const article = articles[0];
+      const content = plain(article.content || article.excerpt || article.description || '');
+      return { kind: 'reply', reply: `**${plain(article.title)}**\n\n${content ? content.slice(0, 12000) : 'Bài này chưa có nội dung chi tiết.'}`, formulate: Boolean(content), summarize: true };
+    }
+    if (articles.length > 1) return { kind: 'reply', reply: `Cậu muốn xem bài nào?\n\n${articles.map(item => `• ${plain(item.title)}`).join('\n')}` };
+  }
+  // Trả lời số liệu hệ thống ngay từ nguồn đang dùng trên giao diện.
+  const asksCount = /\b(?:bao nhieu|bao nhiu|so luong|may)\b/.test(normalizedRaw);
+  if (asksCount && /\b(?:thu|thong bao)\b/.test(normalizedRaw) && /\b(?:da doc|doc roi)\b/.test(normalizedRaw) && !/\bchua doc\b/.test(normalizedRaw)) {
+    const user = window.NavController?.currentUser || { email: 'guest', role: 'NEWBIE' };
+    const read = DB.getNotificationReadState(String(user.email || user.id || 'guest').trim().toLowerCase());
+    const count = DB.getVisibleAnnouncements(user).filter(item => read[item.id]).length;
+    return { kind: 'reply', reply: `Cậu đã đọc **${count} thông báo** trong danh sách hiện tại.` };
+  }
+  if (asksCount && /\b(?:thu|thong bao)\b/.test(normalizedRaw) && /\bchua doc\b/.test(normalizedRaw)) {
+    const user = window.NavController?.currentUser || { email: 'guest', role: 'NEWBIE' };
+    const key = String(user.email || user.id || 'guest').trim().toLowerCase();
+    const read = DB.getNotificationReadState(key);
+    const count = DB.getVisibleAnnouncements(user).filter(item => !read[item.id]).length;
+    return { kind: 'reply', reply: `Cậu có **${count} thông báo chưa đọc** trong danh sách hiện tại.` };
+  }
+  if (asksCount && /\bmon\b/.test(normalizedRaw) && /\b(?:trac nghiem|cau hoi)\b/.test(normalizedRaw)) {
+    const bank = DB.getBank();
+    const grouped = new Map();
+    for (const question of bank) {
+      if (!isValidPracticeQuestion(question)) continue;
+      const id = question.subjectId || 'FT4468';
+      grouped.set(id, (grouped.get(id) || 0) + 1);
+    }
+    const rows = getAllSubjects().filter(subject => grouped.has(subject.id));
+    return { kind: 'reply', reply: `Hiện ngân hàng có trắc nghiệm của **${rows.length} môn**.\n\n${rows.map(subject => `• **${subjectLabel(subject)}** — ${grouped.get(subject.id)} câu`).join('\n') || 'Chưa có câu hỏi phù hợp.'}` };
+  }
+  if (asksCount && /\b(?:bai bao|bai viet|tin tuc)\b/.test(normalizedRaw)) {
+    const code = raw.match(/\b[A-Z]{2,5}\d{3,5}\b/i)?.[0];
+    const subject = code ? mentionedSubjects(raw).find(item => String(item.code || item.id).toLowerCase() === code.toLowerCase()) : null;
+    if (code && !subject) return { kind: 'reply', reply: `Tớ chưa tìm thấy môn **${code.toUpperCase()}**.` };
+    const articles = DB.getArticles().filter(item => !subject || item.subjectId === subject.id);
+    lastArticleIds = articles.map(item => item.id).filter(Boolean);
+    return { kind: 'reply', reply: `Hiện có **${articles.length} bài báo**${subject ? ` của **${subjectLabel(subject)}**` : ' trong mục Đọc báo & Tin tức'}.` };
+  }
+  // Câu hỏi về mục lục cần trả lời từ dữ liệu môn, kể cả khi không có động từ mở.
+  if (/\b(?:muc luc|danh sach chuong|gom nhung chuong|co nhung chuong)\b/.test(normalizedRaw)
+    && !/\b(?:mo|vao|chuyen|di den|toi trang)\b/.test(normalizedRaw)) {
+    const mentioned = mentionedSubjects(raw);
+    const code = raw.match(/\b[A-Z]{2,5}\d{3,5}\b/i)?.[0];
+    const subject = code
+      ? mentioned.find(item => String(item.code || item.id).toLowerCase() === code.toLowerCase())
+      : mentioned[0] || recallCeraSubject();
+    if (!subject) return { kind: 'reply', reply: 'Cậu cho tớ mã hoặc tên môn để xem mục lục nhé.' };
+    const details = DB.getSubjectDetails(subject.id) || {};
+    const chapters = details.status === 'published' && Array.isArray(details.chapters) ? details.chapters : [];
+    if (!chapters.length) return { kind: 'reply', reply: `Tớ chưa thấy mục lục đã xuất bản của **${subjectLabel(subject)}**.` };
+    const lines = chapters.map((chapter, index) => `${index + 1}. ${plain(chapter.title) || `Chương ${index + 1}`}`);
+    return { kind: 'reply', reply: `Mục lục **${subjectLabel(subject)}** gồm ${chapters.length} chương.\n\n${lines.join('\n')}\n\nCậu có thể nhắn “mở chương 3 ${subject.code}” để đọc nhé.` };
+  }
+  const plainChapterCommand = /\b(?:mo|xem|vao|doc|toi|chuyen|den)\b/.test(normalizedRaw)
+    && /\b(?:chuong|chapter)\s*(?:so\s*|#\s*)?\d+\b/.test(normalizedRaw);
+  if (!CUES.test(raw) && !plainChapterCommand) return null;
   // Câu dài chỉ được hiểu là lệnh khi có động từ điều hướng rõ ràng,
   // tránh cướp mất câu hỏi kiểu "tôi xem bài giảng rồi nhưng vẫn chưa hiểu…".
   const strongCue = /(mở|tôi muốn|mình muốn|em muốn|thi thử|thi môn|làm bài thi|vào thi|đi thi|đi đến|đi tới|chuyển (sang|đến|qua)|đưa (tôi|mình|em)|dẫn (tôi|mình|em)|vào trang|tới trang|quay (lại|về)|tải (tài liệu|file|drive)|link drive)/i;
@@ -167,6 +252,37 @@ export function planCeraNavigation(query) {
   // CERA vừa mở hoặc vừa được nhắc, không đoán theo môn đang chọn cũ.
   const subjects = explicitSubjects.length ? explicitSubjects : (remembered ? [remembered] : []);
   const subject = subjects[0];
+
+  // Lệnh mở chương phải được xử lý trước nhánh tìm tài liệu theo tiêu đề.
+  const chapterMatch = q.match(/\b(?:chuong|chapter)\s*(?:so\s*|#\s*)?(\d+)\b/);
+  if (chapterMatch && /\b(?:mo|xem|vao|doc|toi|chuyen|den)\b/.test(q)) {
+    const requestedCode = raw.match(/\b[A-Z]{2,5}\d{3,5}\b/i)?.[0];
+    if (requestedCode && !explicitSubjects.some(item => String(item.code || item.id).toLowerCase() === requestedCode.toLowerCase())) {
+      return { kind: 'reply', reply: `Tớ chưa tìm thấy môn **${requestedCode.toUpperCase()}**. Cậu kiểm tra lại mã môn nhé.` };
+    }
+    if (!subject) return { kind: 'reply', reply: 'Cậu cho tớ mã hoặc tên môn để mở đúng chương nhé.' };
+    const number = Number(chapterMatch[1]);
+    const details = DB.getSubjectDetails(subject.id) || {};
+    const chapters = details.status === 'published' && Array.isArray(details.chapters) ? details.chapters : [];
+    const numbered = chapters.filter(chapter => {
+      const titleNumber = norm(chapter?.title).match(/^(?:chuong|chapter)\s*(\d+)\b/);
+      return titleNumber && Number(titleNumber[1]) === number;
+    });
+    // Với chương không đánh số trong tên, dùng thứ tự mục lục như trên giao diện.
+    const indexed = chapters[number - 1];
+    const chapter = numbered.length === 1 ? numbered[0] : numbered.length ? null : indexed && !/^(?:chuong|chapter)\s*\d+\b/.test(norm(indexed.title)) ? indexed : null;
+    if (!chapter) return { kind: 'reply', reply: `Tớ chưa tìm thấy chương ${number} đã xuất bản của **${subjectLabel(subject)}**.` };
+    const chapterId = chapter.id || `c_${chapters.indexOf(chapter)}`;
+    const lesson = (chapter.lessons || []).find(item => item?.id && item.status !== 'draft');
+    if (lesson) {
+      return {
+        kind: 'reader',
+        context: { subjectId: subject.id, chapterId, lessonId: lesson.id, returnPage: 'subject-detail' },
+        reply: `Đã mở **${plain(chapter.title)}** của **${subjectLabel(subject)}** trong trình đọc nhé.`
+      };
+    }
+    return { kind: 'chapter', subjectId: subject.id, chapterId, reply: `**${plain(chapter.title)}** chưa có bài đọc. Tớ đã mở chương trong mục lục nhé.` };
+  }
 
   if (/(thi thu|thi mon|lam bai thi|vao thi|di thi|lam de)/.test(q)) {
     if (subject) {
@@ -419,8 +535,8 @@ export function planCeraNavigation(query) {
       kind: 'page',
       page: 'upgrade',
       reply: pick([
-        'Trang **Nâng cấp tài khoản** mở rồi — có Facebook và Zalo để nhắn trực tiếp cho anh Phúc nhé!',
-        'Thông tin liên hệ nằm trong **Nâng cấp tài khoản** đó, cậu vào chọn Facebook hoặc Zalo là nhắn được ngay!'
+        'Trang **Liên hệ hỗ trợ** mở rồi — có Facebook và Zalo để nhắn trực tiếp cho anh Phúc nhé!',
+        'Thông tin liên hệ nằm trong **Liên hệ hỗ trợ** đó, cậu vào chọn Facebook hoặc Zalo là nhắn được ngay!'
       ])
     };
   }
@@ -461,6 +577,9 @@ export function runCeraNavigation(plan) {
   const nav = window.NavController;
   if (!nav) return plan.reply || '';
   switch (plan.kind) {
+    case 'theme':
+      if (document.documentElement.getAttribute('data-theme') !== plan.theme) window.toggleTheme?.();
+      return plan.reply;
     case 'reply':
       return plan.reply;
     case 'exam':
@@ -494,6 +613,14 @@ export function runCeraNavigation(plan) {
     case 'subject':
       nav.openSubjectDetail(plan.subjectId, 'study-space');
       return plan.reply;
+    case 'chapter': {
+      nav.openSubjectDetail(plan.subjectId, 'study-space');
+      const list = document.getElementById('lessons-' + plan.chapterId);
+      if (!list) return 'Tớ chưa mở được chương này trong mục lục.';
+      if (list.style.display === 'none') window.toggleSubjectSidebarChapter?.(plan.chapterId);
+      list.closest('.sd5-chapter')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return plan.reply;
+    }
     case 'article':
       nav.navigateToPage('about');
       window.setTimeout(() => window.ArticlesModule?.openDetail?.(plan.articleId), 180);

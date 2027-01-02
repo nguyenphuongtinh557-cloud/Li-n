@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 110">
+<defs><radialGradient id="glow"><stop stop-color="#fff2b5" stop-opacity=".95"/><stop offset=".22" stop-color="#ffd581" stop-opacity=".55"/><stop offset="1" stop-color="#ffad42" stop-opacity="0"/></radialGradient></defs>
+<path d="M40 110V40 M40 60 Q25 51 24 36 M40 60 Q55 51 56 36" fill="none" stroke="#354252" stroke-width="3"/>
+<g fill="url(#glow)"><circle cx="24" cy="35" r="22"/><circle cx="56" cy="35" r="22"/><circle cx="40" cy="22" r="25"/></g>
+<g fill="#ffe5a0"><circle cx="24" cy="35" r="5"/><circle cx="56" cy="35" r="5"/><circle cx="40" cy="22" r="6"/></g>
+<g fill="#fff8df"><circle cx="24" cy="34" r="2.5"/><circle cx="56" cy="34" r="2.5"/><circle cx="40" cy="21" r="3"/></g></svg>

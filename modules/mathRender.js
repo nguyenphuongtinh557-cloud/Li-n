@@ -14,6 +14,10 @@ const DELIMITERS = [
   { left: '$', right: '$', display: false }
 ];
 
+// Cho phép nơi gọi chọn bộ dấu phân cách phù hợp (vd. CERA không dùng dấu $ đơn
+// để tránh nhầm giá tiền với công thức).
+export const DEFAULT_DELIMITERS = DELIMITERS;
+
 const IGNORED_TAGS = ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'];
 
 let katexLoader = null;
@@ -79,14 +83,17 @@ export function ensureKatex() {
   return katexLoader;
 }
 
-export async function renderMathIn(element) {
+export async function renderMathIn(element, options = {}) {
   if (!element || typeof element.textContent !== 'string') return false;
   if (!containsMath(element.textContent)) return false;
+  const delimiters = Array.isArray(options.delimiters) && options.delimiters.length
+    ? options.delimiters
+    : DELIMITERS;
   try {
     await ensureKatex();
     if (typeof window.renderMathInElement !== 'function') return false;
     window.renderMathInElement(element, {
-      delimiters: DELIMITERS,
+      delimiters,
       ignoredTags: IGNORED_TAGS,
       throwOnError: false,
       strict: false

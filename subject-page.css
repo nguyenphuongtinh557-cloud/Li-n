@@ -854,14 +854,14 @@ body:has(#page-subject-detail:not(.hidden)),
   font-size: 12px; font-weight: 700;
 }
 .fv-chip i { color: #10b981; font-size: 11px; }
-.fv-chip-series { background: #e7f8ef; border-color: #cbe9da; color: #0b7a52; }
+.fv-chip-series { background: #e7f8ef; border-color: #cbe9da; color: #174f98; }
 
 .fv-desc { margin-top: 16px; padding: 22px 24px 20px; border: 1px solid #e3efe9; border-radius: 18px; background: #fbfdfc; }
 .fv-desc-title { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; color: #10231c; font-size: 17px; font-weight: 800; }
 .fv-desc-title i { color: #10b981; }
 .fv-desc-lead { margin: 0 0 4px; color: #51685e; font-size: 14px; line-height: 1.7; }
 .fv-desc-block { margin-top: 16px; }
-.fv-desc-block h4 { margin: 0 0 8px; color: #0b7a52; font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+.fv-desc-block h4 { margin: 0 0 8px; color: #174f98; font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
 .fv-desc-block ul { margin: 0; padding-left: 20px; }
 .fv-desc-block ul li { margin: 4px 0; color: #33463e; font-size: 14px; line-height: 1.65; }
 .fv-timeline { list-style: none; margin: 0; padding: 0 !important; }
@@ -887,7 +887,7 @@ body:has(#page-subject-detail:not(.hidden)),
 .fv-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; background: #0a2b26; }
 .fv-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fv-item-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.fv-item-copy strong { color: #0b7a52; font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+.fv-item-copy strong { color: #174f98; font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
 .fv-item-title { color: #10231c; font-size: 13px; font-weight: 800; line-height: 1.35; }
 .fv-item-meta { color: #8ba199; font-size: 11px; font-weight: 600; }
 
@@ -936,7 +936,7 @@ body:has(#page-subject-detail:not(.hidden)),
 .fw-back {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 9px 15px; border: 1px solid #b9e6d4; border-radius: 999px;
-  background: #effcf5; color: #0b7a52; font-size: 13px; font-weight: 800; cursor: pointer;
+  background: #effcf5; color: #174f98; font-size: 13px; font-weight: 800; cursor: pointer;
   transition: background 0.15s ease;
 }
 .fw-back:hover { background: #e2f8ec; }

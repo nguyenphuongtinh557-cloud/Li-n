@@ -5,12 +5,15 @@
 
 import { SUBJECTS_REGISTRY, getAllSubjects, getSubjectById, KNOWLEDGE_BLOCKS } from './subjects.js?v=20261110-ft4498';
 import { DB } from './db.js';
+import { getPersonalExamHistory } from './ceraOwnership.js';
 import { AuthModule, getActiveAdminEmails, getUserRole, hasPendingRedirect } from './auth.js?v=20261111-authotp1';
 import { ArticlesModule } from './articles.js?v=20261031-news1';
 import { getSecuritySettings, updateSecuritySetting, openPasscodeDialog, stopActiveMedia } from './security.js?v=20261104-security';
 import { getFtecaVideos, renderFtecaVideoPanel, renderFtecaWatch } from './ftecaVideos.js?v=20261202-ftecawatch8';
 
 const lazyStyles = new Map();
+const RECENT_SEARCH_STORAGE_KEY = 'fteca_recent_search_subjects_v1';
+const RECENT_SEARCH_LIMIT = 8;
 
 function ensureStylesheet(href) {
   if (document.querySelector(`link[data-lazy-style="${href}"]`)) return Promise.resolve();
@@ -70,10 +73,9 @@ const PAGE_PATHS = {
   'summary-study': '/tom-tat',
   'shared-quiz': '/de-thi',
   about: '/doc-bao',
-  highlights: '/tam-diem',
   notifications: '/thong-bao',
   report: '/ho-tro',
-  upgrade: '/nang-cap-tai-khoan',
+  upgrade: '/lien-he-ho-tro',
   admin: '/quan-tri'
 };
 
@@ -176,7 +178,7 @@ function parseRouteLocation() {
   // Link cũ dạng ?page=... vẫn mở đúng trang; sau đó được thay bằng path mới.
   if (legacyPage) {
     return {
-      page: legacyPage === 'aigen' || legacyPage === 'history' ? 'ontap' : legacyPage,
+      page: legacyPage === 'highlights' ? 'home' : legacyPage === 'aigen' || legacyPage === 'history' ? 'ontap' : legacyPage,
       subject: params.get('subject'),
       article: params.get('article'),
       tab: legacyPage === 'aigen' ? 'source-tab' : legacyPage === 'history' ? 'history-tab' : (params.get('tab') || null),
@@ -193,7 +195,7 @@ function parseRouteLocation() {
   switch (root) {
     case 'mon': return parseSubjectRoute(segments);
     case 'on-tap': return { page: 'ontap', tab: 'exam-tab', subject: second || null };
-    case 'on-tap-chuong': return { page: 'ontap', tab: 'review-tab', subject: second || null };
+    case 'on-tap-chuong': return { page: 'ontap', tab: 'exam-tab', subject: second || null };
     case 'ngan-hang-cau-hoi': return { page: 'ontap', tab: 'bank-tab', subject: second || null };
     case 'tao-cau-hoi': return { page: 'ontap', tab: 'source-tab', subject: second || null };
     case 'lich-su-on-tap': return { page: 'ontap', tab: 'history-tab' };
@@ -202,14 +204,100 @@ function parseRouteLocation() {
     case 'tom-tat-giao-trinh': return { page: 'curriculum-summary' };
     case 'tom-tat': return { page: 'summary-study', sharedSummary: second || null };
     case 'doc-bao': return { page: 'about', article: second || null };
-    case 'tam-diem': return { page: 'highlights' };
+    case 'tam-diem': return { page: 'home' };
     case 'khong-gian-hoc-tap': return { page: 'study-space' };
     case 'thong-bao': return { page: 'notifications' };
     case 'ho-tro': return { page: 'report' };
     case 'nang-cap-tai-khoan': return { page: 'upgrade' };
+    case 'lien-he-ho-tro': return { page: 'upgrade' };
     case 'quan-tri': return { page: 'admin' };
     default: return { page: 'home' };
   }
+}
+
+// ─── Sidebar: pill trượt theo mục đang chọn (hiệu ứng khi bấm / chuyển trang) ───
+let _sbSpotlightObserver = null;
+let _sbSpotlightRaf = 0;
+let _sbSpotlightLastKey = '';
+
+function ensureSidebarSpotlight() {
+  if (_sbSpotlightObserver) return;
+  const nav = document.querySelector('.sidebar-nav');
+  if (!nav) return;
+  _sbSpotlightObserver = new MutationObserver((mutations) => {
+    const relevant = mutations.some((m) => {
+      if (m.type === 'attributes') return !m.target.classList?.contains('sidebar-nav-indicator');
+      return [...m.addedNodes, ...m.removedNodes].some((n) => !n.classList?.contains('sidebar-nav-indicator'));
+    });
+    if (relevant) scheduleSidebarSpotlight();
+  });
+  _sbSpotlightObserver.observe(nav, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+  const layout = document.querySelector('.app-layout');
+  if (layout) _sbSpotlightObserver.observe(layout, { attributes: true, attributeFilter: ['class'] });
+  const sidebar = document.getElementById('app-sidebar');
+  if (sidebar) {
+    sidebar.addEventListener('transitionend', (event) => {
+      if (event.target === sidebar && event.propertyName === 'transform') scheduleSidebarSpotlight({ immediate: true });
+    });
+  }
+  window.addEventListener('resize', () => scheduleSidebarSpotlight({ immediate: true }), { passive: true });
+  if (document.fonts?.ready) document.fonts.ready.then(() => scheduleSidebarSpotlight({ immediate: true }));
+}
+
+function scheduleSidebarSpotlight(options = {}) {
+  if (_sbSpotlightRaf) window.cancelAnimationFrame(_sbSpotlightRaf);
+  _sbSpotlightRaf = window.requestAnimationFrame(() => {
+    _sbSpotlightRaf = 0;
+    syncSidebarSpotlight(options);
+  });
+}
+
+function syncSidebarSpotlight({ immediate = false } = {}) {
+  ensureSidebarSpotlight();
+  const nav = document.querySelector('.sidebar-nav');
+  if (!nav) return;
+  let pill = nav.querySelector(':scope > .sidebar-nav-indicator');
+  if (!pill) {
+    pill = document.createElement('span');
+    pill.className = 'sidebar-nav-indicator';
+    pill.setAttribute('aria-hidden', 'true');
+    nav.prepend(pill);
+  }
+  nav.classList.add('has-spotlight');
+  const active = nav.querySelector('.sidebar-nav-item.active');
+  const visible = !!active && active.offsetWidth > 0 && active.offsetHeight > 0 && getComputedStyle(active).display !== 'none';
+  if (!visible) {
+    pill.classList.remove('is-ready');
+    _sbSpotlightLastKey = '';
+    return;
+  }
+  if (!pill.classList.contains('is-ready')) immediate = true;
+  const navRect = nav.getBoundingClientRect();
+  const itemRect = active.getBoundingClientRect();
+  const round = (v) => Math.round(v * 10) / 10;
+  const x = round(itemRect.left - navRect.left + nav.scrollLeft);
+  const y = round(itemRect.top - navRect.top + nav.scrollTop);
+  const w = round(itemRect.width);
+  const h = round(itemRect.height);
+  const key = `${x}:${y}:${w}:${h}`;
+  if (key === _sbSpotlightLastKey && pill.classList.contains('is-ready')) return;
+  _sbSpotlightLastKey = key;
+  if (immediate) pill.classList.add('is-no-anim');
+  pill.style.width = `${w}px`;
+  pill.style.height = `${h}px`;
+  pill.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  if (immediate) {
+    void pill.offsetWidth;
+    pill.classList.remove('is-no-anim');
+  }
+  pill.classList.add('is-ready');
+}
+
+// Tự khởi tạo pill ngay khi trang tải xong (không cần chờ điều hướng đầu tiên).
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => scheduleSidebarSpotlight({ immediate: true }), { once: true });
+} else {
+  scheduleSidebarSpotlight({ immediate: true });
 }
 
 export const NavController = {
@@ -387,8 +475,15 @@ export const NavController = {
     if (overlay) overlay.classList.toggle('open');
   },
 
+  // Đồng bộ pill đang chọn của sidebar (gọi thủ công khi cần; MutationObserver cũng tự cập nhật).
+  syncSidebarIndicator(options = {}) {
+    syncSidebarSpotlight(options);
+  },
+
   // ─── PAGE NAVIGATION ────────────────────────────────────────────────────────
   navigateToPage(pageId, subTabId = null, routeParams = {}) {
+    if (pageId === 'ontap' && subTabId === 'review-tab') subTabId = 'exam-tab';
+    if (pageId === 'highlights') pageId = 'home';
     // Tự động đồng bộ các trang con về Ôn tập & Kiểm tra (ontap)
     if (pageId === 'aigen') {
       pageId = 'ontap';
@@ -416,7 +511,6 @@ export const NavController = {
     document.body.classList.toggle('summary-page-active', pageId === 'curriculum-summary');
     document.body.classList.toggle('summary-study-body-active', pageId === 'summary-study');
     document.body.classList.toggle('shared-quiz-body-active', pageId === 'shared-quiz');
-    document.body.classList.toggle('highlights-page-active', pageId === 'highlights');
     document.getElementById('study-utility-toolbar')?.classList.toggle('hidden', pageId === 'shared-quiz');
     // AI generation (aigen) is open to signed-out users as well; no login gate here.
 
@@ -434,9 +528,6 @@ export const NavController = {
     }
     if (pageId === 'home') {
       setTimeout(() => window.updateHomeStats?.(), 20);
-    }
-    if (pageId === 'highlights') {
-      setTimeout(() => window.initHighlightsPage?.(), 20);
     }
     if (pageId === 'notifications') {
       void window.refreshAnnouncementsFromServer?.();
@@ -478,7 +569,7 @@ export const NavController = {
     }
 
     this.activePage = pageId;
-    document.body.classList.toggle('study-review-active', pageId === 'ontap');
+document.body.classList.toggle('study-review-active', pageId === 'ontap');
     this.syncUrl(pageId, { ...(subTabId ? { tab: subTabId } : {}), ...routeParams });
 
     // 1. Highlight active sidebar item
@@ -493,6 +584,7 @@ export const NavController = {
 
     const activeNav = document.getElementById(snavId) || document.getElementById(`snav-${pageId}`);
     if (activeNav) activeNav.classList.add('active');
+    scheduleSidebarSpotlight();
 
     // 2. Any normal page navigation must tear down the immersive reader first.
     if (pageId !== 'study-reader' && pageId !== 'fteca-watch') {
@@ -505,7 +597,7 @@ export const NavController = {
     document.querySelector('.app-layout')?.classList.toggle('summary-study-active', pageId === 'summary-study');
     const ceraFab = document.getElementById('cera-fab');
     const ceraPanel = document.getElementById('cera-panel');
-    const hideCera = pageId === 'summary-study' || pageId === 'shared-quiz' || pageId === 'highlights' || pageId === 'fteca-watch';
+    const hideCera = pageId === 'summary-study' || pageId === 'shared-quiz' || pageId === 'fteca-watch';
     [ceraFab, ceraPanel].forEach(element => element?.classList.toggle('hidden', hideCera));
     // Hide all normal page containers and show selected.
     document.querySelectorAll('.page-container').forEach(page => {
@@ -563,33 +655,72 @@ export const NavController = {
     const q = (query || '').trim().toLowerCase();
     const dropdown = document.getElementById('search-results-dropdown');
     const list = document.getElementById('search-results-list');
-    const countBadge = document.getElementById('search-count-badge');
-
     if (!dropdown || !list) return;
 
-    if (!q) {
-      // Show all subjects grouped or top list
-      this.renderSearchResults(getAllSubjects());
-      dropdown.classList.remove('hidden');
-      return;
-    }
-
-    const filtered = getAllSubjects().filter(s =>
-      s.name.toLowerCase().includes(q) ||
-      s.code.toLowerCase().includes(q) ||
-      (KNOWLEDGE_BLOCKS[s.blockId]?.name || '').toLowerCase().includes(q)
-    );
-
-    if (countBadge) countBadge.textContent = `${filtered.length} môn`;
-    this.renderSearchResults(filtered);
+    const all = getAllSubjects();
+    const results = q
+      ? all.filter(s =>
+          s.name.toLowerCase().includes(q) ||
+          s.code.toLowerCase().includes(q) ||
+          (KNOWLEDGE_BLOCKS[s.blockId]?.name || '').toLowerCase().includes(q)
+        )
+      : all;
+    this.renderSearchResults(results);
     dropdown.classList.remove('hidden');
+  },
+
+  // ─── LỊCH SỬ MÔN TÌM KIẾM GẦN ĐÂY ─────────────────────────────────────────
+  getRecentSubjectIds() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(RECENT_SEARCH_STORAGE_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      const valid = new Set(getAllSubjects().map(s => s.id));
+      const seen = new Set();
+      const result = [];
+      raw.forEach(id => {
+        if (typeof id === 'string' && valid.has(id) && !seen.has(id)) {
+          seen.add(id);
+          result.push(id);
+        }
+      });
+      return result.slice(0, RECENT_SEARCH_LIMIT);
+    } catch (error) {
+      return [];
+    }
+  },
+
+  saveRecentSubject(subjectId) {
+    if (!subjectId) return;
+    try {
+      const next = [subjectId, ...this.getRecentSubjectIds().filter(id => id !== subjectId)].slice(0, RECENT_SEARCH_LIMIT);
+      localStorage.setItem(RECENT_SEARCH_STORAGE_KEY, JSON.stringify(next));
+    } catch (error) {}
+  },
+
+  openSearchResult(subjectId, event) {
+    event?.preventDefault?.();
+    event?.stopPropagation?.();
+    this.saveRecentSubject(subjectId);
+    this.closeSearchDropdown();
+    this.openSubjectDetail(subjectId);
+  },
+
+  removeRecentSubject(subjectId, event) {
+    event?.preventDefault?.();
+    event?.stopPropagation?.();
+    try {
+      const next = this.getRecentSubjectIds().filter(id => id !== subjectId);
+      localStorage.setItem(RECENT_SEARCH_STORAGE_KEY, JSON.stringify(next));
+    } catch (error) {}
+    const input = document.getElementById('subject-search-input');
+    this.searchSubjects(input?.value || '');
   },
 
   renderSearchResults(subjects) {
     const list = document.getElementById('search-results-list');
     if (!list) return;
 
-    if (subjects.length === 0) {
+    if (!subjects || subjects.length === 0) {
       list.innerHTML = `
         <div class="search-empty-state">
           <div style="font-size:24px;margin-bottom:4px;">🔍</div>
@@ -600,21 +731,28 @@ export const NavController = {
       return;
     }
 
-    list.innerHTML = subjects.map(s => {
+    // Môn tìm kiếm gần đây được ưu tiên lên đầu; các môn còn lại xếp sau để lấp đầy danh sách
+    const recentIds = this.getRecentSubjectIds();
+    const recentSet = new Set(recentIds);
+    const ordered = [
+      ...recentIds.map(id => subjects.find(s => s.id === id)).filter(Boolean),
+      ...subjects.filter(s => !recentSet.has(s.id))
+    ];
+
+    list.innerHTML = ordered.map(s => {
       const block = KNOWLEDGE_BLOCKS[s.blockId] || { icon: '📚', name: '' };
+      const isRecent = recentSet.has(s.id);
       return `
-        <div class="search-result-item" onclick="NavController.openSubjectDetail('${s.id}')">
-          <div class="search-item-left">
-            <span class="search-item-code">${s.code}</span>
-            <div class="search-item-info">
-              <div class="search-item-name">${s.name}</div>
-              <div class="search-item-meta">${block.icon} ${block.name} · Học kỳ ${s.semester}</div>
-            </div>
+        <div class="search-result-item ${isRecent ? 'search-recent-item is-recent' : 'search-other-item'}" onclick="NavController.openSearchResult('${s.id}', event)">
+          <span class="search-recent-clock" aria-hidden="true"><i class="fa-solid ${isRecent ? 'fa-clock' : 'fa-book-open'}"></i></span>
+          <div class="search-item-info">
+            <div class="search-item-name">${escapeSubjectDetailText(s.name)}</div>
+            <div class="search-item-meta"><span class="search-recent-dot" aria-hidden="true"></span>${escapeSubjectDetailText(s.code)} · ${escapeSubjectDetailText(s.credits)} tín chỉ · ${escapeSubjectDetailText(block.name)} · Học kỳ ${escapeSubjectDetailText(s.semester)}</div>
           </div>
-          <div class="search-item-right">
-            <span class="badge badge-subtle">${s.credits} Tín chỉ</span>
-            <i class="fa-solid fa-chevron-right text-xs" style="color:var(--text-muted);"></i>
-          </div>
+          <span class="search-recent-thumb" aria-hidden="true">${block.icon}</span>
+          ${isRecent
+            ? `<button type="button" class="search-recent-remove" aria-label="Xóa ${escapeSubjectDetailText(s.name)} khỏi gần đây" title="Xóa khỏi gần đây" onclick="NavController.removeRecentSubject('${s.id}', event)"><i class="fa-solid fa-xmark"></i></button>`
+            : `<span class="search-recent-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>`}
         </div>
       `;
     }).join('');
@@ -672,6 +810,7 @@ export const NavController = {
   },
 
   closeStudyReader() {
+    try { window.flushStudyReaderNote?.(); } catch {}
     const state = this.studyReaderReturn || { page: 'subject-detail', scrollY: 0 };
     document.getElementById('page-study-reader')?.classList.add('hidden');
     document.querySelector('.app-layout')?.classList.remove('study-reader-active');
@@ -1316,7 +1455,9 @@ export const NavController = {
     let examCount = 0;
     let studySeconds = 0;
     try {
-      const history = DB.getHistory() || [];
+      // Thống kê cá nhân dùng đúng tập lịch sử đã lọc theo chủ sở hữu của phiên
+      // hiện tại (khách nhận mảng rỗng, không thấy lịch sử tài khoản khác).
+      const history = getPersonalExamHistory(DB.getHistory() || []);
       examCount = history.length;
       studySeconds = history.reduce((sum, item) => sum + (Number(item?.timeSpent) || 0), 0);
     } catch { /* ignore corrupt history */ }
