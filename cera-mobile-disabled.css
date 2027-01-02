@@ -1,0 +1,14 @@
+/* Cera tạm ẩn trên màn hình mobile. */
+@media (max-width: 860px) {
+  #cera-fab, #cera-welcome, #cera-panel, .mobile-quick-cera,
+  .cera-entry, .ms-ai-bar, .study-space-ai-button {
+    display: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .mobile-quick-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  body:has(#page-ontap:not(.hidden) #exam-active-card:not(.hidden)) .mobile-quick-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}

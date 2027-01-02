@@ -9,7 +9,7 @@ import { QuestionGenerator, resolveQuestionGenerationStatus } from './modules/qu
 import { DocumentExtractor } from './modules/documentExtractor.js';
 import { AIQuestionHistory } from './modules/aiQuestionHistory.js';
 import { ExamEngine, ExamTimer } from './modules/exam.js';
-import { ceraChat, ceraAnalyzeImage, verifyAndFixQuestion, setCurrentQuestion, setCurrentReading, formulateCeraReply } from './modules/cera.js?v=20270104-reader-account';
+import { ceraChat, ceraAnalyzeImage, verifyAndFixQuestion, setCurrentQuestion, setCurrentReading, formulateCeraReply } from './modules/cera.js?v=20270104-mobile-cera-off';
 import { planCeraNavigation, runCeraNavigation, rememberSubjectMentions } from './modules/ceraNav.js?v=20261229-support';
 import { rememberCeraSubject, resolveLearningLinkTarget } from './modules/ceraContext.js?v=20261225-learn4';
 import { attachExamOwner, captureExamOwner, restoreExamSessionOwner, resolveExamResultOwnership, resolveExamSessionRestore, getPersonalExamHistory, getCeraLearnerIdentity, getSessionOwnerUid } from './modules/ceraOwnership.js';
@@ -1302,6 +1302,7 @@ function renderPracticeExplanation(question, selectedOption) {
   const ceraBtn = document.createElement('button');
   ceraBtn.type = 'button';
   ceraBtn.className = 'btn btn-primary btn-sm';
+  ceraBtn.classList.add('cera-entry');
   ceraBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Hỏi Cera về câu này';
   ceraBtn.addEventListener('click', () => openCeraForExamQuestion({
     ...question,
@@ -2064,6 +2065,7 @@ function showChapterPracticeCeraAction(question, selectedOption, subjectId, card
   button.type = 'button';
   button.className = 'btn btn-primary btn-sm';
   button.style.marginTop = '10px';
+  button.classList.add('cera-entry');
   button.textContent = 'Hỏi Cera về câu này';
   button.addEventListener('click', () => openCeraForExamQuestion({
     ...question,
@@ -2315,6 +2317,7 @@ function renderExamReviewList(openFirst = false) {
       const ceraButton = document.createElement('button');
       ceraButton.type = 'button';
       ceraButton.className = 'btn btn-primary btn-sm';
+      ceraButton.classList.add('cera-entry');
       ceraButton.textContent = 'Hỏi Cera';
       ceraButton.addEventListener('click', () => openCeraForExamQuestion(questionContext));
       actions.appendChild(ceraButton);
@@ -2383,6 +2386,7 @@ function toggleResultReviewExpanded() {
 }
 
 function openCeraForExamQuestion(question) {
+  if (isCeraMobileDisabled()) return;
   const panel = document.getElementById('cera-panel');
   const input = document.getElementById('cera-input');
   if (!panel || !input || typeof setCurrentQuestion !== 'function') {
@@ -2786,6 +2790,7 @@ function answerSpacedReviewQuestion(item, selectedOption, card) {
   const ceraButton = document.createElement('button');
   ceraButton.type = 'button';
   ceraButton.className = 'hs-btn-ghost';
+  ceraButton.classList.add('cera-entry');
   ceraButton.textContent = 'Hỏi Cera về câu này';
   ceraButton.addEventListener('click', () => openCeraForExamQuestion({
     ...item.question,
@@ -5553,7 +5558,22 @@ function resetCeraChatView({ notice = '' } = {}) {
   }
 }
 
+function isCeraMobileDisabled() {
+  return window.matchMedia('(max-width: 860px)').matches;
+}
+
+window.matchMedia('(max-width: 860px)').addEventListener('change', event => {
+  if (!event.matches) return;
+  const panel = document.getElementById('cera-panel');
+  if (panel?.classList.contains('is-open')) {
+    invalidateCeraActiveChat();
+    toggleCeraChat();
+  }
+  closeCeraWelcome();
+});
+
 function toggleCeraChat() {
+  if (isCeraMobileDisabled() && !document.getElementById('cera-panel')?.classList.contains('is-open')) return false;
   const panel = document.getElementById('cera-panel');
   const fab = document.getElementById('cera-fab');
   const badge = document.getElementById('cera-badge');
@@ -5603,6 +5623,7 @@ function dismissCeraWelcomeCard() {
 }
 
 function showCeraIdleMascot({ withCard = false } = {}) {
+  if (isCeraMobileDisabled()) return;
   const welcome = document.getElementById('cera-welcome');
   const fab = document.getElementById('cera-fab');
   if (!welcome || !fab) return;
@@ -5634,6 +5655,7 @@ function closeCeraWelcome() {
 }
 
 function openCeraChatPanel() {
+  if (isCeraMobileDisabled()) return;
   const panel = document.getElementById('cera-panel');
   if (!panel) return;
   closeCeraWelcome();
@@ -5642,11 +5664,13 @@ function openCeraChatPanel() {
 }
 
 function openCeraChatWithMenu() {
+  if (isCeraMobileDisabled()) return;
   openCeraChatPanel();
   document.getElementById('cera-menu-dropdown')?.classList.add('show');
 }
 
 function ceraQuickAction(kind) {
+  if (isCeraMobileDisabled()) return;
   openCeraChatPanel();
   const input = document.getElementById('cera-input');
   if (!input) return;
@@ -6938,6 +6962,7 @@ function renderCeraPracticeComparison(report) {
 }
 
 async function ceraSend() {
+  if (isCeraMobileDisabled()) return;
   const input = document.getElementById('cera-input');
   const sendBtn = document.getElementById('cera-send-btn');
   const messages = document.getElementById('cera-messages');
