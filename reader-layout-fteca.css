@@ -183,3 +183,31 @@
 [data-theme="dark"] #page-study-reader .study-reader-right-panel::-webkit-scrollbar-thumb {
   background: #355b91 !important;
 }
+/* Tài khoản dùng cùng nút và trạng thái với thanh đầu trang. */
+#page-study-reader #study-reader-auth-zone {
+  display: inline-flex;
+  align-items: center;
+}
+#page-study-reader #study-reader-auth-zone .btn-google-signin,
+#page-study-reader #study-reader-auth-zone .user-avatar-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px;
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#page-study-reader #study-reader-auth-zone .user-avatar-btn { padding: 4px 10px 4px 4px; }
+#page-study-reader #study-reader-auth-zone .btn-google-signin::after { display: none; }
+@media (max-width: 760px) {
+  #page-study-reader #study-reader-auth-zone .btn-google-signin,
+  #page-study-reader #study-reader-auth-zone .user-avatar-btn { height: 38px; padding: 0 9px; }
+  #page-study-reader #study-reader-auth-zone .user-avatar-name,
+  #page-study-reader #study-reader-auth-zone .user-avatar-btn > .fa-chevron-down { display: none; }
+  #page-study-reader #study-reader-auth-zone .btn-google-signin span { display: inline; }
+}

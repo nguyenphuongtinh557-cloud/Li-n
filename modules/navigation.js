@@ -102,6 +102,8 @@ function parseSubjectRoute(segments) {
   const item = segments[3] || null;
   if (item && tab === 'video') return { page: 'fteca-watch', subject: segments[1] || null, tab: 'video', item };
   if (item) return { page: 'study-reader', subject: segments[1] || null, tab: tab || 'lecture', item };
+  if (tab === 'video') return { page: 'subject-destination', subject: segments[1] || null, tab: 'video' };
+  if (tab && tab !== 'video') return { page: 'subject-destination', subject: segments[1] || null, tab };
   return { page: 'subject-detail', subject: segments[1] || null, tab };
 }
 
@@ -122,12 +124,12 @@ function resolveReaderContext(subjectId, tab, itemId) {
   if (!subject || !id) return null;
   for (const chapter of DB.getSubjectDetails(subject)?.chapters || []) {
     for (const lesson of chapter.lessons || []) {
-      if (lesson.id === id) return { subjectId: subject, chapterId: chapter.id, lessonId: id, returnPage: 'subject-detail' };
+      if (lesson.id === id) return { subjectId: subject, chapterId: chapter.id, lessonId: id, returnPage: 'study-space' };
     }
   }
   const resource = DB.getResources(subject).find(r => r.id === id && r.readerConfig?.visibility !== 'draft');
   if (!resource) return null;
-  return { subjectId: subject, resourceId: id, resourceCategory: tab === 'exam' ? 'exam' : 'lecture', returnPage: 'subject-detail' };
+  return { subjectId: subject, resourceId: id, resourceCategory: tab === 'exam' ? 'exam' : 'lecture', returnPage: 'study-space' };
 }
 
 function isKnownSubject(subjectId) {
@@ -344,7 +346,9 @@ export const NavController = {
 
   // Bài giảng/đề đang mở trong trình đọc được ghi vào path để chia sẻ từng bài.
   syncStudyReaderUrl(context = {}) {
-    if (context.returnPage !== 'subject-detail') return;
+    // Trang quay lại có thể là Không gian học tập khi mở qua bảng chọn môn.
+    // Đường dẫn bài đọc vẫn dùng cùng một route cho mọi điểm mở.
+    if (context.returnPage === 'admin' || context.summaryResult || !isKnownSubject(context.subjectId)) return;
     const route = readerRouteFor(context);
     if (!route) return;
     this.syncUrl('subject-detail', route);
@@ -371,8 +375,14 @@ export const NavController = {
 
   async restoreSharedRoute() {
     const route = this.getSharedRoute();
+    if (route.page === 'subject-destination' && isKnownSubject(route.subject)) {
+      // Liên kết tab cũ đi thẳng tới chức năng tương ứng.
+      window.history.replaceState({ page: 'study-space' }, '', PAGE_PATHS['study-space']);
+      this.openSubjectDetail(route.subject, 'study-space', { tab: route.tab });
+      return;
+    }
     const subject = isKnownSubject(route.subject) ? route.subject : null;
-    if ((route.page === 'subject-detail' || route.page === 'study-reader' || route.page === 'fteca-watch') && !subject) {
+    if ((route.page === 'subject-detail' || route.page === 'subject-destination' || route.page === 'study-reader' || route.page === 'fteca-watch') && !subject) {
       route.page = 'study-space';
       route.subject = null;
     }
@@ -406,9 +416,9 @@ export const NavController = {
       } else if (subject && route.page === 'study-reader') {
         // Chương/bài có thể chưa tải xong ở lần mở đầu -> mở reader rồi nạp lại sau.
         this.applyActiveSubject(subject);
-        this.openSubjectDetail(subject, 'study-space', { tab: route.tab || 'lecture' });
+        this.navigateToPage('study-space');
         this.pendingReaderRoute = readerContext ? null : route;
-        this.openStudyReader(readerContext || { subjectId: subject, returnPage: 'subject-detail' });
+        this.openStudyReader(readerContext || { subjectId: subject, returnPage: 'study-space' });
       } else if (subject) {
         this.applyActiveSubject(subject);
         this.navigateToPage(route.page, route.tab || null, { subject });
@@ -482,6 +492,7 @@ export const NavController = {
 
   // ─── PAGE NAVIGATION ────────────────────────────────────────────────────────
   navigateToPage(pageId, subTabId = null, routeParams = {}) {
+    if (pageId !== 'study-space') window.closeStudySpaceOverlay?.({ restoreFocus: false, skipUrl: true });
     if (pageId === 'ontap' && subTabId === 'review-tab') subTabId = 'exam-tab';
     if (pageId === 'highlights') pageId = 'home';
     // Tự động đồng bộ các trang con về Ôn tập & Kiểm tra (ontap)
@@ -816,232 +827,27 @@ document.body.classList.toggle('study-review-active', pageId === 'ontap');
     document.querySelector('.app-layout')?.classList.remove('study-reader-active');
     const pageId = state.page === 'study-reader' ? 'subject-detail' : state.page;
     const routeParams = pageId === 'subject-detail' && state.route ? { subject: state.route.subject, tab: state.route.tab } : {};
-    this.navigateToPage(pageId, null, routeParams);
+    if (pageId === 'subject-detail' && routeParams.subject) {
+      this.openSubjectDetail(routeParams.subject, 'study-space');
+    } else if (pageId === 'subject-detail') {
+      this.navigateToPage('study-space');
+    } else {
+      this.navigateToPage(pageId, null, routeParams);
+    }
     requestAnimationFrame(() => window.scrollTo({ top: state.scrollY || 0, behavior: 'auto' }));
     this.studyReaderReturn = null;
   },
 
   // ─── SUBJECT DETAIL PAGE ──────────────────────────────────────────────────
   openSubjectDetail(subjectId, returnPage = 'study-space', options = {}) {
-    // subject-page.css được nạp sẵn trong index.html để trang luôn đúng layout
-    // ngay khung hình đầu tiên khi mở từ trang khác.
-    const s = getSubjectById(subjectId);
-    if (!s) return;
-
-    this.closeSearchDropdown();
-
-    const block = KNOWLEDGE_BLOCKS[s.blockId] || { icon: '📚', name: 'Đại cương' };
-    const visualThemeKey = getSubjectVisualTheme(s);
-    const visualTheme = SUBJECT_VISUAL_THEMES[visualThemeKey];
-    const detailContainer = document.getElementById('page-subject-detail');
-
-    if (!detailContainer) return;
-
-    // User chỉ đọc nội dung đã xuất bản. Bản nháp chỉ được truyền tường minh
-    // từ nút "Xem trước như sinh viên" trong khu vực Admin.
-    const preview = window._adminSubjectPreview?.subjectId === s.id ? window._adminSubjectPreview.details : null;
-    const details = preview || DB.getSubjectDetails(s.id) || {};
-    const canDisplayPublishedCanvas = Boolean(preview) || details.status === 'published';
-
-    const code = details.code || s.code;
-    const name = details.name || s.name;
-    const shortDesc = details.shortDesc || visualTheme.description;
-    const credits = details.credits || s.credits;
-    const semester = details.semester || s.semester;
-    const banner = details.banner || '';
-    const intro = details.intro || '';
-    const introCanvas = Array.isArray(details.introCanvas) ? details.introCanvas : [];
-    const introCanvasHeight = Math.min(2400, Math.max(360, Number(details.introCanvasHeight) || 620));
-    const introCanvasTypes = new Set(introCanvas.map(item => item?.type).filter(type => ['text', 'image', 'video'].includes(type)));
-    const introCanvasVariant = introCanvasTypes.size === 1 && introCanvasTypes.has('text')
-      ? 'student-intro-canvas--text-only'
-      : introCanvasTypes.size === 1
-        ? 'student-intro-canvas--media-only'
-        : 'student-intro-canvas--mixed';
-    const safeIntroUrl = value => { try { const url = new URL(String(value || ''), window.location.href); return ['http:', 'https:'].includes(url.protocol) ? url.href : ''; } catch { return ''; } };
-    const renderIntroCanvas = () => introCanvas.map(item => { const x=Math.max(0,Math.min(92,Number(item.x)||0)), y=Math.max(0,Math.min(92,Number(item.y)||0)), w=Math.max(12,Math.min(100,Number(item.width)||35)), h=Math.max(8,Math.min(100,Number(item.height)||20)), style=`left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Number(item.zIndex)||1}`; if(item.type==='text') return `<div class="student-intro-canvas-item text" style="${style}">${safe(item.content).replace(/\n/g,'<br>')}</div>`; const src=safeIntroUrl(item.src); if(!src) return ''; if(item.type==='image') return `<figure class="student-intro-canvas-item image" style="${style}"><img src="${safe(src)}" alt="${safe(item.alt || '')}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><figcaption class="student-intro-canvas-image-error" hidden>Không tải được ảnh này.</figcaption></figure>`; const youtube=/^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\//i.test(src); return youtube ? `<div class="student-intro-canvas-item video" style="${style}"><iframe src="${safe(src)}" title="Video môn học" loading="lazy" allowfullscreen></iframe></div>` : ''; }).join('');
-    const chapters = details.chapters || [];
-    const ftecaVideos = getFtecaVideos(s.id);
-    const safe = escapeSubjectDetailText;
-
-    // Store active details on window for TOC interaction
-    window._activeSubjectDetails = { ...details, subjectId: s.id };
-
-    const blockLabel = s.blockId === 'GDQP' ? 'Môn học chung' : block.name;
-    const heroArt = SUBJECT_HERO_ART[code] || banner;
-    const lessonCount = chapters.reduce((sum, chap) => sum + ((chap && chap.lessons || []).length), 0);
-    const safeName = safe(name);
-    const titleBreak = safeName.lastIndexOf(',');
-    const titleHtml = titleBreak > 0
-      ? `${safeName.slice(0, titleBreak + 1)}<span class="sd5-title-accent">${safeName.slice(titleBreak + 1)}</span>`
-      : safeName;
-
-    // Render presentation shell; lesson, resource, and exam handlers remain unchanged.
-    detailContainer.innerHTML = `
-      <div class="sd5-shell">
-        <div class="sd5-topbar">
-          <nav class="sd5-crumbs" aria-label="Điều hướng">
-            <button type="button" class="sd5-crumb-icon" onclick="NavController.navigateToPage('home')" aria-label="Trang chủ"><i class="fa-solid fa-house"></i></button>
-            <i class="fa-solid fa-chevron-right sd5-crumb-sep" aria-hidden="true"></i>
-            <button type="button" class="sd5-crumb-link" onclick="NavController.navigateToPage('${returnPage === 'ontap' ? 'ontap' : 'study-space'}')">${returnPage === 'ontap' ? 'Ôn tập' : 'Không gian học tập'}</button>
-            <i class="fa-solid fa-chevron-right sd5-crumb-sep" aria-hidden="true"></i>
-            <span class="sd5-crumb-current" aria-current="page">${safe(code)}</span>
-          </nav>
-          <button type="button" class="sd5-share" onclick="NavController.shareCurrentSubject('${s.id}')"><i class="fa-solid fa-share-nodes"></i><span>Chia sẻ</span></button>
-        </div>
-
-        <div class="sd5-grid">
-          <main class="sd5-main">
-            <article class="sd5-hero subject-theme-${visualThemeKey}">
-              <div class="sd5-hero-main">
-                <div class="sd5-hero-wash" aria-hidden="true"></div>
-                <div class="sd5-hero-copy">
-                  <span class="sd5-badge"><span class="sd5-badge-dot"></span><strong>${safe(code)}</strong><span class="sd5-badge-sep"></span><span>${safe(blockLabel).toUpperCase()}</span></span>
-                  <h1 class="sd5-title">${titleHtml}</h1>
-                  <p class="sd5-desc">${safe(shortDesc)}</p>
-                  <div class="sd5-meta">
-                    <span><i class="fa-solid fa-star"></i>${credits} tín chỉ</span>
-                    <span><i class="fa-solid fa-book-open"></i>${lessonCount} bài học</span>
-                    <span><i class="fa-solid fa-calendar-days"></i>Học kỳ ${safe(semester)}</span>
-                  </div>
-                </div>
-                <div class="sd5-hero-art${heroArt ? '' : ' is-fallback'}" aria-hidden="true">
-                  <span class="sd5-orbit sd5-orbit-one"></span>
-                  <span class="sd5-orbit sd5-orbit-two"></span>
-                  <span class="sd5-art-platform"></span>
-                  <span class="sd5-pin sd5-pin-one"><i class="fa-solid ${visualTheme.art[1]}"></i></span>
-                  <span class="sd5-pin sd5-pin-two"><i class="fa-solid ${visualTheme.art[2]}"></i></span>
-                  <span class="sd5-art-fallback"><i class="fa-solid ${visualTheme.art[0]}"></i></span>
-                  ${heroArt ? `<img class="sd5-art-img" src="${safe(heroArt)}" alt="" onerror="this.parentElement.classList.add('is-fallback');this.remove();">` : ''}
-                </div>
-              </div>
-            </article>
-            <nav class="sd5-quick" aria-label="Danh mục nội dung môn học">
-              <button type="button" class="sd5-quick-row is-active" data-sd5-quick="lecture" aria-current="true" onclick="window.openSubjectSection('lecture')">
-                <span class="sd5-quick-icon"><i class="fa-solid fa-book-open"></i></span>
-                <span class="sd5-quick-text">Tài liệu học tập</span>
-                <i class="fa-solid fa-chevron-right sd5-quick-arrow" aria-hidden="true"></i>
-              </button>
-              ${ftecaVideos.length ? `
-              <button type="button" class="sd5-quick-row" data-sd5-quick="video" onclick="window.openSubjectSection('video')">
-                <span class="sd5-quick-icon"><i class="fa-solid fa-clapperboard"></i></span>
-                <span class="sd5-quick-text">FTECA Video</span>
-                <i class="fa-solid fa-chevron-right sd5-quick-arrow" aria-hidden="true"></i>
-              </button>` : ''}
-              <button type="button" class="sd5-quick-row" data-sd5-quick="bank" onclick="window.openSubjectSection('bank')">
-                <span class="sd5-quick-icon"><i class="fa-solid fa-circle-question"></i></span>
-                <span class="sd5-quick-text">Ngân hàng câu hỏi</span>
-                <i class="fa-solid fa-chevron-right sd5-quick-arrow" aria-hidden="true"></i>
-              </button>
-              <button type="button" class="sd5-quick-row" data-sd5-quick="exam" onclick="window.openSubjectSection('exam')">
-                <span class="sd5-quick-icon"><i class="fa-solid fa-file-lines"></i></span>
-                <span class="sd5-quick-text">Đề thi</span>
-                <i class="fa-solid fa-chevron-right sd5-quick-arrow" aria-hidden="true"></i>
-              </button>
-              <button type="button" class="sd5-quick-row" data-sd5-quick="review" onclick="window.openSubjectSection('review')">
-                <span class="sd5-quick-icon"><i class="fa-solid fa-bullseye"></i></span>
-                <span class="sd5-quick-text">Ôn tập</span>
-                <i class="fa-solid fa-chevron-right sd5-quick-arrow" aria-hidden="true"></i>
-              </button>
-            </nav>
-            <div class="sd5-content">
-              <div class="sd5-tabs" role="tablist" aria-label="Nội dung môn học">
-              <button type="button" class="sd5-tab is-active" role="tab" aria-selected="true" data-sd5-tab="lecture" onclick="window.openSubjectSection('lecture')"><i class="fa-solid fa-book-open"></i><span>Tài liệu học tập</span></button>
-              ${ftecaVideos.length ? `<button type="button" class="sd5-tab sd5-tab-video" role="tab" aria-selected="false" data-sd5-tab="video" onclick="window.openSubjectSection('video')"><i class="fa-solid fa-clapperboard"></i><span>FTECA Video</span></button>` : ''}
-              <button type="button" class="sd5-tab" role="tab" aria-selected="false" data-sd5-tab="bank" onclick="window.openSubjectSection('bank')"><i class="fa-solid fa-circle-question"></i><span>Ngân hàng câu hỏi</span></button>
-              <button type="button" class="sd5-tab" role="tab" aria-selected="false" data-sd5-tab="exam" onclick="window.openSubjectSection('exam')"><i class="fa-solid fa-file-lines"></i><span>Đề thi</span></button>
-              <button type="button" class="sd5-tab" role="tab" aria-selected="false" data-sd5-tab="review" onclick="window.openSubjectSection('review')"><i class="fa-solid fa-bullseye"></i><span>Ôn tập</span></button>
-            </div>
-
-            <section class="sd5-panel is-active" data-sd5-panel="lecture" role="tabpanel">
-              <header class="sd5-panel-head">
-                <h2>Giới thiệu môn học</h2>
-                <button type="button" class="sd5-panel-link" onclick="openUserResourceViewer('${s.id}', 'lecture')">Tài liệu học tập<i class="fa-solid fa-arrow-right"></i></button>
-              </header>
-              ${canDisplayPublishedCanvas && introCanvas.length ? `<div class="student-intro-canvas ${introCanvasVariant}" style="min-height:${introCanvasHeight}px"><div class="student-intro-canvas-backdrop" aria-hidden="true"></div><div class="student-intro-canvas-course-label" aria-hidden="true"><span>${safe(code)}</span><strong>${safe(name)}</strong></div>${renderIntroCanvas()}</div>` : intro ? `
-                <p class="sd5-intro-text">${safe(intro).replace(/\n/g, '<br>')}</p>
-              ` : `
-                <div class="sd5-empty"><i class="fa-solid fa-feather-pointed"></i><span>Admin chưa cập nhật nội dung giới thiệu chi tiết cho môn học này.</span></div>
-              `}
-            </section>
-
-            ${ftecaVideos.length ? `
-            <section class="sd5-panel sd5-video-panel" data-sd5-panel="video" role="tabpanel" hidden>
-              <header class="sd5-panel-head sd5-video-head">
-                <h2><i class="fa-solid fa-clapperboard"></i>FTECA Video</h2>
-                <p class="sd5-video-note">Video bài giảng của môn — kèm mô tả nội dung theo hướng giáo trình.</p>
-              </header>
-              ${renderFtecaVideoPanel(s.id, ftecaVideos)}
-            </section>` : ''}
-
-            <section class="sd5-panel sd5-action" data-sd5-panel="bank" role="tabpanel" hidden>
-              <div class="sd5-action-inner">
-                <span class="sd5-action-icon"><i class="fa-solid fa-circle-question"></i></span>
-                <h2>Ngân hàng câu hỏi</h2>
-                <p>Luyện tập với ngân hàng câu hỏi của môn học.</p>
-                <button type="button" class="sd5-btn" onclick="NavController.navigateToPage('ontap', 'bank-tab', { subject: '${s.id}' })">Mở ngân hàng câu hỏi<i class="fa-solid fa-arrow-right"></i></button>
-              </div>
-            </section>
-
-            <section class="sd5-panel sd5-action" data-sd5-panel="exam" role="tabpanel" hidden>
-              <div class="sd5-action-inner">
-                <span class="sd5-action-icon"><i class="fa-solid fa-file-lines"></i></span>
-                <h2>Đề thi</h2>
-                <p>Kho đề thi các năm và đề minh họa của môn học.</p>
-                <button type="button" class="sd5-btn" onclick="openUserResourceViewer('${s.id}', 'exam')">Mở kho đề thi<i class="fa-solid fa-arrow-right"></i></button>
-              </div>
-            </section>
-
-            <section class="sd5-panel sd5-action" data-sd5-panel="review" role="tabpanel" hidden>
-              <div class="sd5-action-inner">
-                <span class="sd5-action-icon"><i class="fa-solid fa-bullseye"></i></span>
-                <h2>Ôn tập</h2>
-                <p>Luyện trắc nghiệm nhanh theo từng chương.</p>
-                <button type="button" class="sd5-btn" onclick="NavController.startSubjectExam('${s.id}')">Bắt đầu ôn tập<i class="fa-solid fa-arrow-right"></i></button>
-              </div>
-            </section>
-            </div>
-          </main>
-
-          <aside class="sd5-side">
-            <div class="sd5-toc">
-              <header class="sd5-toc-head">
-                <h2><i class="fa-solid fa-list-ul"></i>Mục lục môn học</h2>
-                <button type="button" class="sd5-toc-toggle" onclick="window.toggleSubjectSidebarAllChapters()"><span id="toc-toggle-text">Thu gọn</span><i class="fa-solid fa-chevron-up" id="toc-all-arrow"></i></button>
-              </header>
-              <div class="sd5-toc-track">
-                ${chapters.length > 0 ? chapters.map((chap, cIdx) => {
-                  const chapId = chap.id || 'c_' + cIdx;
-                  return `
-                  <div class="sd5-chapter${cIdx === 0 ? ' is-open' : ''}">
-                    <button type="button" class="sd5-chap" onclick="window.toggleSubjectSidebarChapter('${chapId}')">
-                      <span class="sd5-chap-node">${String(cIdx + 1).padStart(2, '0')}</span>
-                      <span class="sd5-chap-title">${safe(chap.title)}</span>
-                      <i class="fa-solid ${cIdx === 0 ? 'fa-chevron-up' : 'fa-chevron-down'} sd5-chap-chev toc-chap-arrow" id="arrow-${chapId}"></i>
-                    </button>
-                    <div class="toc-lesson-list sd5-lessons" id="lessons-${chapId}"${cIdx === 0 ? '' : ' style="display:none"'}>
-                      ${(chap.lessons || []).map((les, lIdx) => {
-                        const lesId = les.id || 'l_' + cIdx + '_' + lIdx;
-                        return `
-                        <button type="button" class="toc-lesson-item sd5-lesson${cIdx === 0 && lIdx === 0 ? ' active' : ''}" id="les-item-${lesId}" onclick="window.selectSubjectSidebarLesson('${chapId}', '${lesId}')">
-                          <span class="sd5-lesson-dot"></span><span class="sd5-lesson-title">${safe(les.title)}</span>
-                        </button>
-                      `; }).join('')}
-                    </div>
-                  </div>`;
-                }).join('') : `
-                  <div class="sd5-empty sd5-empty-sm">Chưa có danh mục chương bài.</div>
-                `}
-              </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    `;
-
-    this.navigateToPage('subject-detail', null, { subject: subjectId, tab: options.tab });
-    window.setSubjectDetailTab?.(options.tab || 'lecture', { skipUrl: true });
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (!isKnownSubject(subjectId)) return;
+    // Trang chi tiết môn cũ được thay bằng bảng chọn nội dung.
+    if (this.activePage !== 'study-space') this.navigateToPage('study-space');
+    if (options.tab && ['lecture', 'bank', 'exam', 'review'].includes(options.tab)) {
+      window.chooseStudySpaceOverlaySection?.(subjectId, options.tab);
+      return;
+    }
+    window.openStudySpaceOverlay?.(subjectId);
   },
 
   // ─── FTECA VIDEO: TRANG XEM VIDEO RIÊNG ───────────────────────────────────
@@ -1180,6 +986,8 @@ document.body.classList.toggle('study-review-active', pageId === 'ontap');
         </button>
       `;
     }
+    const readerAccount = document.getElementById('study-reader-auth-zone');
+    if (readerAccount) readerAccount.innerHTML = container.innerHTML;
   },
 
   toggleUserPopover() {

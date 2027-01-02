@@ -9,7 +9,7 @@ import { QuestionGenerator, resolveQuestionGenerationStatus } from './modules/qu
 import { DocumentExtractor } from './modules/documentExtractor.js';
 import { AIQuestionHistory } from './modules/aiQuestionHistory.js';
 import { ExamEngine, ExamTimer } from './modules/exam.js';
-import { ceraChat, ceraAnalyzeImage, verifyAndFixQuestion, setCurrentQuestion, setCurrentReading, formulateCeraReply } from './modules/cera.js?v=20270104-desktop-cera';
+import { ceraChat, ceraAnalyzeImage, verifyAndFixQuestion, setCurrentQuestion, setCurrentReading, formulateCeraReply } from './modules/cera.js?v=20270104-reader-account';
 import { planCeraNavigation, runCeraNavigation, rememberSubjectMentions } from './modules/ceraNav.js?v=20261229-support';
 import { rememberCeraSubject, resolveLearningLinkTarget } from './modules/ceraContext.js?v=20261225-learn4';
 import { attachExamOwner, captureExamOwner, restoreExamSessionOwner, resolveExamResultOwnership, resolveExamSessionRestore, getPersonalExamHistory, getCeraLearnerIdentity, getSessionOwnerUid } from './modules/ceraOwnership.js';
@@ -21,7 +21,7 @@ import { renderMathIn, containsMath, DEFAULT_DELIMITERS } from './modules/mathRe
 import { pullFromGitHub, pullAdminEdits, fetchWebContent, pullResourcesFromServer, pullArticlesFromServer, pullAnnouncementsFromServer, pullUserRolesFromServer, pullFeedbacksFromServer, pullSubjectDetailsFromServer } from './modules/sync.js';
 import { initAdminAuth } from './modules/admin.js?v=20261112-chapter-review3';
 import { SUBJECTS_REGISTRY, KNOWLEDGE_BLOCKS, getAllSubjects, getSubjectById, getSubjectsByBlock } from './modules/subjects.js?v=20261110-ft4498';
-import { NavController } from './modules/navigation.js?v=20270104-mobile-nav';
+import { NavController } from './modules/navigation.js?v=20270104-reader-account';
 import { AuthModule, getUserRole, getActiveAdminEmails } from './modules/auth.js?v=20261111-authotp1';
 import './modules/authModal.js?v=20261228-authui3';
 import { ArticlesModule } from './modules/articles.js?v=20261031-news1';
@@ -9623,11 +9623,7 @@ function initStudyReaderExtras() {
   observeStudyReaderContent();
 }
 function updateStudyReaderHeaderChrome() {
-  const user = (typeof AuthModule !== 'undefined' && AuthModule.user) || window.NavController?.currentUser || null;
-  const name = String(user?.displayName || user?.name || user?.fullName || '').trim() || 'Sinh viên';
-  const nameEl = document.getElementById('study-reader-user-name'); if (nameEl) nameEl.textContent = name;
-  const avatar = document.getElementById('study-reader-avatar');
-  if (avatar) avatar.textContent = name.split(/\s+/).slice(0, 2).map(part => part[0] || '').join('').toUpperCase().slice(0, 2) || 'SV';
+  window.NavController?.renderUserAuthZone();
 }
 
 let _studyReaderSummaryMode = 'study'; // ✅ DEFAULT: Tóm tắt chi tiết (thay vì 'quick')
@@ -10039,10 +10035,24 @@ function openStudyResourceItem(subjectId, resource, category, returnPage = 'subj
 
 function openUserResourceViewer(subjectId, category) {
   if (category === 'quiz') return NavController.startSubjectExam(subjectId);
-  
-  const resources = DB.getResources(subjectId).filter(r => r.type === category && r.readerConfig?.visibility !== 'draft');
   // Mở từ Không gian học tập (overlay): đóng trình đọc quay về Không gian học tập, không quay lại trang môn cũ.
   const returnPage = window.NavController?.activePage === 'study-space' ? 'study-space' : 'subject-detail';
+
+  // Tài liệu học tập mở bài giảng đầu tiên trong mục lục. File đính kèm vẫn
+  // có thể mở từ mục tài nguyên hoặc nút tải xuống trong trình đọc.
+  if (category === 'lecture') {
+    const chapters = DB.getSubjectDetails(subjectId)?.chapters || [];
+    const chapter = chapters.find(item => item.lessons?.length);
+    const lesson = chapter?.lessons[0];
+    NavController.openStudyReader({
+      subjectId,
+      ...(lesson ? { chapterId: chapter.id, lessonId: lesson.id } : {}),
+      returnPage
+    });
+    return;
+  }
+
+  const resources = DB.getResources(subjectId).filter(r => r.type === category && r.readerConfig?.visibility !== 'draft');
   // Chỉ có đúng 1 bản → không hiện bảng chọn, đi thẳng vào nội dung đó.
   if (resources.length === 1) {
     openStudyResourceItem(subjectId, resources[0], category, returnPage);
@@ -11258,7 +11268,8 @@ function studySpaceOverlayTitleHtml(name) {
 function openStudySpaceOverlay(subjectId) {
   const info = studySpaceOverlayInfo(subjectId);
   if (!info) return;
-  closeStudySpaceOverlay({ restoreFocus: false });
+  closeStudySpaceOverlay({ restoreFocus: false, skipUrl: true });
+  NavController.syncUrl('subject-detail', { subject: info.id });
   // Gỡ ngay overlay cũ còn đang mờ dần để không trùng id / nhầm phần tử khi mở lại thật nhanh.
   document.querySelectorAll('.ss-ov.is-closing').forEach(node => node.remove());
   const previousFocus = document.activeElement;
@@ -11347,7 +11358,7 @@ function openStudySpaceOverlay(subjectId) {
       first.focus();
     }
   };
-  const onPop = () => closeStudySpaceOverlay({ restoreFocus: false });
+  const onPop = () => closeStudySpaceOverlay({ restoreFocus: false, skipUrl: true });
   document.addEventListener('keydown', onKeydown, true);
   window.addEventListener('popstate', onPop);
 
@@ -11363,6 +11374,9 @@ function closeStudySpaceOverlay(options = {}) {
   const state = studySpaceOverlayState;
   if (state) {
     studySpaceOverlayState = null;
+    if (!options.skipUrl && NavController.activePage === 'study-space') {
+      NavController.syncUrl('study-space', {}, { replace: true });
+    }
     document.removeEventListener('keydown', state.onKeydown, true);
     window.removeEventListener('popstate', state.onPop);
     if (options.restoreFocus !== false && state.previousFocus && document.contains(state.previousFocus)) {
@@ -11389,7 +11403,7 @@ function closeStudySpaceOverlay(options = {}) {
 // Tài liệu học tập / Đề thi: có từ 2 bản trở lên mới hiện bảng chọn; chỉ 1 bản thì mở thẳng nội dung đó.
 function chooseStudySpaceOverlaySection(subjectId, section) {
   const tab = STUDY_SPACE_OVERLAY_SECTIONS.some(item => item.id === section) ? section : 'lecture';
-  closeStudySpaceOverlay({ restoreFocus: false });
+  closeStudySpaceOverlay({ restoreFocus: false, skipUrl: true });
   StudySpace.selectedId = subjectId;
   if (tab === 'bank') {
     NavController.navigateToPage('ontap', 'bank-tab', { subject: subjectId });
@@ -11404,11 +11418,7 @@ function chooseStudySpaceOverlaySection(subjectId, section) {
 
 function selectStudySpaceSubject(subjectId) {
   StudySpace.selectedId = subjectId;
-  if (window.matchMedia('(max-width: 860px)').matches) {
-    NavController.openSubjectDetail(subjectId, 'study-space');
-    return;
-  }
-  openStudySpaceOverlay(subjectId);
+  NavController.openSubjectDetail(subjectId, 'study-space');
 }
 Object.assign(window, { renderStudySpace, setStudySpaceFilter, setStudySpaceView, setStudySpaceSort, searchStudySpaceSubjects, selectStudySpaceSubject, handleStudySpaceCardKeydown, studySpaceAIAction, toggleStudySpaceFavorite, openStudySpaceOverlay, closeStudySpaceOverlay, chooseStudySpaceOverlaySection });
 
